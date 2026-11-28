@@ -48,7 +48,12 @@ tune it (bounded defaults; set in `options:`):
 options:
   probe_pace_ms: 500     # minimum spacing between probes to one host
   probe_jitter_ms: 1500  # additional random spread
+  probe_timeout_ms: 2000 # longest a probe waits to connect to a port
 ```
+
+`probe_timeout_ms` applies to every probe, HTTP included. Most probed ports
+never answer, and each waits out this timeout, so it is the main lever on how
+long active collection takes; raise it for slow or distant networks.
 
 Set `probe_pace_ms: 0` to turn pacing off when you are probing hosts you
 control and want maximum speed.
