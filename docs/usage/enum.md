@@ -55,7 +55,7 @@ control and want maximum speed.
 
 The engine also bounds how many probes are in flight at once from its public
 address, across every enumeration it runs: by default 16 to one registered
-domain, 2 to one host name and 4 to one IP address. Names behind a CDN share
+domain, 4 to one host name and 8 to one IP address. Names behind a CDN share
 a few edge addresses, and too many connections to them at once get the
 probes slowed or dropped. A probe waits its turn before its own timeout
 starts. An enumeration can set lower limits for its own probes:

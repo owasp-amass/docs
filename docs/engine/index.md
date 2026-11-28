@@ -388,7 +388,7 @@ the target's own hosts. The engine paces itself:
   zone transfers) against the target's hosts.
 - **A probe gate** bounds how many active probes are in flight at once from the
   engine's public address, shared by every enumeration it runs: at most 16 to
-  one registered domain, 2 to one host name and 4 to one IP address. The
+  one registered domain, 4 to one host name and 8 to one IP address. The
   address limit matters for names behind a CDN, which share a few edge
   addresses and are slowed or cut off when too many connections reach them at
   once. A probe waits for its turn before its own timeout starts, and a name
@@ -400,6 +400,11 @@ the target's own hosts. The engine paces itself:
   `options:` in the configuration file the engine is started with (`-config`),
   in that order of precedence (`0` removes a limit). An enumeration's own
   configuration can set the same options lower for its probes, never higher.
+  Some hosts, or the firewall in front of them, accept a connection on every
+  port and never answer. Once three HTTP probes in a row to one address connect
+  and get no answer, its further probes wait at most 4 seconds instead of
+  their full timeout, until one of them gets an answer; the engine logs when
+  that starts for an address.
 - **Separate HTTP clients** for ordinary API calls, active probes, crawling, and
   slow bulk queries (such as a web archive's index of a whole domain, which can
   take minutes to start answering).
