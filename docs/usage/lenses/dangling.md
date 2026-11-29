@@ -1,7 +1,8 @@
 # :material-link-off: dangling
 
 DNS records that may point at something the subject no longer holds, most
-severe first: claimable aliases (the classic subdomain takeover), expired or
+severe first: confirmed takeovers, claimable aliases (the classic subdomain
+takeover), expired or
 expiring alias targets and name servers, unresolved aliases, alias loops, and
 stale addresses. Part of [`amass lens`](../lenses.md).
 
@@ -12,10 +13,22 @@ amass lens dangling -org "Example Corp"
 
 ## What you get
 
-Findings grouped by severity. The first group — **claimable aliases** — is the
-one to act on: a CNAME pointing at a SaaS/cloud resource that no longer exists,
-which an attacker could re-create to serve content under the subject's name.
-Lower groups are leads of decreasing urgency.
+Findings grouped by severity. The first two groups are the ones to act on:
+
+- **Confirmed takeovers:** a CNAME to a claimable service whose own answer
+  says no resource holds the name. Either the page stored for the name is the
+  one the service serves for an unclaimed name (such as Heroku's "No such
+  app", Fastly's "unknown domain", or an S3 or Cloud Storage "NoSuchBucket"),
+  or a probe found the bucket behind it missing. This holds even when the
+  name still resolves to the provider, so these need active mode, where the
+  HTTP probes store pages.
+- **Claimable aliases:** a CNAME to a service name with no stored address. The
+  resource may have been deleted, so an attacker could re-create it and serve
+  content under the subject's name.
+
+Each points to the provider's own documentation. A page pattern that only the
+service shows, not its documentation, is marked as observed. Lower groups are
+leads of decreasing urgency.
 
 ## Example
 
@@ -40,7 +53,7 @@ Aliases to outside names with no stored address (5):
 
 ## Reading it
 
-- **Claimable aliases are the priority.** The example points `oldproject.owasp.org`
+- **Confirmed takeovers come first,** then claimable aliases. The example points `oldproject.owasp.org`
   at a GitHub Pages name with no resolving address — if that Pages site was
   deleted, someone could register it and take over the subdomain. The finding
   links to the provider's own takeover-verification docs.

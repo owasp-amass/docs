@@ -154,7 +154,7 @@ region and service — from the providers' own published IP ranges.
 ### [dangling](lenses/dangling.md)
 
 DNS records that may point at something the subject no longer holds, most
-severe first: claimable aliases (the classic subdomain takeover), expired or
+severe first: confirmed takeovers, claimable aliases (the classic subdomain takeover), expired or
 expiring alias targets and name servers, unresolved aliases, alias loops,
 and stale addresses. Each is a lead to confirm with a live lookup.
 
