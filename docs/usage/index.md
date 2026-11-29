@@ -146,9 +146,12 @@ on hosts in scope, follows a sitemap index one level, and records up to 200
 pages per host (images and other static files are skipped), so host names in
 scope that only a sitemap mentions are found.
 The app-association files a site publishes for Android and Apple apps
-(assetlinks.json and apple-app-site-association) name the mobile apps allowed
-to open its links. Another domain that declares the same app can join the
-scope; one that declares a different app from the same developer account only
-goes to review. The domains a site's cross-domain policy files
+(assetlinks.json and apple-app-site-association) name the mobile apps allowed to
+open its links. Another domain that declares the same app, named in the
+organization's own namespace (such as edu.example.app for example.edu), can join
+the scope. One that declares another shared app, such as a learning platform's
+that every customer declares, or an app from the same developer account only
+goes to review, and a name that is an alias of a SaaS platform's host is not
+read as the organization's. The domains a site's cross-domain policy files
 (crossdomain.xml and clientaccesspolicy.xml) let load its content are recorded
 like the origins its CORS headers allow, and only go to review.
