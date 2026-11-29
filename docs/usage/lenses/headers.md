@@ -1,8 +1,8 @@
 # :material-shield-lock-outline: headers
 
 The HTTP security headers of a domain or organization's web services — HSTS,
-CSP, clickjacking and MIME-sniffing protection, and cookie flags — and which
-are missing or weak. Part of [`amass lens`](../lenses.md).
+CSP, clickjacking and MIME-sniffing protection, cookie flags and redirects —
+and which are missing or weak. Part of [`amass lens`](../lenses.md).
 
 ```bash
 amass lens headers -d owasp.org
@@ -38,6 +38,12 @@ HTTP security headers of owasp.org and open web application security project.
   `Strict-Transport-Security` means no HSTS (downgrade risk); missing
   `Content-Security-Policy` weakens XSS defenses; missing `X-Frame-Options`
   allows clickjacking; missing `X-Content-Type-Options` allows MIME sniffing.
+- **"redirects to"** marks a service that answered with a redirect instead of
+  a page. Amass records the redirect without following it, so only its HSTS
+  and cookies are judged. A plain-HTTP service that serves its page instead of
+  redirecting to HTTPS is reported (`no_https_redirect`), as is a redirect that
+  leaves the organization's domains (`redirects_off_site`), which can mark a
+  retired site or a domain that now points elsewhere.
 - A static site behind a CDN often misses several and that may be acceptable;
   an application or login host missing them is worth fixing. Cross-reference
   [`exposure`](exposure.md) to prioritize the sensitive hosts.
