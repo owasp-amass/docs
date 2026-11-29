@@ -1,7 +1,9 @@
 # :material-alert-outline: exposure
 
 What a domain or organization exposes that deserves attention: remote access,
-databases, file sharing, management interfaces and login pages. Part of
+databases, file sharing, management interfaces, build systems, monitoring
+consoles, network devices and VPN gateways, webmail, hosting control panels
+and login pages. Part of
 [`amass lens`](../lenses.md).
 
 ```bash
@@ -12,7 +14,10 @@ amass lens exposure -org "Example Corp"
 ## What you get
 
 Findings grouped into classes, each with a short rationale for why it matters
-and the services or URLs that fall into it. It is a triage view that points you
+and the services or URLs that fall into it. A known console, such as Jenkins,
+Grafana, phpMyAdmin, GlobalProtect or cPanel, is recognized by the title of
+the page a probe stored for it and listed under its class with the product's
+name; other sign-in pages fall under login pages. It is a triage view that points you
 at the handful of things worth looking at first, drawn from stored probes.
 
 ## Example
