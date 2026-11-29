@@ -28,7 +28,16 @@ places:
     what tied it, and marks the accounts of people in the footprint.
   - **lead:** the profile only shares the handle. Two people can hold one
     handle, so leads are listed apart, don't count toward the platform totals,
-    and are never attributed to the organization.
+    and aren't attributed to the organization by the rules.
+
+  With a main model configured, a lead whose profile has a word in common
+  with the organization (its name, its addresses, its domains) is judged by
+  the model. With automatic attribution, an organization's lead the model
+  judges relevant, at or above the attribution bar, is verified and linked to
+  the organization. Every other judgment, and every judgment of a person's
+  lead, is shown beside the lead for you to weigh. A lead with nothing in
+  common is shown as judged unrelated by rule, without asking. At most 30
+  leads are judged in an enumeration.
 
 When nothing has been collected, the lens reports none.
 
