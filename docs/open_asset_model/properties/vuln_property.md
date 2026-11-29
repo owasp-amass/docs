@@ -19,7 +19,7 @@ The `VulnProperty` structure includes:
   standard enumeration such as a CVE ID (e.g., `CVE-2024-12345`).
 - **Description** – A brief summary of the vulnerability's nature or impact.
 - **Source** – The origin of the vulnerability data, such as the scanner or
-  source system that identified it (e.g., `nuclei`, `cvefeed`,
+  source system that identified it (e.g., `nvd`, `cvefeed`,
   `custom-rule-engine`).
 - **Category** – A high-level classification of the vulnerability, such as
   `exposed-service`, `software-vuln`, or `configuration`.
