@@ -85,7 +85,7 @@ reason about control, access, and exposure across digital systems.
 | Attributes            | Type        | Required    | Description   |
 | :-------------------: | :---------: | :---------: | :------------ |
 | `unique_id`           | string      | :material-check-decagram: | Unique identifier for the account within the model |
-| `account_type`        | string      | :material-check-decagram: | Classification of the account (e.g., `cloud`, `bank`, `user`, `bug_bounty_program`, `package_namespace`, `ads_seller`, `code_host_organization`, `code_host_user`) |
+| `account_type`        | string      | :material-check-decagram: | Classification of the account (e.g., `cloud`, `bank`, `user`, `bug_bounty_program`, `package_namespace`, `ads_seller`, `code_host_organization`, `code_host_user`, `platform_profile`) |
 | `username`            | string      | :material-checkbox-blank-circle-outline: | Login name, email, or screen name associated with the account |
 | `account_number`      | string      | :material-checkbox-blank-circle-outline: | Optional numeric or alphanumeric account ID (e.g., `acct-1234`) |
 | `balance`             | float       | :material-checkbox-blank-circle-outline: | Optional financial or credit balance |
@@ -101,6 +101,8 @@ reason about control, access, and exposure across digital systems.
 | [`SimpleProperty`](../properties/simple_property.md) | `bounty_program_website` | The website a bug-bounty program gives for its organization |
 | [`SimpleProperty`](../properties/simple_property.md) | `bounty_platform` | The platform that hosts a bug-bounty program (e.g., `HackerOne`) |
 | [`SimpleProperty`](../properties/simple_property.md) | `package_maintainer` | A maintainer's email address at the domain a package registry namespace is tied to |
+| [`SimpleProperty`](../properties/simple_property.md) | `verified` | Whether a platform profile ties to the footprint (`true`) or only shares a handle with something in it (`false`). Two people can hold one handle, so an unverified profile is a lead |
+| [`SimpleProperty`](../properties/simple_property.md) | `verified_by` | What ties a verified platform profile to the footprint: the domain or email address the profile names, the domain a platform proved as the handle, or the verified profile that links it |
 
 ## :material-account: Account Outgoing Relations
 
@@ -158,6 +160,17 @@ member["Account (code_host_user)"]
 memberRel@{ shape: braces, label: "member" }
 acct --o memberRel
 memberRel --> member
+
+profRel@{ shape: braces, label: "profile_page" }
+acct --o profRel
+profRel --> url
+
+seedRel@{ shape: braces, label: "username_seed" }
+seedAcct["Account"]
+acct --o seedRel
+seedRel --> seedAcct
+seedRel --> fqdn
+seedRel --> ident
 ```
 
 ---
@@ -173,6 +186,8 @@ memberRel --> member
 | [`SimpleRelation`](../relations/simple_relation.md) | `repository` | [`URL`](./url.md) | A public repository of a code-host organization (its page) |
 | [`SimpleRelation`](../relations/simple_relation.md) | `website` | [`URL`](./url.md) | A website a code-host organization, or one of its repositories, names as its homepage |
 | [`SimpleRelation`](../relations/simple_relation.md) | `member` | [`Account`](./account.md) | A user a code-host organization publicly lists as its member |
+| [`SimpleRelation`](../relations/simple_relation.md) | `profile_page` | [`URL`](./url.md) | A platform account's public profile page |
+| [`SimpleRelation`](../relations/simple_relation.md) | `username_seed` | [`Account`](./account.md), [`FQDN`](./fqdn.md), [`Identifier`](./identifier.md) | Where a platform account's handle came from: the in-scope email address, directory or code-host account, or registered domain it shares, or the verified profile that links it. A shared handle alone does not show that the same subject holds both |
 | [`SimpleRelation`](../relations/simple_relation.md) | `contact` | [`ContactRecord`](./contact_record.md) | Contact information published for the account, such as a package namespace's maintainer addresses, a bug-bounty program's website, or the business name and domain an advertising system lists for a seller account |
 
 ---
