@@ -143,7 +143,8 @@ In active mode, Amass also reads a few files from each live web host in scope.
 From robots.txt it records the sitemaps the file names and the paths it asks
 crawlers to skip; those paths are stored, never visited. It reads the sitemaps
 on hosts in scope, follows a sitemap index one level, and records up to 200
-pages per host, so host names in scope that only a sitemap mentions are found.
+pages per host (images and other static files are skipped), so host names in
+scope that only a sitemap mentions are found.
 The app-association files a site publishes for Android and Apple apps
 (assetlinks.json and apple-app-site-association) name the mobile apps allowed
 to open its links. Another domain that declares the same app can join the

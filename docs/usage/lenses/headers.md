@@ -38,12 +38,14 @@ HTTP security headers of owasp.org and open web application security project.
   `Strict-Transport-Security` means no HSTS (downgrade risk); missing
   `Content-Security-Policy` weakens XSS defenses; missing `X-Frame-Options`
   allows clickjacking; missing `X-Content-Type-Options` allows MIME sniffing.
-- **"redirects to"** marks a service that answered with a redirect instead of
-  a page. Amass records the redirect without following it, so only its HSTS
-  and cookies are judged. A plain-HTTP service that serves its page instead of
-  redirecting to HTTPS is reported (`no_https_redirect`), as is a redirect that
-  leaves the organization's domains (`redirects_off_site`), which can mark a
-  retired site or a domain that now points elsewhere.
+- **"redirects to"** marks a service that answered with a redirect to another
+  host or scheme instead of a page. Amass records that redirect without
+  following it, so only its HSTS and cookies are judged; a redirect within the
+  same site (to /login, say) is followed and the page behind it is judged. A
+  plain-HTTP service that serves its page instead of redirecting to HTTPS is
+  reported (`no_https_redirect`), as is a redirect that leaves the
+  organization's domains (`redirects_off_site`), which can mark a retired site
+  or a domain that now points elsewhere.
 - A static site behind a CDN often misses several and that may be acceptable;
   an application or login host missing them is worth fixing. Cross-reference
   [`exposure`](exposure.md) to prioritize the sensitive hosts.
