@@ -46,6 +46,9 @@ HTTP security headers of owasp.org and open web application security project.
   reported (`no_https_redirect`), as is a redirect that leaves the
   organization's domains (`redirects_off_site`), which can mark a retired site
   or a domain that now points elsewhere.
+- **"name(s) served by"** groups the names that are aliases (CNAMEs) of a SaaS
+  platform's name, such as a translation service's, since that platform's
+  server answers for all of them: their gaps are shown once, for the platform.
 - A static site behind a CDN often misses several and that may be acceptable;
   an application or login host missing them is worth fixing. Cross-reference
   [`exposure`](exposure.md) to prioritize the sensitive hosts.
