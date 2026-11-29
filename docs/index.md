@@ -281,13 +281,14 @@ options:
 
 As before, save the changes using your preferred text editor.
 
-!!! info "Update the Data Sources"
-    If you want to configure data sources, you can modify the `datasources.yaml`
-    file. Open it with:
+!!! info "Add data source keys"
+    Data sources that need keys read them from the Asset Database's encrypted
+    store. Add one with:
     ```bash
-    nano datasources.yaml
+    docker compose run --rm -T secrets set Shodan apikey < shodan.key
     ```
-    Uncomment the lines you need, and provide any necessary credentials.
+    `docker compose run --rm enum -list-sources` shows which data sources need
+    keys, and the fields each reads.
 
 #### Step 3: Building the Docker Images
 
@@ -321,7 +322,7 @@ docker compose down
 **> Backup the configuration files:**
 
 ```bash
-cp config/assetdb.env config/config.yaml config/datasources.yaml backups/
+cp config/assetdb.env config/config.yaml data/state/.secrets-key backups/
 ```
 
 **> Backup the following directories: `assetdb` , `data` , `logs`.**

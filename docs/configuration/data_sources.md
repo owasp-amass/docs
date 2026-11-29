@@ -1,106 +1,48 @@
 # Amass Data Sources Configuration
 
-This document explains how to configure external data sources for Amass using
-the `datasources.yaml` file. Data sources provide additional information for
-enumeration and require credentials for access.
+This page explains how Amass gets the credentials its data sources need, and
+how to control how each data source runs. Many data sources need no
+credentials; some need an API key or an account.
 
 > **Note:** Some data sources require a paid subscription or API key to access
 > advanced features. Using paid or premium data sources can unlock extra
 > capabilities and may provide a better experience for the Amass engine,
 > including more comprehensive results and faster queries.
 
----
-
-## Data Sources Configuration: `datasources.yaml`
-
-This file defines which external data sources Amass will use and their credentials.
-
-### `global_options`
-
-Set global defaults for all data sources.
-
-- `minimum_ttl`: Default TTL for data source results (in minutes).
-
-**Format:**
-
-```yaml
-# these are the global options related to data sources.
-global_options:
-# minimum_ttl is the default used when datasources don't specify a larger ttl value.
-  minimum_ttl: 1440 #one day
-```
-
-### `datasources`
-
-The `datasources` section is a list of external data sources Amass will use.
-Each entry can specify credentials, TTL, and multiple accounts. All fields are
-optional except for `name`.
-
-**Supported Fields:**
-
-- `name` (string, required): The name of the data source (e.g., `Shodan`, `CIRCL`).
-- `ttl` (int, optional): Time-to-live for results from this data source, in
-  minutes. If omitted, the global minimum TTL is used.
-- `creds` (object, optional): A map of account names to credential sets. You can
-  name the account key anything (e.g., `account`, `personal`, `work`,
-  `default`), which helps organize multiple credential sets for the same data
-  source. Amass will accept any key name here.
-  - `<account>` (object): The account name (arbitrary string) for this
-    credential set.
-    - `apikey` (string, optional): API key for the data source.
-    - `username` (string, optional): Username for authentication.
-    - `password` (string, optional): Password for authentication.
-    - `secret` (string, optional): Secret value for authentication (used by some
-      APIs).
-
-**Format:**
-
-```yaml
-datasources:
-  - name: <DataSourceName>
-    ttl: <minutes> # optional
-    creds:
-      <account>: # You can name this key anything (e.g., 'account', 'personal', 'work')
-        apikey: <your_api_key>
-        username: <your_username>
-        password: <your_password>
-        secret: <your_secret>
-```
-
-**Example:**
-
-```yaml
-datasources:
-  - name: Shodan
-    ttl: 10080
-    creds:
-      account:
-        apikey: YOUR_SHODAN_API_KEY
-  - name: CIRCL
-    creds:
-      account:
-        username: YOUR_USERNAME
-        password: YOUR_PASSWORD
-```
+There is no data sources file: credentials never go in a configuration file.
+A data source's TTL and where it runs are set in the
+[transformations](transformations.md), like any other plugin's.
 
 ---
 
-## Credentials outside the file
+## Which data sources need credentials
 
-Credentials can also come from the environment or from the Asset Database,
-which lets every engine that shares a database use keys added once. A data
-source takes all of its credentials from the first of these that has any:
+```bash
+amass enum -list-sources
+```
 
-1. `datasources.yaml`.
-2. Environment variables named `AMASS_SECRET_<SOURCE>_<FIELD>`: the source's
+lists every data source and plugin. A data source that needs credentials shows
+the fields it reads, such as `needs apikey` or `needs username, secret`, or that
+the environment gives them. The data sources declare these fields themselves,
+so the list is always complete.
+
+---
+
+## Where credentials come from
+
+A data source takes all of its credentials from the first of these that has
+any:
+
+1. Environment variables named `AMASS_SECRET_<SOURCE>_<FIELD>`: the source's
    name in capitals, with anything but letters and digits as `_`, and a field
    of `APIKEY`, `SECRET`, `USERNAME` or `PASSWORD`. For example,
-   `AMASS_SECRET_SHODAN_APIKEY`.
-3. The Asset Database (PostgreSQL or SQLite), encrypted under a key that the
+   `AMASS_SECRET_SHODAN_APIKEY`, or `AMASS_SECRET_CENSYS_USERNAME` and
+   `AMASS_SECRET_CENSYS_SECRET`.
+2. The Asset Database (PostgreSQL or SQLite), encrypted under a key that the
    engine and tools read from `AMASS_SECRETS_KEY`, or from the file that
-   `AMASS_SECRETS_KEY_FILE` names. The database holds only ciphertext. With
-   Neo4j as the Asset Database, there's no encrypted store: use the file or
-   the environment.
+   `AMASS_SECRETS_KEY_FILE` names. The database holds only ciphertext, and
+   every engine that shares the database uses keys added once. With Neo4j as
+   the Asset Database, there's no encrypted store: use the environment.
 
 Manage the database's credentials with `amass secrets`:
 
@@ -143,8 +85,7 @@ Each read is recorded in the journal.
 
 ## Key-less data sources
 
-Many data sources need no credentials and run automatically — no
-`datasources.yaml` entry is required for them. These include
+Many data sources need no credentials and run automatically. These include
 certificate-transparency and passive-DNS sources such as:
 
 - **CertSpotter** — subdomains from the Certificate Transparency logs
@@ -170,15 +111,25 @@ sources include:
 | Identity tenants and sign-in hosts | `Microsoft-Identity`, `Okta`, and `Identity`, which asks the organization's own hosts |
 
 They query public endpoints that are rate-limited rather than
-credentialed, so they work out of the box. You can still give a key-less
-source a `ttl` in `datasources.yaml` to control how long its results are
-reused:
+credentialed, so they work out of the box.
+
+---
+
+## A data source's TTL
+
+How long a data source's results are reused is its transformation's `ttl`, in
+minutes:
 
 ```yaml
-datasources:
-  - name: CertSpotter
-    ttl: 1440 # reuse results for one day
+transformations:
+  FQDN->CertSpotter:
+    ttl: 1440    # reuse results for one day
+  FQDN->Shodan:
+    ttl: 10080   # one week
 ```
+
+A data source without its own entry takes its type's `->ALL` TTL, then
+`transformations.default`'s.
 
 ---
 
@@ -186,43 +137,35 @@ datasources:
 
 Two sources report which known data breaches an in-scope email address appears
 in: breach name, date and the categories of data exposed, never the leaked
-secret. They run only when you add them to `datasources.yaml`, each under its
-own name:
+secret. Looking an address up sends it to the source, so neither runs unless
+you choose it:
 
-```yaml
-datasources:
-  - name: XposedOrNot      # free, no key
-  - name: HaveIBeenPwned   # needs a key
-    creds:
-      account:
-        apikey: <your key>
-```
+- `XposedOrNot` (free, no key) runs only when a transformation names it. A
+  type's `->ALL` doesn't turn it on:
 
-Each is its own data source, so each has its own `ttl` here and its own
-transformations (`Identifier->XposedOrNot`).
+  ```yaml
+  transformations:
+    Identifier->XposedOrNot:
+      ttl: 10080
+  ```
+
+- `HaveIBeenPwned` runs once it has a key:
+
+  ```bash
+  read -rs KEY && printf '%s' "$KEY" | amass secrets set HaveIBeenPwned apikey
+  ```
 
 ---
 
 ## Tips
 
-- Comment or uncomment sections in YAML to enable/disable features.
-- Use relative paths for wordlists and data source files for portability.
-- Always keep your API keys and credentials secure.
-
-For more details, see the
-[example configuration files](https://github.com/owasp-amass/amass/tree/main/resources)
-and the [Amass documentation](https://github.com/owasp-amass/amass/wiki).
+- Keep API keys out of configuration files and chat: use `amass secrets set`,
+  the AI assistant's one-time key links, or the environment.
+- Back up the secrets key with the database; stored credentials can't be read
+  without it.
+- `amass secrets list` shows which sources and fields are stored, never the
+  values.
 
 ---
 
-## Advanced Configuration Details
-
-- **Custom Data Source Credentials:** In the data source config,
-  [credentials are stored as a map](https://github.com/owasp-amass/amass/blob/f46cda51b3e9a701a0498eafa0e9f82a0f26e864/config/datasrcs.go#L16-L29)
-  (`map[string]*Credentials`). This allows you to define multiple credential
-  sets per data source in YAML, and Amass will deserialize them into Go structs.
-  You can add new credential types as needed for custom integrations.
-
-**Tip:** This flexibility is powerful for advanced users and developers, but be
-careful—unsupported or misspelled options may be silently ignored unless handled
-in code.
+*© 2026 Jeff Foley — Licensed under Apache 2.0.*

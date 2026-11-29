@@ -46,9 +46,9 @@ By type:
 
 For an **email** identifier, Amass can also record the known data breaches it
 appears in — breach name, date and data classes, **never the leaked secret**
-— collected from an opt-in source: `XposedOrNot` (free) or `HaveIBeenPwned`
-(keyed), each enabled by its own entry in
-[`datasources.yaml`](../../configuration/data_sources.md#opt-in-breach-exposure-sources). The lens
+— collected from an opt-in source: `XposedOrNot` (free, when a transformation
+names it) or `HaveIBeenPwned` (with its key); see
+[opt-in breach-exposure sources](../../configuration/data_sources.md#opt-in-breach-exposure-sources). The lens
 reports each exposed email and a count, and the [`report`](report.md) lens
 raises it as a priority-1 key finding. Exposure is a stored observation from an
 outside authority, so unlike the computed identifier list it is collected, not

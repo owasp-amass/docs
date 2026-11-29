@@ -6,83 +6,53 @@ scrapers, and WHOIS/RDAP lookups. Each data source
 registers one or more Handlers that are triggered when
 specific asset types are processed by the engine.
 
-All data sources that require credentials are configured
-through a `datasources.yaml` file.
+Data sources that need credentials read them from the
+environment or from the Asset Database's encrypted store,
+never from a configuration file. A data source's TTL is
+its [transformation's](../configuration/transformations.md)
+`ttl`.
 
 ## :material-key: Configuring Credentials
 
-Point Amass to your data sources file from
-`config.yaml`:
+Store a key encrypted in the Asset Database, where every
+engine that shares the database uses it (the value is read
+from standard input):
 
-```yaml
-options:
-  datasources: "./datasources.yaml"
+```bash
+read -rs KEY && printf '%s' "$KEY" | amass secrets set Shodan apikey
 ```
 
-Each source in `datasources.yaml` follows this format:
+For sources requiring a username and API key, store each
+field:
 
-```yaml
-datasources:
-  - name: Shodan
-    ttl: 10080       # optional: cache TTL (minutes)
-    creds:
-      account:
-        apikey: YOUR_API_KEY
+```bash
+printf '%s' "$USER" | amass secrets set PassiveTotal username
+printf '%s' "$KEY" | amass secrets set PassiveTotal apikey
 ```
 
-For sources requiring a username and API key:
+Or give the engine the environment variables
+`AMASS_SECRET_<SOURCE>_<FIELD>`, such as
+`AMASS_SECRET_SHODAN_APIKEY`. `amass enum -list-sources`
+shows which data sources need credentials and the fields
+each reads. See
+[Data Sources Configuration](../configuration/data_sources.md)
+for the secrets key and the rest of `amass secrets`.
+
+## :material-tune: How long results are reused
+
+Each data source's TTL is set in its transformation, in
+minutes:
 
 ```yaml
-  - name: PassiveTotal
-    creds:
-      account:
-        username: your@email.com
-        apikey: YOUR_API_KEY
+transformations:
+  FQDN->Shodan:
+    ttl: 10080
 ```
-
-For sources requiring a username and password:
-
-```yaml
-  - name: CIRCL
-    creds:
-      account:
-        username: YOUR_USERNAME
-        password: YOUR_PASSWORD
-```
-
-Multiple credential accounts are supported per
-source — useful for rate limit distribution:
-
-```yaml
-  - name: C99
-    creds:
-      account1:
-        apikey: FIRST_KEY
-      account2:
-        apikey: SECOND_KEY
-```
-
-## :material-tune: Global Options
-
-Set a minimum TTL floor that applies to all sources:
-
-```yaml
-global_options:
-  minimum_ttl: 1440  # 1 day (minutes) — default
-```
-
-Sources without an explicit `ttl` value in their entry
-use this global floor.
 
 ## :material-table: Available Data Sources
 
-All 38 data sources require credentials. Default TTL
-is 1440 minutes (1 day) unless listed otherwise. The
-full template for all sources is in
-[`resources/datasources.yaml`][ds-yaml].
-
-[ds-yaml]:
-  https://github.com/owasp-amass/amass/blob/main/resources/datasources.yaml
+These data sources require credentials. The TTL column is
+a suggested transformation `ttl` in minutes.
 
 | Source | Cred Type | TTL |
 | :--- | :--- | :---: |

@@ -121,7 +121,8 @@ engine's own interface setting.
 | :--- | :--- |
 | `-engine <url>` | Collection engine URL (default `http://127.0.0.1:4000`) |
 | `-no-join` | Start a separate enumeration even when another engine on the same database is already enumerating this scope; without it, this enumeration [joins that one](../engine/index.md#several-engines-on-one-database) and says so |
-| `-list` | Print the data sources and plugins, marking those with credentials configured, and exit without enumerating |
+| `-list` | List the enumerations running on the engine (`-engine`, or the configuration's `engine` option): each session, the registered domains in its scope and its progress |
+| `-list-sources` | Print the data sources and plugins, marking those that need credentials with the fields they read, or that the environment gives them, and exit without enumerating |
 | `-include` / `-exclude <names>` | Limit the data sources used |
 | `-config <file>` / `-dir <path>` | Configuration file and data directory |
 | `-oA <prefix>` | Path prefix for all output files |

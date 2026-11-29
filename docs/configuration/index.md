@@ -120,10 +120,10 @@ type.
 
 **Supported Options:**
 
-- `datasources` (string): Path to the data sources YAML file. Required for
-  external data source integration.
-  - For information about the format and fields in this file, see the
-    [Data Sources Configuration](data_sources.md) section.
+Data source credentials are never options: they come from the environment and
+the Asset Database's encrypted store. See
+[Data Sources Configuration](data_sources.md).
+
 - `engine` (string): URL for the Amass engine API (e.g., `http://127.0.0.1:4000/graphql`).
 - `database` (string): Database connection string (e.g.,
   `bolt://neo4j:amass4OWASP@neo4j:7687/neo4j` or
@@ -201,7 +201,6 @@ type.
 
 ```yaml
 options:
-  datasources: "./datasources.yaml"
   engine: "http://127.0.0.1:4000/graphql"
   database: "bolt://neo4j:amass4OWASP@neo4j:7687/neo4j"
   bruteforce:

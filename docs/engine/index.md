@@ -555,8 +555,9 @@ A typical handler does the same few things every time:
 5. Dispatch each new in-scope result as an event of its own.
 
 Across the plugins, about 100 handlers are registered, more than 40 of them on
-`FQDN` alone. Third-party sources that need an account read their keys from
-`datasources.yaml`; see [Data Sources](../configuration/data_sources.md).
+`FQDN` alone. Third-party sources that need an account read their keys from the environment
+or the Asset Database's encrypted store, and declare the fields they read; see
+[Data Sources](../configuration/data_sources.md).
 
 ---
 

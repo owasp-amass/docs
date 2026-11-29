@@ -278,18 +278,21 @@ var pluginNewFuncs = []func() et.Plugin{
 }
 ```
 
-### Step 5 — Add Credentials Template
+### Step 5 — Declare Its Credentials
 
-If your plugin requires credentials, add a
-commented-out entry to `resources/datasources.yaml`:
+If your plugin requires credentials, have it implement
+`et.CredentialedPlugin` and name the fields it reads:
 
-```yaml
-#  - name: MyDataSource
-#    ttl: 1440
-#    creds:
-#      account:
-#        apikey: null
+```go
+func (p *myPlugin) CredentialFields() []string { return []string{"apikey"} }
 ```
+
+`amass enum -list-sources`, the AI assistant's data
+source tools and its key-entry pages list it from then on,
+and ask for exactly those fields. Read the credentials
+with `support.GetAPI` or the session configuration's
+`GetDataSourceConfig`; they come from the environment and
+the Asset Database's encrypted store.
 
 ## :material-source-pull: Contributing to Other Repos
 
