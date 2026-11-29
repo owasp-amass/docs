@@ -121,6 +121,12 @@ weights with weights learned from your choices, one for each question:
 - `name_kind`: whether a name in a person's field is a person's or an
   organization's, from your `-as person` and `-as organization` decisions,
   and from the main model's answers at 90% confidence or more.
+- `account_relevance`: whether a platform profile that only shares one of the
+  organization's handles is its own, from your approvals and rejections of
+  its leads (`amass review accounts`, then `amass review approve` or
+  `reject`), and from the main model's judgments of 90% or more on leads
+  still waiting. Once trained, it judges leads before the main model, as
+  advice unless `classifier_applies` is on.
 
 With a PostgreSQL or SQLite Asset Database, the review journal is kept in
 the database, so the decisions made by every engine and person on it are
