@@ -103,6 +103,8 @@ reason about control, access, and exposure across digital systems.
 | [`SimpleProperty`](../properties/simple_property.md) | `package_maintainer` | A maintainer's email address at the domain a package registry namespace is tied to |
 | [`SimpleProperty`](../properties/simple_property.md) | `verified` | Whether a platform profile ties to the footprint (`true`) or only shares a handle with something in it (`false`). Two people can hold one handle, so an unverified profile is a lead |
 | [`SimpleProperty`](../properties/simple_property.md) | `verified_by` | What ties a verified platform profile to the footprint: the domain or email address the profile names, the domain a platform proved as the handle, or the verified profile that links it |
+| [`SimpleProperty`](../properties/simple_property.md) | `seed_kind` | Whether a platform profile's handle was taken from the organization (`organization`) or a person in the footprint (`person`) |
+| [`SimpleProperty`](../properties/simple_property.md) | `profile_summary` | A short account of what a platform profile says: its name, organization, location, website, bio and the links it names |
 
 ## :material-account: Account Outgoing Relations
 
