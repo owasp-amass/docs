@@ -38,6 +38,10 @@ owasp.org
 - **SPF ending in `-all`** is a hard fail — only the listed senders (Google,
   Mailchimp's `servers.mcsv.net`, Amazon SES) may send as the domain. A `~all`
   (soft fail) or missing SPF is weaker and is flagged.
+- **Too many SPF lookups**: a receiver evaluates at most 10 DNS lookups
+  (include, a, mx, ptr, exists, redirect) across a record and everything it
+  includes, and ignores SPF beyond that. Amass stores each included record as
+  it finds it and counts the whole tree.
 - **DMARC `p=quarantine`** tells receivers to quarantine messages that fail
   alignment; `p=reject` is stronger and `p=none` (or no DMARC) means the domain
   can be spoofed — which the lens calls out.
