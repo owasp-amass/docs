@@ -32,12 +32,14 @@ places:
 
   With a main model configured, a lead whose profile has a word in common
   with the organization (its name, its addresses, its domains) is judged by
-  the model. With automatic attribution, an organization's lead the model
-  judges relevant, at or above the attribution bar, is verified and linked to
-  the organization. Every other judgment, and every judgment of a person's
-  lead, is shown beside the lead for you to weigh. A lead with nothing in
-  common is shown as judged unrelated by rule, without asking. At most 30
-  leads are judged in an enumeration.
+  the model. With automatic attribution, the model decides an
+  organization's lead on its own when it's at or above the attribution bar:
+  relevant verifies the lead and links it to the organization, unrelated
+  rejects it. Either is recorded in the review journal as an automatic
+  decision you can undo (see below). Every less certain judgment, and every
+  judgment of a person's lead, is shown beside the lead for you to weigh. A
+  lead with nothing in common is shown as judged unrelated by rule, without
+  asking. At most 30 leads are judged in an enumeration.
 
 When nothing has been collected, the lens reports none.
 
@@ -70,8 +72,12 @@ would surface them.
   the model's judgment beside each. Approving a lead (`amass review approve
   -proposal <id>`) links it to the organization as a verified account;
   `amass review retract` makes it a lead again, and rejecting it leaves it a
-  lead. Verified profiles are already observations, and people's leads
-  aren't proposed.
+  lead. The model's own decisions are listed the same way, under its name:
+  retract a link it made to make the lead a lead again, approve a lead it
+  rejected to link it, or retract its rejection to decide the lead yourself.
+  Once you have decided a lead, or taken it back for review, no later run
+  decides it for you. Verified profiles are already observations, and
+  people's leads aren't proposed.
 - Handles tie an organization to its presence on third-party platforms — useful
   for attribution and for spotting impersonation accounts.
 

@@ -116,8 +116,8 @@ weights with weights learned from your choices, one for each question:
   names;
 - `horizontal`: whether a related domain tied to an organization by
   supporting evidence only belongs in its scope. It also learns from the
-  domains the main model admitted, or advised rejecting, at 90% confidence
-  or more, and is judged only on your decisions;
+  domains the main model admitted or rejected at 90% confidence or more, and
+  is judged only on your decisions;
 - `name_kind`: whether a name in a person's field is a person's or an
   organization's, from your `-as person` and `-as organization` decisions,
   and from the main model's answers at 90% confidence or more.
@@ -125,8 +125,15 @@ weights with weights learned from your choices, one for each question:
   organization's handles is its own, from your approvals and rejections of
   its leads (`amass review accounts`, then `amass review approve` or
   `reject`), and from the main model's judgments of 90% or more on leads
-  still waiting. Once trained, it judges leads before the main model, as
-  advice unless `classifier_applies` is on.
+  you haven't decided. Once trained, it judges leads before the main model,
+  as advice unless `classifier_applies` is on.
+
+The `ownership` and `horizontal` models also learn to reject, when the
+decisions held out to check them show they tell your rejections apart
+reliably (90% precision). They then reject only what they are more sure of
+than anything you approved scored, and `amass ai status` shows both
+thresholds. A model trained before this approves only; train it again to
+let it reject.
 
 With a PostgreSQL or SQLite Asset Database, the review journal is kept in
 the database, so the decisions made by every engine and person on it are
@@ -159,7 +166,11 @@ the MCP ownership-gap tool. The model only ever ranks and decides candidates the
 rules already found attributable; weak and ambiguous candidates stay with the
 rules, and until a model is trained the static signal weights decide. The
 threshold for an automatic write is set above the highest score any rejected
-proposal received, so the model writes nothing a reviewer turned down. When the
+proposal received, so the model writes nothing a reviewer turned down. A
+model that learned to reject records a proposal it is that sure isn't owned
+as its rejection: `amass review approve` writes it anyway, and `amass review
+retract` takes it back for you to decide, after which automatic attribution
+leaves it alone. When the
 search behind a pass is cut short (its time ran out, or a limit stopped it),
 nothing is written automatically: the part not read could rule a candidate out,
 so every proposal waits for review.
@@ -186,9 +197,17 @@ domain:
   enumerations then never widen their scope to that domain again; what the
   run already collected stays in the database.
 
-A domain the model doesn't admit waits in the review journal for you. With
-attribution set to `journal` or `off`, or with no main model, every such
-domain waits for review. `amass review proposals` lists them under "Scope
+A domain the model rejects at 80% confidence or more is recorded as its
+automatic rejection, with its reason. Unlike your own rejection, it doesn't
+keep later enumerations away: `amass review approve` admits the domain the
+next time it's found, and `amass review retract` takes it back for you to
+decide, with no model deciding it again. A trained `horizontal` model
+answers first, admitting or rejecting the same way, and the main model is
+asked only about domains it isn't sure of.
+
+A domain the model is less sure of waits in the review journal for you, with
+its answer shown as advice. With attribution set to `journal` or `off`, or
+with no main model, every such domain waits for review. `amass review proposals` lists them under "Scope
 expansions". `amass review approve -proposal hdom-… -reviewer <name>` admits
 the domain the next time an enumeration finds it, and `amass review reject`
 keeps every later enumeration away from it.

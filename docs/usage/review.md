@@ -23,7 +23,7 @@ amass review retract -proposal dup-1a2b -reviewer jeff # undo it
 | `amass review approve -proposal <id> -reviewer <name>` | Apply a proposal |
 | `amass review approve -proposal <id> -as <kind> -reviewer <name>` | Say whether a name is a `person` or an `organization` |
 | `amass review reject -proposal <id> -reviewer <name>` | Decline a proposal |
-| `amass review retract -proposal <id> -reviewer <name>` | Undo an applied one |
+| `amass review retract -proposal <id> -reviewer <name>` | Undo an applied one, or take back an automatic rejection |
 | `amass review signals` | Why each ownership signal counts |
 | `amass review duplicate-signals` | Why each duplicate signal counts |
 | `amass review import-journal -journal <file>` | Move a journal file into the Asset Database, once |
@@ -75,9 +75,15 @@ backup. Trained models are still written beside the file.
   autonomous system tied to the organization by supporting evidence only.
   Approving lets the next enumeration that finds it admit it into scope;
   rejecting keeps every later one away from it; retracting an approved or
-  automatic expansion does the same from then on. When the main model was
-  asked and didn't admit it, its answer is shown as advice: that it would
-  reject the domain, or admit it below the confidence the policy asks for.
+  automatic expansion does the same from then on. When the main model is
+  asked, it decides on its own when it's confident: an admission is applied,
+  and a rejection at the policy's confidence (80 by default) or above is
+  recorded as rejected under the model's name (`amass-ai (model ...)`), with
+  its reason. Unlike your own rejection, it doesn't keep later runs away:
+  approve it to admit the domain, or retract it to put it back for your
+  review, where no model decides it again. A less certain answer is shown
+  as advice on the pending proposal: that it would reject the domain, or
+  admit it below the confidence the policy asks for.
 - **Enumeration** asks about a name it cannot place. A contact or a
   document sometimes gives an organization's name where a person's belongs,
   and when the words and what is already stored don't settle which it is,
@@ -99,6 +105,13 @@ backup. Trained models are still written beside the file.
   `options.ai.contributions.strong_evidence` is set, a contribution is
   supporting evidence only: it can't by itself lead to an automatic
   ownership relationship, scope expansion or merge.
+
+An automatic decision, by the main model or a trained classifier, is listed
+under its name (`amass-ai (model …)` or `amass-ai (classifier …)`) and is
+undone the same way as yours: retract an applied one, and approve or retract
+a rejection. Retracting a rejection puts the proposal back for you, and
+nothing automatic decides it again; once you decide a proposal, your
+decision stands.
 
 Each decision is reversible. Retracting a merge restores the duplicate and
 removes what the merge added, giving the record its own name back;
