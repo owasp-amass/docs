@@ -166,54 +166,47 @@ configuration decide which of these arrows the engine may follow, and how often.
 
 ---
 
-## :material-pipe: Pipelines: ordered stages of handlers
+## :material-pipe: Pipelines: phases of handlers
 
-The engine keeps **one pipeline per asset type**. A pipeline is a series of
-stages, and each stage holds the handlers registered at that **position**, from
-1 (first) to 50 (last). Every event of that type passes through every stage, in
-order.
+The engine keeps **one pipeline per asset type**. Each handler registers at a
+**position**, from 1 (first) to 50 (last), and the positions fall into four
+**phases** that every event of that type passes through in order:
 
-Here's the `FQDN` pipeline, simplified. Cheap, authoritative work comes first;
-slower or paid third-party sources come later; probes and wrap-up come last:
+| Phase | Positions | What runs |
+|---|---|---|
+| Resolve | 1–11 | DNS and the other work later handlers rely on, one position after another |
+| Collect | 12–39 | the data sources: certificate logs, registries, third-party APIs, … |
+| Probe | 40–49 | web archives, security.txt, identity, HTTP probes, storage buckets, … |
+| Derive | 50 | work that reads what the event has gathered, such as attribution |
 
 ```mermaid
 flowchart LR
-    IN(["FQDN event"]) --> P2["2 · DNS CNAME"]
-    P2 --> P3["3 · DNS A / AAAA"]
-    P3 --> P7["7 · subdomain<br/>walk"]
-    P7 --> P8["8 · DNS apex"]
-    P8 --> P9["9 · DNS TXT"]
-    P9 --> P10["10–15 · horizontals,<br/>known names, SRV,<br/>alterations, RDAP,<br/>WHOIS, look-alikes"]
-    P10 --> P20["20–39 · third-party<br/>sources: crt.sh,<br/>CertSpotter, VirusTotal,<br/>SecurityTrails, …"]
-    P20 --> P40["40 · web archives,<br/>MTA-STS, security.txt"]
-    P40 --> P41["41–43 · identity,<br/>HTTP probes,<br/>storage buckets"]
-    P41 --> OUT(["done"])
+    IN(["FQDN event"]) --> R["Resolve<br/>2 · CNAME → 3 · A/AAAA →<br/>7 · subdomains → 9 · TXT → 11"]
+    R --> C["Collect<br/>crt.sh · CertSpotter ·<br/>VirusTotal · RDAP · …<br/>all at once"]
+    C --> P["Probe<br/>archives · security.txt ·<br/>HTTP probes · buckets<br/>all at once"]
+    P --> D["Derive<br/>attribution · secrets"]
+    D --> OUT(["done"])
 ```
 
-Things to know about stages:
+Things to know about phases:
 
-- **Order matters, on purpose.** A later handler can rely on an earlier one's
-  work. For example, the DNS A/AAAA handler (position 3) skips names the CNAME
-  handler (position 2) already found to be aliases.
-- **Handlers that share a position run side by side.** The event moves on when
-  all of them have finished. A handler can claim a position for itself alone
-  (*exclusive*).
-- **Each stage handles several events at once**, up to the fewest instances any
-  of its handlers allows. So a slow data source limits only its own stage, not
-  the whole engine.
+- **Resolve runs in order, on purpose.** Its handlers depend on each other: the
+  DNS A/AAAA handler (position 3) skips names the CNAME handler (position 2)
+  already found to be aliases, and later handlers read which records a name
+  has.
+- **In the other phases, every plugin starts at once.** The event moves on when
+  all of them have finished, so a slow or rate-limited source holds up only
+  itself, not the probes or the sources behind it. A plugin's own handlers
+  still run in position order.
+- **Each handler handles several events at once**, up to its own instance
+  limit, and each phase takes up to 100 events of a session at a time.
+- **Probes are held to the probe gate** (see below), so starting everything at
+  once doesn't flood one target or a CDN's edge.
 - **A bad handler can't crash the engine.** If a handler panics, that event gets
   an error in the session log and everything else carries on.
 
-```mermaid
-flowchart TB
-    subgraph Stage["One stage (position 40 of the FQDN pipeline)"]
-        direction LR
-        E1["event A"] --> W["Wayback"] & CC["Common Crawl"] & M["MTA-STS"] & S["security.txt"]
-        W & CC & M & S --> J{"all finished?"}
-    end
-    J -->|yes| NEXT["next stage"]
-    E2["events B, C, … wait or run<br/>in parallel up to the<br/>stage's instance limit"] -.-> Stage
-```
+An enumeration can set `dispatch: positions` under `options:` to run every
+position one after another instead, as earlier versions of Amass did.
 
 ---
 
@@ -244,7 +237,7 @@ sequenceDiagram
         D->>D: wake the pump if the pipeline is running low
         D->>B: claim up to N assets of this type (leased)
         D->>P: append events to the pipeline's queue
-        P->>P: stages run the handlers
+        P->>P: phases run the handlers
         P-->>D: event finished
         D->>B: ack (done)
     end
@@ -280,7 +273,7 @@ flowchart LR
     SH --> S2["Session 2<br/>claim ≤ burst"]
     SH --> S3["Session 3<br/>claim ≤ burst"]
     S1 & S2 & S3 --> Q["Pipeline queue<br/>(≤ limit)"]
-    Q --> ST["Stages"]
+    Q --> ST["Phases"]
 ```
 
 A huge enumeration and a small one can share an engine: the small one keeps
@@ -531,7 +524,7 @@ A handler says:
 | Field | Meaning |
 |:--|:--|
 | **Event type** | Which asset type it works on: `FQDN`, `IPAddress`, `Organization`, … |
-| **Position** | Its stage in that pipeline, 1–50. |
+| **Position** | Its place in that pipeline, 1–50, which decides its phase. |
 | **Exclusive** | Whether it must have its position to itself. |
 | **Max instances** | How many events it may work on at once. |
 | **Transforms** | Which asset types it can produce, matched against the configuration's transformations. |
@@ -614,7 +607,7 @@ See [AI (Experimental)](../ai/index.md) for details.
 | **Asset** | A thing on the attack surface, typed by the Open Asset Model: an FQDN, IP address, certificate, organization, … |
 | **Event** | One asset being worked on within a session. |
 | **Session** | One enumeration: its configuration, scope, backlog and pipelines. |
-| **Pipeline** | The ordered stages of handlers for one asset type. |
+| **Pipeline** | The phases of handlers for one asset type: resolve, collect, probe, derive. |
 | **Handler** | One piece of a plugin that works on one asset type at one position. |
 | **Transformation** | An allowed path from one asset type to another through a plugin or source, with a TTL. |
 | **Backlog** | A session's durable queue of discovered assets waiting for, or finished with, a pipeline. |
