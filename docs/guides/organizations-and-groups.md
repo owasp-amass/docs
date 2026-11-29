@@ -84,5 +84,8 @@ Two records with the same name are often **different** companies in different
 jurisdictions. Amass treats a shared registry identifier (an LEI, D-U-N-S, EIN,
 and so on) as the strong signal, and surfaces same-company and affiliation
 candidates as [review](../usage/review.md) proposals for you to confirm — it does
-not merge them on a name match. The [`duplicates`](../usage/lenses.md) and
+not merge them on a name match. Two records linked to the same platform
+account, such as one social media profile, support a match but are never
+merged on that alone, since an agency or a parent can run one account for
+several organizations. The [`duplicates`](../usage/lenses.md) and
 [`identity`](../usage/lenses.md) lenses show these candidates.
