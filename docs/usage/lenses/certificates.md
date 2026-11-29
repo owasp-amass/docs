@@ -1,7 +1,8 @@
 # :material-certificate-outline: certificates
 
-The subject's TLS certificates — expired, expiring, weak, self-issued or
-overlong ones, and wildcards — the other domains a shared certificate covers,
+The subject's TLS certificates — expired, expiring, weak (signature or key
+size), self-issued or overlong ones, those presented for names they don't
+cover, and wildcards — the other domains a shared certificate covers,
 and the certificate authorities relied on. Part of [`amass lens`](../lenses.md).
 
 ```bash
@@ -13,8 +14,12 @@ amass lens certificates -org "Example Corp"
 
 A breakdown by issuing authority, certificates that **cover other domains**
 (multi-tenant certificates — a strong hint about shared hosting), and policy
-findings such as domains with **no CAA record**. Expiring, expired and weak
-certificates are surfaced first.
+findings such as domains with **no CAA record**. Expiring and expired
+certificates are surfaced first, then those a site presents for a name they
+don't cover (browsers reject them there), then weak ones: a SHA-1 or MD5
+signature, or a key smaller than 2048-bit RSA or a P-256 curve. Key sizes
+come from certificates collected by this release on; older records don't
+have them.
 
 ## Example
 

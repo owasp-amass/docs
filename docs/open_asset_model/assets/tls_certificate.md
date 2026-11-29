@@ -60,6 +60,7 @@ strong associations between services and the organizations operating them.
 | `subject_key_id`           | string   | :material-checkbox-blank-circle-outline: | Identifier for the certificate’s public key |
 | `authority_key_id`         | string   | :material-checkbox-blank-circle-outline: | Identifier for the public key used to sign this certificate |
 | `public_key_sha256`        | string   | :material-checkbox-blank-circle-outline: | Lower-case hex SHA-256 of the DER SubjectPublicKeyInfo; identifies the key pair itself, so certificates sharing it share a key |
+| `public_key_bits`          | integer  | :material-checkbox-blank-circle-outline: | Size of the public key in bits: the RSA modulus, or the elliptic curve's size (e.g., `2048`, `256`) |
 
 ## :material-certificate-outline: TLSCertificate Properties
 
