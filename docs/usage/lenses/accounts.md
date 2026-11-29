@@ -65,8 +65,13 @@ would surface them.
   documents collected.
 - Check a lead before acting on it, for example by looking for a link back to
   the organization on the profile.
-- Only accounts derived from profile URLs become review proposals
-  (`amass review accounts`). Stored profiles are already observations.
+- `amass review accounts -d <domain>` records review proposals for the
+  accounts derived from profile URLs, and for the organization's leads, with
+  the model's judgment beside each. Approving a lead (`amass review approve
+  -proposal <id>`) links it to the organization as a verified account;
+  `amass review retract` makes it a lead again, and rejecting it leaves it a
+  lead. Verified profiles are already observations, and people's leads
+  aren't proposed.
 - Handles tie an organization to its presence on third-party platforms — useful
   for attribution and for spotting impersonation accounts.
 
