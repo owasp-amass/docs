@@ -30,8 +30,8 @@ so the list is always complete.
 
 ## Where credentials come from
 
-A data source takes all of its credentials from the first of these that has
-any:
+Without `options.secrets` (see [Credential sets](#credential-sets)), a data
+source takes all of its credentials from the first of these that has any:
 
 1. Environment variables named `AMASS_SECRET_<SOURCE>_<FIELD>`: the source's
    name in capitals, with anything but letters and digits as `_`, and a field
@@ -55,7 +55,7 @@ export AMASS_SECRETS_KEY_FILE=~/.config/amass/secrets.key
 # store a key; the value is read from standard input, never a flag
 read -rs KEY && printf '%s' "$KEY" | amass secrets set Shodan apikey
 
-amass secrets list            # sources and fields, never values
+amass secrets list            # sets, sources and fields, never values
 amass secrets delete Shodan   # one source's credentials (or name a field)
 
 # move every credential to a new key, then give the engines the new key
@@ -68,6 +68,46 @@ change is recorded in the database's journal, without its value. Keep the
 key safe and backed up with the database: credentials can't be read without
 it. In the AI Compose stack, `./scripts/up` makes the key and the `secrets`
 service runs these commands.
+
+### Credential sets
+
+The database keeps credentials in named credential sets. Keys stored without
+`-set` are in the `shared` set. Keep other keys apart, such as each client's,
+by naming a set when you store them:
+
+```bash
+read -rs KEY && printf '%s' "$KEY" | amass secrets set -set acme Shodan apikey
+amass secrets list -set acme             # one set's credentials
+amass secrets delete -set acme Shodan    # one set's source
+```
+
+A set name is lower-case letters, digits, `-` and `_`. Choose the sets an
+enumeration uses in its configuration:
+
+```yaml
+options:
+  secrets:
+    set: acme              # this client's keys first
+    fallback: none         # and no other keys at all
+    sources:
+      Shodan: acme-trial   # except Shodan, which uses its own set
+```
+
+A data source takes all of its credentials from the first of these that has
+any:
+
+1. The set `sources` names for it.
+2. The set `set` names.
+3. The environment variables.
+4. The `fallback` set, which is `shared` unless you name another.
+
+`fallback: none` keeps the enumeration to the sets it names: the environment
+and the `shared` set aren't used, so one client's enumeration never uses
+another's keys. A source the named sets have no credentials for is skipped.
+
+The engine's log lists each source's credentials and where they came from,
+such as `Shodan (acme), Censys (environment)`, and the database's journal
+records the same for each session. Neither ever shows a value.
 
 When an enumeration finds a credential exposed by the target, such as a key
 in a web page, a document or a TXT record, Amass never uses or tests it. Reports show its

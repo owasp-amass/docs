@@ -191,6 +191,11 @@ the Asset Database's encrypted store. See
   limits, and the engine's probe gate bounds how many probes reach one
   domain, name or address at a time. `positions` runs them one after another,
   as earlier versions of Amass did.
+- `secrets` (object): the credential sets the enumeration takes data source
+  credentials from: `set`, a set to use first; `fallback`, the set used last
+  (default `shared`, or `none` for no other keys); and `sources`, a set for
+  single data sources. See
+  [Credential sets](data_sources.md#credential-sets).
 - `ai` (object): Optional model settings for `amass ai` and the MCP server;
   enumeration needs no model, and nothing here turns AI on by itself. See
   [`options.ai`](#optionsai) below.

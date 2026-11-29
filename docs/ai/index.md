@@ -101,8 +101,10 @@ what `describe_config` returns and in every diff, and a draft that sets
 any is refused. Keys are entered by the operator through a one-time local
 link (`data_source_key_link`) or `amass secrets set`, never written by the
 assistant. With a secrets key, they're stored encrypted in the Asset
-Database, where every engine on it uses them (see
-[data sources](../configuration/data_sources.md#credentials-outside-the-file)).
+Database, where every engine on it uses them. The link can store a key in a
+named credential set, such as one client's, that a configuration then selects
+(see [data sources](../configuration/data_sources.md#where-credentials-come-from)
+and [credential sets](../configuration/data_sources.md#credential-sets)).
 
 ## Learning from review
 
