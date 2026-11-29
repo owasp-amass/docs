@@ -1,8 +1,9 @@
 # :material-content-duplicate: lookalikes
 
 Registered domains one typing mistake from the subject's, or under another
-suffix, and whether each looks like the subject's own or another party's. Part
-of [`amass lens`](../lenses.md).
+suffix, and whether each looks like the subject's own or another party's, and
+the profiles under the organization's own handles that someone else holds on
+social and other platforms. Part of [`amass lens`](../lenses.md).
 
 ```bash
 amass lens lookalikes -d owasp.org
@@ -42,6 +43,11 @@ Not tied to it (15):
   receiving mail are the ones to watch.
 - **Name servers hint at intent.** Parking hosts (`afternic.com`) suggest a
   for-sale squat; a real mail/DNS setup suggests active use.
+- **Profiles under its handles held by others** are accounts with the
+  organization's handle that Amass found are not its own: nothing in the
+  profile has anything in common with the organization, or the AI judged it
+  someone else's. Some are squatting or impersonation; many are just another
+  holder of the same name.
 - **A lookalike is not automatically hostile** — many are defensive
   registrations or unrelated names. The lens surfaces candidates; you judge.
   Typo models follow Moore & Edelman (insertion, deletion, substitution,
