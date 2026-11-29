@@ -87,6 +87,22 @@ cr["ContactRecord"]
 crRel@{ shape: braces, label: "contact" }
 url --o crRel
 crRel --> cr
+
+linked["URL (sitemap, page or path)"]
+smRel@{ shape: braces, label: "sitemap" }
+url --o smRel
+smRel --> linked
+pageRel@{ shape: braces, label: "page" }
+url --o pageRel
+pageRel --> linked
+disRel@{ shape: braces, label: "disallowed" }
+url --o disRel
+disRel --> linked
+
+origin["FQDN (allowed origin)"]
+aoRel@{ shape: braces, label: "allowed_origin" }
+url --o aoRel
+aoRel --> origin
 ```
 
 ---
@@ -99,6 +115,10 @@ crRel --> cr
 | [`SimpleRelation`](../relations/simple_relation.md) | `file` | [`File`](./file.md) | Links the URL to the file that was served up at this location |
 | [`SimpleRelation`](../relations/simple_relation.md) | `fingerprint` | [`Identifier`](./identifier.md) | A fingerprint (e.g. an analytics identifier) of the page at this URL |
 | [`SimpleRelation`](../relations/simple_relation.md) | `contact` | [`ContactRecord`](./contact_record.md) | Contact information the page or file at this URL publishes, such as the contacts and links a `security.txt` lists or the owner domain and contact an `ads.txt` names |
+| [`SimpleRelation`](../relations/simple_relation.md) | `sitemap` | [`URL`](./url.md) | A sitemap the `robots.txt` at this URL names, or one the sitemap index at this URL lists |
+| [`SimpleRelation`](../relations/simple_relation.md) | `page` | [`URL`](./url.md) | A page the sitemap at this URL lists |
+| [`SimpleRelation`](../relations/simple_relation.md) | `disallowed` | [`URL`](./url.md) | A path the `robots.txt` at this URL asks crawlers not to visit, on the same origin |
+| [`SimpleRelation`](../relations/simple_relation.md) | `allowed_origin` | [`FQDN`](./fqdn.md) | A domain the cross-domain policy file at this URL (`crossdomain.xml`, `clientaccesspolicy.xml`) lets load the site's content |
 | [`SimpleRelation`](../relations/simple_relation.md) | `discloses` | [`Identifier`](./identifier.md) | A credential or cloud identifier found in what it published: an exposed secret (its kind and a hash, never the value) or an AWS access key ID or account ID |
 
 ---
