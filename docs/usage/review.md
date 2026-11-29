@@ -20,6 +20,7 @@ amass review retract -proposal dup-1a2b -reviewer jeff # undo it
 | Command | What it does |
 | :--- | :--- |
 | `amass review proposals` | List every proposal in the journal and its status |
+| `amass review applied` | List what the AI applied or rejected on its own, with each ID |
 | `amass review approve -proposal <id> -reviewer <name>` | Apply a proposal |
 | `amass review approve -proposal <id> -as <kind> -reviewer <name>` | Say whether a name is a `person` or an `organization` |
 | `amass review reject -proposal <id> -reviewer <name>` | Decline a proposal |
@@ -107,7 +108,9 @@ backup. Trained models are still written beside the file.
   ownership relationship, scope expansion or merge.
 
 An automatic decision, by the main model or a trained classifier, is listed
-under its name (`amass-ai (model …)` or `amass-ai (classifier …)`) and is
+under its name (`amass-ai (model …)` or `amass-ai (classifier …)`).
+`amass review applied` lists them all, the end of each enumeration counts
+them, and an assistant watching a run is told of each as it's made. It's
 undone the same way as yours: retract an applied one, and approve or retract
 a rejection. Retracting a rejection puts the proposal back for you, and
 nothing automatic decides it again; once you decide a proposal, your

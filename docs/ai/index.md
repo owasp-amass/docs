@@ -192,7 +192,8 @@ domain:
 - is investigated as part of the organization's scope from then on;
 - is recorded in the review journal as an automatic decision, which
   `watch_decisions` and the end-of-run summary report;
-- can be undone: `amass review applied` lists automatic decisions, and
+- can be undone: `amass review applied` lists automatic decisions, rejections
+  included, and
   `amass review retract -proposal <id> -reviewer <name>` retracts one. Later
   enumerations then never widen their scope to that domain again; what the
   run already collected stays in the database.
