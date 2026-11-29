@@ -178,6 +178,7 @@ nav:
     - Configuration: configuration/index.md
     - Data Sources: configuration/data_sources.md
     - Transformations: configuration/transformations.md
+    - Guiding an Enumeration: configuration/guiding.md
   - Asset Database:
     - Asset Database: asset_db/index.md
     - PostgreSQL: asset_db/postgres.md

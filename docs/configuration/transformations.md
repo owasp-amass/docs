@@ -211,9 +211,12 @@ in the Docker Compose project):
 | `policy-horizontal-discovery.yaml` | Finds the organization's other domains and networks, widening on strong evidence. |
 | `policy-third-party-mapping.yaml` | Identifies every vendor and provider, but investigates only the organization's own assets. |
 | `policy-broad-passive.yaml` | Passive sources for everything, active probing and document reading only on the footprint. |
+| `policy-accounts-and-people.yaml` | Checks public platforms for the organization's and its people's accounts, and links them on strong ties only. |
+| `seed-organization.yaml`, `seed-phone.yaml`, `seed-street-address.yaml` | Start from a company's name, a phone number or a street address. |
 
 Merge one into your `config.yaml`: its transformations replace yours with the
-same key, `default` included.
+same key, `default` included. [Guiding an enumeration](guiding.md) walks
+through when to use each.
 
 ## :material-star: What is `priority`?
 

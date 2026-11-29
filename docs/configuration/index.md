@@ -46,6 +46,10 @@ than the starting points.
   domains. Seed only: a shared or registered-agent address is held for
   review rather than enumerated.
 
+[Guiding an enumeration](guiding.md) shows how to start from an
+organization, a phone number or a street address, and the example files for
+each.
+
 **Example:**
 
 ```yaml
