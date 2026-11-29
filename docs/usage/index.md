@@ -86,7 +86,9 @@ lets Amass cover its services.
 Amass also reads the routing security records of the netblocks in scope, with
 no API key: the routing registry (IRR) route objects that name each netblock's
 maintainer, and the RPKI authorizations (ROAs) that say which autonomous
-systems may announce it. A netblock whose ROA authorizes the organization's
+systems may announce it. Two data sources do this, each its own plugin:
+`RIPEstat` reads a netblock's route objects and ROAs, and `RADb` reads the
+other routes each maintainer files. A netblock whose ROA authorizes the organization's
 own AS, or whose route objects are kept by a maintainer that files only the
 organization's routes, can join the scope. A maintainer that also files
 routes for other networks, such as an upstream ISP or a hosting provider,

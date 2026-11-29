@@ -155,6 +155,20 @@ certificate-transparency and passive-DNS sources such as:
 - **ThreatMiner** — subdomains from ThreatMiner's domain intelligence
   API (`api.threatminer.org`).
 
+Every data source is its own plugin, named as in the table below, so each has
+its own `ttl`, its own transformations (such as `FQDN->Keybase` or
+`IPAddress->Spamhaus-DROP`) and its own lines in the engine log. Other key-less
+sources include:
+
+| What they find | Data sources (plugin names) |
+| --- | --- |
+| Code-host organizations | `GitHub-Organizations`, `GitLab-Groups` |
+| Published packages | `Maven-Central`, `npm-Registry`, `NuGet`, `crates.io`, `RubyGems`, `Packagist` |
+| Platform profiles for footprint handles | `GitHub-Users`, `GitLab-Users`, `Docker-Hub-Users`, `Codeberg-Users`, `Keybase`, `DEV-Community`, `Mastodon-Social`, `Bluesky`, `Telegram`, `Linktree` |
+| Reputation listings of addresses and netblocks | `Spamhaus-DROP`, `Tor-Exit-List`, `FireHOL` |
+| Routing records of netblocks | `RIPEstat` (route objects and RPKI), `RADb` (a maintainer's other routes) |
+| Identity tenants and sign-in hosts | `Microsoft-Identity`, `Okta`, and `Identity`, which asks the organization's own hosts |
+
 They query public endpoints that are rate-limited rather than
 credentialed, so they work out of the box. You can still give a key-less
 source a `ttl` in `datasources.yaml` to control how long its results are
@@ -165,6 +179,27 @@ datasources:
   - name: CertSpotter
     ttl: 1440 # reuse results for one day
 ```
+
+---
+
+## Opt-in breach-exposure sources
+
+Two sources report which known data breaches an in-scope email address appears
+in: breach name, date and the categories of data exposed, never the leaked
+secret. They run only when you add them to `datasources.yaml`, each under its
+own name:
+
+```yaml
+datasources:
+  - name: XposedOrNot      # free, no key
+  - name: HaveIBeenPwned   # needs a key
+    creds:
+      account:
+        apikey: <your key>
+```
+
+Each is its own data source, so each has its own `ttl` here and its own
+transformations (`Identifier->XposedOrNot`).
 
 ---
 
