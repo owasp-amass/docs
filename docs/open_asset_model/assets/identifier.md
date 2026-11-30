@@ -59,6 +59,7 @@ identity and traceability across systems and time.
 | Property Type       | Property Name       | Description   |
 | :-----------------: | :-----------------: | :------------ |
 | [`SimpleProperty`](../properties/simple_property.md) | `last_monitored` | Tracks when a data source was last queried regarding this Identifier |
+| [`SimpleProperty`](../properties/simple_property.md) | `email_domain` | The registered domain of an `email` Identifier's address |
 | [`SourceProperty`](../properties/source_property.md) | Source Plugin Name | Indicates that the specified data source discovered this Identifier |
 | [`SimpleProperty`](../properties/simple_property.md) | `trademark_office` | The office that registered a `trademark` Identifier (e.g., `USPTO`) |
 | [`SimpleProperty`](../properties/simple_property.md) | `seller_name` | The seller an ad system's sellers.json names for an `ads_seller` account |

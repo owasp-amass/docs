@@ -39,6 +39,8 @@ internet or internal networks.
 | Property Type       | Property Name       | Description   |
 | :-----------------: | :-----------------: | :------------ |
 | [`SimpleProperty`](../properties/simple_property.md) | `last_monitored` | Tracks when a data source was last queried regarding this FQDN |
+| [`SimpleProperty`](../properties/simple_property.md) | `caa_account` | The account URI (`accounturi`) one of the name's CAA `issue` or `issuewild` records binds issuance to |
+| [`SimpleProperty`](../properties/simple_property.md) | `dkim_key` | The SHA-256 of the public key a DKIM record at the name publishes (on a `<selector>._domainkey` name) |
 | [`SourceProperty`](../properties/source_property.md) | Source Plugin Name | Indicates that the specified data source discovered this FQDN |
 | [`DNSRecordProperty`](../properties/dns_property.md) | `dns_record` | Represents a DNS record for this FQDN that provides only data |
 
