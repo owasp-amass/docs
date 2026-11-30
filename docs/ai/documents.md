@@ -6,6 +6,10 @@ made them, user directory names, email addresses, host names, phone numbers
 and the GPS position of embedded photos. See the
 [`File`](../open_asset_model/assets/file.md) asset for everything stored.
 
+A scanned PDF has pictures of its pages instead of text. Without a model,
+Amass reads the first 16 pages with Tesseract, which the Compose images
+include, so a scan's email addresses, host names and links are found too.
+
 With a **document model** configured, Amass can also read the text of those
 documents and learn from what they say: the organization's units and parent
 companies, its suppliers and partners, the systems it runs, its addresses, and
