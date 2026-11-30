@@ -152,9 +152,11 @@ organization's own namespace (such as edu.example.app for example.edu), can join
 the scope. One that declares another shared app, such as a learning platform's
 that every customer declares, or an app from the same developer account only
 goes to review, and a name that is an alias of a SaaS platform's host is not
-read as the organization's. The domains a site's cross-domain policy files
-(crossdomain.xml and clientaccesspolicy.xml) let load its content are recorded
-like the origins its CORS headers allow, and only go to review.
+read as the organization's. A site that assetlinks.json lets use the sign-ins
+saved for the organization's site, which a site only allows for sites with the
+same accounts, can join the scope too. The domains a site's cross-domain policy
+files (crossdomain.xml and clientaccesspolicy.xml) let load its content are
+recorded like the origins its CORS headers allow, and only go to review.
 
 Amass also reads a site's web app manifest, whose name it keeps and whose
 related Google Play apps join the app evidence above; the Matrix well-known
