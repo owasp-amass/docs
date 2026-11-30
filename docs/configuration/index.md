@@ -177,6 +177,13 @@ the Asset Database's encrypted store. See
   none: the archives are read only while the enumeration has other work.
   Longer holds, such as `2h`, suit runs that can wait for the archives. At
   most `24h`.
+- `exposure_checks` (bool, default `false`): in active mode, also ask each
+  live web host in scope, once per path, for well-known files and pages that
+  expose source control, environment files and server internals (`/.git/HEAD`,
+  `/.env`, `/server-status`, `/actuator`, `/metrics`, OpenAPI documents, error
+  logs and similar). A path is reported only when its answer is what the check
+  looks for. Off by default, since the requests look like a scanner's to the
+  target.
 - `join_running_jobs` (bool, default `true`): when engines share a
   PostgreSQL or SQLite Asset Database and another engine is already
   enumerating the same scope, join that enumeration and share its work.

@@ -45,6 +45,13 @@ left unprotected by mistake.
 - Amass also flags a **credentials-in-URL** class (a password written into a
   link). Treat any such value as disclosed and rotate it — for that reason this
   guide does not reproduce the offending URLs.
+- **Exposed files and server internals** appear only when the exposure checks
+  ran: in active mode with `exposure_checks: true` under `options`. Amass then
+  asks each live web host for a short list of well-known paths, such as
+  `/.git/HEAD`, `/.env`, `/server-status`, `/actuator`, `/metrics` and
+  `/elmah.axd`, once each, and reports a path only when its answer is the file
+  or page the check looks for. A credential found in one is stored only as its
+  kind and a hash, and appears under leaked credentials.
 - Exposure is a **summary**; the [`dangling`](dangling.md),
   [`certificates`](certificates.md) and [`vulnerable`](vulnerable.md) lenses go
   deeper on their own areas.
