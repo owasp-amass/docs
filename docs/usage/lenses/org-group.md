@@ -36,7 +36,14 @@ proposals add units.
 
 - **A single-node group** means no control relationships are stored yet — not
   that the company has none. The footer names how they get populated: GLEIF
-  (by LEI) for parents/subsidiaries, and reviewed proposals for units.
+  (by LEI) and USAspending (the SAM.gov parent of a federal award recipient)
+  for parents and subsidiaries, and reviewed proposals for units.
+- **Unit proposals** pair a parent and a unit whose names show the hierarchy
+  (SUNY Polytechnic Institute under State University of New York) when they
+  share a postal address or a registry identifier, or, with less confidence,
+  when a host of the parent's domain names a host of the unit's domain (a DNS
+  record pointing to it, a redirect, or a content source or allowed origin of
+  its site).
 - **Jurisdiction and registration** (`US-DE, reg 4710875`) come from the stored
   organization record and are the strong keys that distinguish same-named
   companies.
