@@ -167,16 +167,17 @@ the Asset Database's encrypted store. See
 - `active` (bool): Enable active enumeration (e.g., zone transfers, certificate
   checks).
 - `background_hold` (duration, default `20m`): how long an enumeration keeps
-  working on background collection once its other work is done. The web
-  archives (the Wayback Machine and Common Crawl) can take an hour to answer
-  for a big domain, so they're read beside the rest of the enumeration, one
-  domain at a time, and never hold it up. An archive that doesn't answer is
-  asked again 5 and then 15 minutes later in the same run. A domain still
-  waiting when the hold runs out is left for the next run, and the log says
-  so. `0` waits for
-  none: the archives are read only while the enumeration has other work.
-  Longer holds, such as `2h`, suit runs that can wait for the archives. At
-  most `24h`.
+  working on background collection once its other work is done. The web archives
+  (the Wayback Machine and Common Crawl) can take an hour to answer for a big
+  domain, so they're read beside the rest of the enumeration, one domain at a
+  time, and never hold it up. Each archive is asked first for the domain's
+  documents (PDF and Office files), a small query that answers quickly, so
+  documents are fetched while the full list is still being read. An archive that
+  doesn't answer is asked again 5 and then 15 minutes later in the same run. A
+  domain still waiting when the hold runs out is left for the next run, and the
+  log says so. `0` waits for none: the archives are read only while the
+  enumeration has other work. Longer holds, such as `2h`, suit runs that can
+  wait for the archives. At most `24h`.
 - `exposure_checks` (bool, default `false`): in active mode, also ask each
   live web host in scope, once per path, for well-known files and pages that
   expose source control, environment files and server internals (`/.git/HEAD`,
