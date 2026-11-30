@@ -46,10 +46,11 @@ Services:
   web, but services on 8080/8443 are worth noting — the lens flags services on
   unusual ports.
 - **`runs <product>`** is identified software (Next.js, Express, nginx), taken
-  from headers and banners, the stored page (its title names consoles such
-  as Jenkins or Grafana, and a WordPress generator tag gives its release) and
-  the names of the cookies a service set (such as PHP's `PHPSESSID`). That product-and-version is what
-  [`vulnerable`](vulnerable.md) checks against CVE data.
+  from headers and banners, the stored page (its title names consoles such as
+  Jenkins or Grafana, and a WordPress generator tag gives its release) and the
+  names of the cookies a service set (such as PHP's `PHPSESSID`). That
+  product-and-version is what [`vulnerable`](vulnerable.md) checks against CVE
+  data.
 - **The certificate** on each line — its subject and expiry — lets you spot a
   name served under a different certificate (e.g. `genai.owasp.org` under
   `tls.examplehost.com`, `training.owasp.org` under `labs.example.net`), which

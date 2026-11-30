@@ -15,9 +15,9 @@ amass lens exposure -org "Example Corp"
 
 Findings grouped into classes, each with a short rationale for why it matters
 and the services or URLs that fall into it. A known console, such as Jenkins,
-Grafana, phpMyAdmin, GlobalProtect or cPanel, is recognized by the title of
-the page a probe stored for it and listed under its class with the product's
-name; other sign-in pages fall under login pages. It is a triage view that points you
+Grafana, phpMyAdmin, GlobalProtect or cPanel, is recognized by the title of the
+page a probe stored for it and listed under its class with the product's name;
+other sign-in pages fall under login pages. It is a triage view that points you
 at the handful of things worth looking at first, drawn from stored probes.
 
 ## Example

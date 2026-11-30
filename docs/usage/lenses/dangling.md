@@ -53,10 +53,10 @@ Aliases to outside names with no stored address (5):
 
 ## Reading it
 
-- **Confirmed takeovers come first,** then claimable aliases. The example points `oldproject.owasp.org`
-  at a GitHub Pages name with no resolving address — if that Pages site was
-  deleted, someone could register it and take over the subdomain. The finding
-  links to the provider's own takeover-verification docs.
+- **Confirmed takeovers come first,** then claimable aliases. The example
+  points `oldproject.owasp.org` at a GitHub Pages name with no resolving address
+  — if that Pages site was deleted, someone could register it and take over the
+  subdomain. The finding links to the provider's own takeover-verification docs.
 - **Unresolved aliases** (to app-hosting, fundraising and mail-delivery
   targets) are weaker signals: the target may simply not be in the database
   yet, or may be inactive.

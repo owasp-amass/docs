@@ -137,8 +137,9 @@ amass enum -d owasp.org
 
 `seed-organization.yaml` seeds the company's name. Every organization source
 runs on it, and the domains, netblocks and autonomous systems horizontal
-discovery ties to it join the footprint when the evidence scores 85 or more. Names are ambiguous, so add a
-domain you know is the organization's when you have one.
+discovery ties to it join the footprint when the evidence scores 85 or more.
+Names are ambiguous, so add a domain you know is the organization's when you
+have one.
 
 ### A phone number
 
