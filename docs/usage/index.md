@@ -94,6 +94,15 @@ organization's routes, can join the scope. A maintainer that also files
 routes for other networks, such as an upstream ISP or a hosting provider,
 only sends its netblocks for review.
 
+An ISP that reassigns a network to a customer often names it after the customer
+(EXISP-UTICA-01 for utica.edu), even when the registration hides the customer as
+"Private Customer". When one of the organization's own names resolves into such
+a network, and a word of the network's name is the first label of that name's
+domain, the network can join the scope. On ARIN's registry, Amass also searches
+for the other networks named the same way (EXISP-UTICA-*), which join the scope
+when their names carry the label too. A name alone, with no address of the
+organization's in the first network, never counts.
+
 Each domain's SOA record names the zone's administrator mailbox. Another
 domain whose zone names the same mailbox at one of the organization's own
 domains can join the scope; one that shares an outside mailbox, such as a web

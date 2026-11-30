@@ -54,6 +54,7 @@ services in a meaningful real-world context.
 | Property Type | Property Name | Description |
 |:-------------:|:-------------:|:------------|
 | [`SimpleProperty`](../properties/simple_property.md) | `last_monitored` | Timestamp of the last time this record was updated or verified |
+| [`SimpleProperty`](../properties/simple_property.md) | `net_name_search` | The registry search pattern of the networks named like this one (such as `EXISP-UTICA-*`), on the record searched for and on each record the search found |
 | [`SourceProperty`](../properties/source_property.md) | Source Plugin Name | Indicates which data source retrieved the registration |
 
 ## :material-file-cabinet: IPNetRecord Outgoing Relations
