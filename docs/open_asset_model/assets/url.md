@@ -103,6 +103,11 @@ origin["FQDN (allowed origin)"]
 aoRel@{ shape: braces, label: "allowed_origin" }
 url --o aoRel
 aoRel --> origin
+
+delegate["FQDN (delegated host)"]
+dlRel@{ shape: braces, label: "delegate" }
+url --o dlRel
+dlRel --> delegate
 ```
 
 ---
@@ -119,6 +124,7 @@ aoRel --> origin
 | [`SimpleRelation`](../relations/simple_relation.md) | `page` | [`URL`](./url.md) | A page the sitemap at this URL lists |
 | [`SimpleRelation`](../relations/simple_relation.md) | `disallowed` | [`URL`](./url.md) | A path the `robots.txt` at this URL asks crawlers not to visit, on the same origin |
 | [`SimpleRelation`](../relations/simple_relation.md) | `allowed_origin` | [`FQDN`](./fqdn.md) | A domain the cross-domain policy file at this URL (`crossdomain.xml`, `clientaccesspolicy.xml`) lets load the site's content |
+| [`SimpleRelation`](../relations/simple_relation.md) | `delegate` | [`FQDN`](./fqdn.md) | A host the well-known file at this URL delegates a service to, such as the Matrix homeserver a domain's `/.well-known/matrix` files name |
 | [`SimpleRelation`](../relations/simple_relation.md) | `discloses` | [`Identifier`](./identifier.md) | A credential or cloud identifier found in what it published: an exposed secret (its kind and a hash, never the value) or an AWS access key ID or account ID |
 
 ---

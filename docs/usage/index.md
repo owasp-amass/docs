@@ -155,3 +155,11 @@ goes to review, and a name that is an alias of a SaaS platform's host is not
 read as the organization's. The domains a site's cross-domain policy files
 (crossdomain.xml and clientaccesspolicy.xml) let load its content are recorded
 like the origins its CORS headers allow, and only go to review.
+
+Amass also reads a site's web app manifest, whose name it keeps and whose
+related Google Play apps join the app evidence above; the Matrix well-known
+files, whose chat homeserver host is recorded and, when in scope, collected;
+the NodeInfo document of a fediverse server, whose software and version are
+listed with the service; and humans.txt, whose credited names become people
+when they read as people's names, and whose email addresses and links are kept
+as the site's contacts.
