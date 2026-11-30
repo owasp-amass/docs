@@ -164,6 +164,14 @@ or street address that of whoever holds it. A vendor's identifiers and
 contact details take the vendor's standing, so identifying every organization
 doesn't spread the rest of the work to vendors.
 
+To see why a collector did or didn't run on an asset during an enumeration,
+ask your assistant to use the MCP `scope_view` tool with the run and the
+asset. It shows the run's scope and where the asset stands: in scope, admitted
+or not considered, whether it matches a scope entry exactly or only as a near
+spelling (which doesn't count), any admission decision about it, and whether
+it's waiting for the scope to grow. The engine API serves the same answer at
+`GET /sessions/{token}/standing/{id}`.
+
 Probing is held tighter: the port, banner and SSH probes, and HTTP probes of
 names and addresses, run only on an address or name the scope takes in by
 itself, whatever the `reach`. An address that only an in-scope name resolves
