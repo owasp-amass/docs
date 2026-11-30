@@ -28,6 +28,7 @@ amass review retract -proposal dup-1a2b -reviewer jeff # undo it
 | `amass review signals` | Why each ownership signal counts |
 | `amass review duplicate-signals` | Why each duplicate signal counts |
 | `amass review import-journal -journal <file>` | Move a journal file into the Asset Database, once |
+| `amass review export-journal -output <file>` | Write the Asset Database's journal to a file |
 
 Review shares `-format`, `-dir` and `-config` with the other subcommands,
 and takes `-journal <file>` to choose the journal (by default the one
@@ -51,6 +52,18 @@ amass review import-journal -journal /path/to/review.jsonl
 
 Importing the same file again does nothing. The file stays where it is, as a
 backup. Trained models are still written beside the file.
+
+Before you empty or replace the Asset Database, export the journal so its
+decisions aren't lost, then import the file into the new database. The
+decisions are what `amass ai train` learns from:
+
+```bash
+amass review export-journal -output /path/to/review-export.jsonl
+amass review import-journal -journal /path/to/review-export.jsonl
+```
+
+With Docker Compose, write the file under `/data`, which is `data/state` on
+the host, so it outlives the database.
 
 ## :material-source-branch: What produces proposals
 
