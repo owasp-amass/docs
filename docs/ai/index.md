@@ -208,8 +208,9 @@ asked only about domains it isn't sure of.
 
 A domain the model is less sure of waits in the review journal for you, with
 its answer shown as advice. With attribution set to `journal` or `off`, or
-with no main model, every such domain waits for review. `amass review proposals` lists them under "Scope
-expansions". `amass review approve -proposal hdom-… -reviewer <name>` admits
+with no main model, every such domain waits for review.
+`amass review proposals` lists them under "Scope expansions".
+`amass review approve -proposal hdom-… -reviewer <name>` admits
 the domain the next time an enumeration finds it, and `amass review reject`
 keeps every later enumeration away from it.
 

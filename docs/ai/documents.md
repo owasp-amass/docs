@@ -7,7 +7,7 @@ and the GPS position of embedded photos. See the
 [`File`](../open_asset_model/assets/file.md) asset for everything stored.
 
 A document that lists a person beside an email address whose mailbox spells
-the name, such as Jane Doe beside jdoe@example.com, gives Amass that person
+the name, such as Jane Doe beside `jdoe@example.com`, gives Amass that person
 too, without a model. The `Person` is linked to the address and to a phone
 number on the same line.
 
