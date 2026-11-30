@@ -44,11 +44,26 @@ source so they can be excluded individually.
 | Source | Region | What it adds |
 | :--- | :--- | :--- |
 | USAspending | US | Federal contracts and assistance; the recipient's UEI and its parent in the SAM.gov entity hierarchy, stored as the parent organization's subsidiary |
-| NSF, NIH-RePORTER, SBIR | US | Federal research grants |
+| NSF, NIH-RePORTER, SBIR | US | Federal research grants, and the recipient's UEI |
 | ProPublica | US | Nonprofit 990 data (EIN, address, contributions) |
 | SEC-EDGAR | US | CIK, Form D raises, business phone and address, subsidiaries from the annual report |
 | TED | EU | European public procurement |
 | OCDS publishers | International | Public procurement (see below) |
+
+### Awards under another legal name
+
+Some organizations receive federal awards under a registration whose legal name
+is not their own. A public university campus, for example, often receives them
+under its university system's research foundation or board of regents, with its
+own Unique Entity ID (UEI) under that shared name. A search by the campus's name
+finds none of these awards.
+
+The research grant sources list the campus under its own name and give its UEI.
+Amass stores that UEI on the organization and then searches USAspending by it,
+so the awards made under the UEI are the campus's whatever legal name they
+carry. Once an organization's UEI is known, only awards made under it count as
+its awards, so a research foundation is credited with its own awards, not with
+every campus's. The foundation's legal name is never stored on the campus.
 
 ## Open Contracting (OCDS)
 
