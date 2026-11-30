@@ -43,7 +43,7 @@ source so they can be excluded individually.
 
 | Source | Region | What it adds |
 | :--- | :--- | :--- |
-| USAspending | US | Federal contracts and assistance |
+| USAspending | US | Federal contracts and assistance; the recipient's UEI and its parent in the SAM.gov entity hierarchy, stored as the parent organization's subsidiary |
 | NSF, NIH-RePORTER, SBIR | US | Federal research grants |
 | ProPublica | US | Nonprofit 990 data (EIN, address, contributions) |
 | SEC-EDGAR | US | CIK, Form D raises, business phone and address, subsidiaries from the annual report |
