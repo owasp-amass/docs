@@ -9,7 +9,8 @@ and the GPS position of embedded photos. See the
 A document that lists a person beside an email address whose mailbox spells
 the name, such as Jane Doe beside `jdoe@example.com`, gives Amass that person
 too, without a model. The `Person` is linked to the address and to a phone
-number on the same line.
+number on the same line. An author the document's metadata names is linked
+the same way to an address in its text whose mailbox spells the name.
 
 A scanned PDF has pictures of its pages instead of text. Without a model,
 Amass reads the first 16 pages with Tesseract, which the Compose images
