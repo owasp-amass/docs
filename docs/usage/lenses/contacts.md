@@ -17,7 +17,9 @@ where it was found:
 - **contact record**: a registration (RDAP/WHOIS) or other contact record, an
   organization or a person names it.
 - **document**: a document on one of its domains contains it, such as a
-  phone number or email address in a published report.
+  phone number or email address in a published report. A person counts as a
+  contact here only when the document lists them with their own email address
+  or phone; a name a document only mentions is left out.
 - **collected**: an address at one of its domains that the enumeration found
   elsewhere, such as on a web page. It's shown only when nothing more specific
   names the address.
