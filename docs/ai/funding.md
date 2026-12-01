@@ -65,6 +65,17 @@ carry. Once an organization's UEI is known, only awards made under it count as
 its awards, so a research foundation is credited with its own awards, not with
 every campus's. The foundation's legal name is never stored on the campus.
 
+### One award from several sources
+
+The same federal grant can be stored by more than one source: USAspending
+records the whole award, NSF the same award under its own number, and NIH
+RePORTER one record for each budget year of the project. The funding report
+recognizes them by the award number each source's ID carries, so a grant
+counts once. When USAspending holds the award, its record stands for the
+whole award, the other records are listed as stored under it, and they aren't
+added to the total again. When it doesn't, each budget year counts, since each
+is money the organization received.
+
 ## Open Contracting (OCDS)
 
 Amass reads public procurement published in the Open Contracting Data Standard
