@@ -52,6 +52,7 @@ assessment pipelines.
 | :-----------------: | :-----------------: | :------------ |
 | [`SimpleProperty`](../properties/simple_property.md) | `last_monitored` | Tracks when a data source was last queried regarding this URL |
 | [`SourceProperty`](../properties/source_property.md) | Source Plugin Name | Indicates that the specified data source discovered this URL |
+| [`HTTPResponseProperty`](../properties/http_response_property.md) | `http_response` | The status and response headers a web server answered a request for this URL with |
 
 ## :octicons-browser-24: URL Outgoing Relations
 

@@ -49,6 +49,7 @@ Each property answers three questions:
 | `SimpleProperty`      | Generic key-value metadata                   | Tag a domain with `last_monitored = 2025-06-20` |
 | `SourceProperty`      | The data source that discovered it, with a confidence | Record that `RDAP` found an IP with confidence `75` |
 | `DNSRecordProperty`   | Structured DNS lookup result                 | Record an `A` record resolution for an FQDN |
+| `HTTPResponseProperty` | A web server's answer for a URL             | Record that a login page answered 200 and set a `Secure` cookie |
 | `VulnProperty`        | Basic vulnerability data                     | Attach `CVE-2023-1234` to a service asset |
 
 Each property is evaluated in the context of its parent asset or relation and

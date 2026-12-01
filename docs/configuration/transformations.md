@@ -79,6 +79,7 @@ Each transformation follows this format:
   priority: <int>      # Optional override
   reach: <scope|footprint|connected|any>  # Optional expansion policy
   hops: <int>          # With reach: connected
+  active: <bool>       # With a plugin name: false turns it off
 ```
 
 Use `->ALL` as a wildcard to enable **all available transformations from a given
@@ -92,6 +93,20 @@ FQDN->ALL:
 
 This enables all known FQDN transformations (e.g., `FQDN->IPAddress`,
 `FQDN->DomainRecord`, etc.).
+
+To turn one plugin off for one asset type, name it with `active: false`. This
+stops the web crawler, which runs on the web services Amass finds, and leaves
+everything else on:
+
+```yaml
+Service->ALL:
+Service->Crawler:
+  active: false
+```
+
+`active` applies to a plugin's name only, not to an asset type, `->ALL` or
+`default`. To turn plugins off for every asset type they handle, list them in
+an `->ALL` transformation's `exclude`.
 
 ## :page_facing_up: Example Config Breakdown
 

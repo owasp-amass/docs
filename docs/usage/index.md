@@ -174,3 +174,19 @@ the NodeInfo document of a fediverse server, whose software and version are
 listed with the service; and humans.txt, whose credited names become people
 when they read as people's names, and whose email addresses and links are kept
 as the site's contacts.
+
+In active mode, Amass also crawls each live web host in scope with its built-in
+crawler. It reads the site's robots.txt first and never visits a page the file
+asks crawlers to skip. When robots.txt can't be read, it visits nothing. It
+then follows the site's own links from the home page, at most 50 pages,
+spaced like the other requests to that host. Each page it reads is stored with
+its title and the links it gives, so pages, documents and host names that only
+the site links to are found. Documents it finds on hosts in scope are read by
+the document collector, and host names in scope that it finds are collected.
+A page with a password form is noted on its URL. Every answer, redirects and
+errors too, keeps its status and response headers on its URL, without the
+headers that change with every answer (dates, request IDs, cookie values), so
+a change in what the site sends shows up. Links to other organizations' sites
+are stored but never visited. A `Service->Crawler` transformation with
+`active: false` turns the crawler off (see
+[Transformations](../configuration/transformations.md)).
