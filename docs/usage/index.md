@@ -177,9 +177,13 @@ as the site's contacts.
 
 In active mode, Amass also crawls each live web host in scope with its built-in
 crawler. It reads the site's robots.txt first and never visits a page the file
-asks crawlers to skip. When robots.txt can't be read, it visits nothing. It
-then follows the site's own links from the home page, at most 50 pages,
-spaced like the other requests to that host. Each page it reads is stored with
+asks crawlers to skip. It follows a robots.txt redirect to another host in
+scope; when the file is missing or redirects out of scope, there are no rules,
+and when it can't be read (a server error or no answer), it visits nothing.
+It then follows the site's own links from the home page, at most 200 pages and
+five minutes a host, spaced like the other requests to that host. Host names in
+scope that a site links to are crawled too, a few per site, so a site whose
+service was found by an earlier run still gets read. Each page it reads is stored with
 its title and the links it gives, so pages, documents and host names that only
 the site links to are found. Documents it finds on hosts in scope are read by
 the document collector, and host names in scope that it finds are collected.
