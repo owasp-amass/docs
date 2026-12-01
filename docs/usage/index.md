@@ -192,9 +192,14 @@ A page with a password form is noted on its URL. Every answer, redirects and
 errors too, keeps its status and response headers on its URL, without the
 headers that change with every answer (dates, request IDs, cookie values), so
 a change in what the site sends shows up. Links to other organizations' sites
-are stored but never visited. A host that serves the same home page as a
-site already crawled in the run (a catch-all virtual host) is read no further
-than that page, which is noted as the same site. A host that doesn't answer at
+are stored but never visited. Each page keeps its own freshness (the
+`URL->File` TTL in the transformations): a page read within it is not fetched
+again, and the crawl continues through the links stored for it, so a later
+run fetches only what is new or stale. A host that serves the same site as
+another (a catch-all virtual host), because its first page names the other
+host as its canonical address or repeats a page already crawled in the run,
+is read no further than that page, is noted as the same site, and is skipped
+by later runs while that note is fresh. A host that doesn't answer at
 all is not marked crawled, so the next run tries it again; the same holds for
 the other web files (robots.txt, sitemaps, app-association and policy files). A `Service->Crawler` transformation with
 `active: false` turns the crawler off (see

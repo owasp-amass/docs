@@ -23,6 +23,11 @@ subject's hosts those pages are on, the hosts the scripts come from, and
 whether any is loaded over plain HTTP. A host in front of which a CDN or web
 firewall sits (a CNAME to the CDN's name) is read like any other.
 
+Names that serve another host's site are listed together under that site:
+when the crawler finds that a host's home page repeats one it already read in
+the run (a catch-all virtual host answering for many names), it reads that
+host no further, and the lens shows "N name(s) serve the same site as …".
+
 ## Example
 
 Run against `owasp.org` (1347 URLs stored; excerpt):
