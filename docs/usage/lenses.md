@@ -130,8 +130,9 @@ The services stored for what the subject controls: where each listens, its
 type, the software its response headers and banners name (`nginx 1.24.0`,
 `OpenSSH 9.6p1`), the certificates it presented, and recognized web
 applications, and the software the crawled pages name. It flags services on
-unusual ports and weak or expiring certificates. Software is identified from stored evidence when asked, never
-written down, since a banner can be hidden or faked.
+unusual ports and weak or expiring certificates. Software is identified from
+stored evidence when asked, never written down, since a banner can be hidden or
+faked.
 
 ### [web](lenses/web.md)
 
