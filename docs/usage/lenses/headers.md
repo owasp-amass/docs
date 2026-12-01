@@ -16,6 +16,14 @@ specific headers it is missing. The checked set covers Content-Security-Policy,
 Strict-Transport-Security (HSTS), X-Content-Type-Options and X-Frame-Options,
 plus cookie flags.
 
+When the built-in crawler read a host's site (active mode), a **Crawled
+pages** section follows, one line per host: how many answers were read, the
+software the answers' headers name, the paths whose answers set a cookie
+without the Secure or HttpOnly flag, and any sign-in page (a page with a
+password form) missing HSTS, a Content-Security-Policy or clickjacking
+protection. A host with no web service headers stored is judged from its
+crawled home page instead, marked "(home page, from the crawl)".
+
 ## Example
 
 Run against `owasp.org` (excerpt):
@@ -49,6 +57,14 @@ HTTP security headers of owasp.org and open web application security project.
 - **"name(s) served by"** groups the names that are aliases (CNAMEs) of a SaaS
   platform's name, such as a translation service's, since that platform's
   server answers for all of them: their gaps are shown once, for the platform.
+- **A sign-in page missing headers** (`login_page_unhardened`) matters more
+  than the same gap on a brochure page: it is where passwords are typed. A
+  page is listed once per path, however many query strings it was crawled
+  with.
+- **Software on crawled pages** often names what the service probes did not
+  see, such as a CMS or framework version on a deeper path; the
+  [`services`](services.md) and [`vulnerable`](vulnerable.md) lenses list and
+  check it too.
 - A static site behind a CDN often misses several and that may be acceptable;
   an application or login host missing them is worth fixing. Cross-reference
   [`exposure`](exposure.md) to prioritize the sensitive hosts.

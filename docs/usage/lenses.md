@@ -129,14 +129,15 @@ records are linked in the group.
 The services stored for what the subject controls: where each listens, its
 type, the software its response headers and banners name (`nginx 1.24.0`,
 `OpenSSH 9.6p1`), the certificates it presented, and recognized web
-applications. It flags services on unusual ports and weak or expiring
-certificates. Software is identified from stored evidence when asked, never
+applications, and the software the crawled pages name. It flags services on
+unusual ports and weak or expiring certificates. Software is identified from stored evidence when asked, never
 written down, since a banner can be hidden or faked.
 
 ### [web](lenses/web.md)
 
 The subject's web presence: its website URLs and endpoints, the host and
-address each one reaches, and the web applications recognized on them.
+address each one reaches, the web applications recognized on them, and the
+other organizations' domains its crawled pages load scripts from.
 
 ### [network](lenses/network.md)
 
@@ -200,13 +201,14 @@ company and registry numbers and handles — grouped by type.
 ### [exposure](lenses/exposure.md)
 
 What the subject exposes that deserves attention: remote access, databases,
-file sharing, management interfaces and login pages.
+file sharing, management interfaces and login pages, including the crawled
+pages with a password form.
 
 ### [headers](lenses/headers.md)
 
 The HTTP security headers of the subject's web services — HSTS, CSP,
 clickjacking and MIME-sniffing protection, and cookie flags — and which are
-missing or weak.
+missing or weak, with the crawled pages' cookies and sign-in pages.
 
 ### [disclosure](lenses/disclosure.md)
 
@@ -248,7 +250,8 @@ amass vuln-update                      # fetch/refresh the data first
 amass lens vulnerable -d example.com
 ```
 
-Checks the software versions the `services` lens identifies against NVD's CVE
+Checks the software versions the `services` lens identifies, crawled pages'
+included, against NVD's CVE
 data and lists those with CVEs, known-exploited ones first (CISA KEV), with
 each CVE's score and link. A product without a version, or a version the
 data does not yet cover, is listed as not checked. See

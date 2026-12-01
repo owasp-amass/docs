@@ -192,6 +192,10 @@ A page with a password form is noted on its URL. Every answer, redirects and
 errors too, keeps its status and response headers on its URL, without the
 headers that change with every answer (dates, request IDs, cookie values), so
 a change in what the site sends shows up. Links to other organizations' sites
-are stored but never visited. A `Service->Crawler` transformation with
+are stored but never visited. A host that serves the same home page as a
+site already crawled in the run (a catch-all virtual host) is read no further
+than that page, which is noted as the same site. A host that doesn't answer at
+all is not marked crawled, so the next run tries it again; the same holds for
+the other web files (robots.txt, sitemaps, app-association and policy files). A `Service->Crawler` transformation with
 `active: false` turns the crawler off (see
 [Transformations](../configuration/transformations.md)).

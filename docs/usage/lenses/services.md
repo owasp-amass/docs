@@ -17,6 +17,12 @@ then one line per service: host and port, the `server`/`x-powered-by` headers,
 the product it runs, and the certificate it served with its expiry. These come
 from stored probes (active collection), not a live scan.
 
+When the built-in crawler read the subject's sites, a last section lists the
+**software the crawled pages name in their headers**, by host (read from up to
+100 of each host's pages), with any release line its maker no longer
+supports. A page often names what the service probe of its host did not see,
+such as an application server on a deeper path.
+
 ## Example
 
 Run against `owasp.org` (excerpt):
@@ -50,7 +56,7 @@ Services:
   Jenkins or Grafana, and a WordPress generator tag gives its release) and the
   names of the cookies a service set (such as PHP's `PHPSESSID`). That
   product-and-version is what [`vulnerable`](vulnerable.md) checks against CVE
-  data.
+  data, together with the software the crawled pages name.
 - **The certificate** on each line — its subject and expiry — lets you spot a
   name served under a different certificate (e.g. `genai.owasp.org` under
   `tls.examplehost.com`, `training.owasp.org` under `labs.example.net`), which

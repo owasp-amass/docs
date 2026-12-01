@@ -13,7 +13,10 @@ amass lens vulnerable -d owasp.org
 
 Three groups: software with CVEs (KEV first, each with score and link);
 software checked and **clean**; and software **not checked** — with the reason
-(no version in the banner, or a version the feed does not cover). It reads the
+(no version in the banner, or a version the feed does not cover). Besides the
+software on services and recognized web applications, it checks the software
+the crawled pages name in their headers, listed at the host's site
+(`https://host/`). It reads the
 data file [`vuln-update`](../vuln-update.md) writes.
 
 ## Example

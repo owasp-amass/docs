@@ -16,6 +16,13 @@ off-domain URLs (links out to social profiles or third-party pages), followed
 by any web applications Amass recognized from the pages' markup and scripts —
 with product, vendor and version where it could tell.
 
+When the built-in crawler read the subject's sites (active mode), a last
+section lists the **scripts its pages load from other organizations'
+domains**, grouped by domain: how many crawled pages load one, which of the
+subject's hosts those pages are on, the hosts the scripts come from, and
+whether any is loaded over plain HTTP. A host in front of which a CDN or web
+firewall sits (a CNAME to the CDN's name) is read like any other.
+
 ## Example
 
 Run against `owasp.org` (1347 URLs stored; excerpt):
@@ -57,6 +64,13 @@ Web applications recognized:
   [`vulnerable`](vulnerable.md) lens matches against CVE data. Software is
   identified from stored evidence, never written back, since markup can be
   faked.
+
+- **Third-party scripts** are code another party serves that runs in the
+  subject's pages, with the pages' access to cookies and forms: a chat widget,
+  an analytics tag, a library from a public CDN. A domain you do not
+  recognize, or one loaded over plain HTTP (anyone on the network path can
+  replace it), is worth a look. The script hosts are listed only; they never
+  join the subject's footprint.
 
 ## See also
 

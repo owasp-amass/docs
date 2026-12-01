@@ -17,7 +17,10 @@ Findings grouped into classes, each with a short rationale for why it matters
 and the services or URLs that fall into it. A known console, such as Jenkins,
 Grafana, phpMyAdmin, GlobalProtect or cPanel, is recognized by the title of the
 page a probe stored for it and listed under its class with the product's name;
-other sign-in pages fall under login pages. It is a triage view that points you
+other sign-in pages fall under login pages. So does every page the built-in
+crawler read that has a password form, with the software its answer names,
+such as `https://example.com/portal (password form; PHP 8.3.8)`: the form is
+stronger evidence than a path or title, and a page is listed once per path. It is a triage view that points you
 at the handful of things worth looking at first, drawn from stored probes.
 
 ## Example
