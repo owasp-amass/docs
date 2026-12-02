@@ -425,6 +425,10 @@ the target's own hosts. The engine paces itself:
 - **Separate HTTP clients** for ordinary API calls, active probes, crawling, and
   slow bulk queries (such as a web archive's index of a whole domain, which can
   take minutes to start answering).
+- **Bounded answers.** Whoever answers a request decides how much it sends, so
+  the engine reads only so much of any answer: 64 MiB at most, and less where
+  less is enough, such as the first 4 MiB of a page it probes. A longer
+  answer is refused, or cut to its start where the start is all that's used.
 - **Passive versus active.** In passive mode the target's own hosts are
   contacted only by ordinary DNS resolution. Active mode adds certificate and
   banner probes and zone transfers, and is for systems you're authorized to
