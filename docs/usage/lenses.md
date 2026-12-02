@@ -47,6 +47,11 @@ A lens reads the whole footprint, so a result is complete unless the run
 ran out of time (`-investigation-timeout`) or reached a limit you set; then
 it says it is partial and why.
 
+Text output prints stored text such as page titles and banners, which the
+observed systems wrote. Control characters in it, such as the escape
+sequences a terminal would act on, are left out; JSON output keeps them,
+escaped.
+
 ## :material-view-dashboard: Posture lenses
 
 These read what a subject controls and report on its security posture.
