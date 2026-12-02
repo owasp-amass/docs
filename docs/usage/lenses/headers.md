@@ -18,7 +18,8 @@ plus cookie flags.
 
 When the built-in crawler read a host's site (active mode), a **Crawled
 pages** section follows, one line per host: how many answers were read, the
-software the answers' headers name, the paths whose answers set a cookie
+software the answers' headers and the pages' generator tags name, the paths
+whose answers set a cookie
 without the Secure or HttpOnly flag, and any sign-in page (a page with a
 password form) missing HSTS, a Content-Security-Policy or clickjacking
 protection. A host with no web service headers stored is judged from its
