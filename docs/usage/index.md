@@ -204,6 +204,8 @@ all is not marked crawled, so the next run tries it again; the same holds for
 the other web files (robots.txt, sitemaps, app-association and policy files).
 What a page gives is stored within limits: a title is cut at 200 bytes, an
 address longer than 2,048 bytes is neither fetched nor stored, and at most 64
-response headers of at most 8,192 bytes each are kept. A
+response headers of at most 8,192 bytes each are kept. A cookie a server
+sets is stored as its name and attributes, never its value, for a crawled
+page and a probed web service alike. A
 `Service->Crawler` transformation with `active: false` turns the crawler off
 (see [Transformations](../configuration/transformations.md)).
