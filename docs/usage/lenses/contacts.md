@@ -21,9 +21,12 @@ where it was found:
   lists, or its author, counts as a contact here only when the document gives
   their own email address or phone; a name a document only mentions is left
   out.
+- **page**: a web page the built-in crawler read on one of its sites
+  contains it: an email address at one of its domains, or the number of a
+  `tel:` link.
 - **collected**: an address at one of its domains that the enumeration found
-  elsewhere, such as on a web page. It's shown only when nothing more specific
-  names the address.
+  elsewhere, such as in a data source's results. It's shown only when nothing
+  more specific names the address.
 
 When nothing is stored, the lens says so plainly rather than inventing
 anything.
