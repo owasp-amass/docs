@@ -434,7 +434,13 @@ the target's own hosts. The engine paces itself:
   loopback, private or link-local address (which includes a cloud provider's
   metadata address) or another reserved one, whatever name led there. This
   can't be turned off, so hosts that only have private addresses aren't
-  probed.
+  probed. It holds for zone transfers and for WHOIS and RDAP lookups too: a
+  zone's name servers and the server a WHOIS answer refers to are whatever
+  the answer says, and a WHOIS referral is followed only to a WHOIS port.
+- **Registries are verified.** Registration records help decide who owns
+  what, so RDAP answers are accepted only over HTTPS from a registry whose
+  certificate checks out. A registry with a broken certificate gives no
+  record.
 - **Redirects stay in scope.** When a target host answers a request for one of
   its files or documents with a redirect, the engine follows it only to a
   host in scope, at most five times. A redirect to anyone else's host is
