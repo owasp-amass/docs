@@ -429,6 +429,12 @@ the target's own hosts. The engine paces itself:
   the engine reads only so much of any answer: 64 MiB at most, and less where
   less is enough, such as the first 4 MiB of a page it probes. A longer
   answer is refused, or cut to its start where the start is all that's used.
+- **No internal destinations.** A name, a redirect or a link can point at the
+  engine's own network. The engine never connects for collection to a
+  loopback, private or link-local address (which includes a cloud provider's
+  metadata address) or another reserved one, whatever name led there. This
+  can't be turned off, so hosts that only have private addresses aren't
+  probed.
 - **Passive versus active.** In passive mode the target's own hosts are
   contacted only by ordinary DNS resolution. Active mode adds certificate and
   banner probes and zone transfers, and is for systems you're authorized to
