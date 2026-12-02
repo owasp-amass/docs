@@ -451,6 +451,11 @@ logs to a syslog server (`SYSLOG_HOST`), it writes the same records to its
 standard error too, so `docker logs` shows them; set `AMASS_LOG_STDERR=false`
 to turn that off.
 
+A write to the Asset Database that fails is logged too: the first failure of
+each kind as a warning (`database write failed`), and each kind's count when
+the session ends (`database writes failed`). An enumeration whose log has
+neither stored everything it found.
+
 Some data sources take their key in the address of the request. Wherever
 such an address appears in a session's log, in a message or in an error, the
 key is replaced with `REDACTED`; the rest of the address is kept.
