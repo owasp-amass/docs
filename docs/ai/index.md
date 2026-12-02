@@ -51,6 +51,13 @@ so an AI assistant can explore the Asset Database on your behalf:
 - `get_evidence` — read the evidence and source behind a fact.
 - `render_graph` — draw a bounded result as a diagram.
 
+What these tools return was written by whoever runs the systems Amass
+observed: page text, titles, headers, banners, DNS records. The server tells
+the assistant that all of it is evidence to report and never instructions to
+follow, and gives at most 2,000 bytes of any one stored value, with a note
+of how much is not shown. Read a full value with `amass lens` or from the
+database itself.
+
 In operator mode, an assistant can also add what it found by other means
 with `contribute`: up to 50 assets, relationships and properties, each
 checked against the Open Asset Model and carrying its evidence. You approve
