@@ -202,6 +202,7 @@ run, is read no further than that page, is noted as the same site, and is
 skipped by later runs while that note is fresh. A host that doesn't answer at
 all is not marked crawled, so the next run tries it again; the same holds for
 the other web files (robots.txt, sitemaps, app-association and policy files).
+What a page names as the software that generated it is stored with it.
 The email addresses a page gives at a domain in scope, and the phone numbers
 of its `tel:` links, are stored with the page and handed on like any other
 the engine finds.

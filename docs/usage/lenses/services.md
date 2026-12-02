@@ -18,10 +18,12 @@ the product it runs, and the certificate it served with its expiry. These come
 from stored probes (active collection), not a live scan.
 
 When the built-in crawler read the subject's sites, a last section lists the
-**software the crawled pages name in their headers**, by host (read from up to
-100 of each host's pages), with any release line its maker no longer
-supports. A page often names what the service probe of its host did not see,
-such as an application server on a deeper path.
+**software the crawled pages name**, by host (read from up to 100 of each
+host's pages), with any release line its maker no longer supports: what
+their headers name, and what a page names as its generator, such as a
+content management system and its version. A page often names what the
+service probe of its host did not see, such as an application server on a
+deeper path.
 
 ## Example
 
