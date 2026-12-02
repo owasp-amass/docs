@@ -435,6 +435,12 @@ the target's own hosts. The engine paces itself:
   metadata address) or another reserved one, whatever name led there. This
   can't be turned off, so hosts that only have private addresses aren't
   probed.
+- **Redirects stay in scope.** When a target host answers a request for one of
+  its files or documents with a redirect, the engine follows it only to a
+  host in scope, at most five times. A redirect to anyone else's host is
+  recorded as the answer and not followed, so the engine doesn't send
+  requests to a site you didn't name, and a file is never stored under a host
+  that doesn't serve it.
 - **Passive versus active.** In passive mode the target's own hosts are
   contacted only by ordinary DNS resolution. Active mode adds certificate and
   banner probes and zone transfers, and is for systems you're authorized to

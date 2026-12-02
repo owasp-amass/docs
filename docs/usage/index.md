@@ -153,7 +153,10 @@ From robots.txt it records the sitemaps the file names and the paths it asks
 crawlers to skip; those paths are stored, never visited. It reads the sitemaps
 on hosts in scope, follows a sitemap index one level, and records up to 200
 pages per host (images and other static files are skipped), so host names in
-scope that only a sitemap mentions are found.
+scope that only a sitemap mentions are found. When a host redirects a request
+for one of its files, Amass follows the redirect only to another host in
+scope, so a domain that serves its files from www is still read; a redirect
+to anyone else's host is not followed, and the file counts as missing.
 The app-association files a site publishes for Android and Apple apps
 (assetlinks.json and apple-app-site-association) name the mobile apps allowed to
 open its links. Another domain that declares the same app, named in the
