@@ -64,6 +64,30 @@ flowchart LR
 | **Plugins** | The collectors: DNS, RDAP and WHOIS, certificate logs, web archives, service probes, documents, roughly 35 third-party data sources, and more. |
 | **Asset Database** | The system of record. Every asset, relation and property the engine finds is stored here as soon as it's found. |
 
+### Who the engine answers
+
+Anyone who can reach the Engine API can start and stop collection from the
+engine's address, so the engine is careful about whom it answers:
+
+- **By default, only programs on its own host.** A client on another machine,
+  or in another container, is refused.
+- **With credentials, any host that sends them.** Set `AMASS_ENGINE_USER` and
+  `AMASS_ENGINE_PASSWORD` for the engine, and it answers only requests that
+  carry that user name and password, wherever they come from, including its
+  own host. Give a client the same two variables, or put them in its engine
+  URL: `http://user:password@host:4000`.
+
+Either way, the engine refuses requests that a web page in a browser sends
+it, so a page you happen to visit can't drive an engine on your machine. The
+health check is the one thing every client may ask, which is how a client
+waits for the engine to come up.
+
+The credentials travel with each request, and the API speaks plain HTTP. Use
+them across a network you trust, such as the private network between
+containers, and put the API behind a TLS proxy or a tunnel before sending
+them anywhere else. When the engine starts, its log says which of the two
+ways it is answering.
+
 ---
 
 ## :material-account-switch-outline: Sessions: one enumeration each

@@ -284,12 +284,15 @@ environment variables as an alternative to specifying the `engine` or `database`
 URI in the `options` section. **If you specify a URI in the config file for
 either `engine` or `database`, Amass will NOT use the corresponding environment
 variables for that object.** There is no merging of environment variables and
-config values per object—it's either one or the other for each.
+config values per object—it's either one or the other for each. The one
+exception is the engine's user name and password: a client sends them
+whenever its engine URL carries none.
 
 **Engine API Environment Variables:**
 
 - `AMASS_ENGINE_USER`: Username for Engine API authentication
-- `AMASS_ENGINE_PASSWORD`: Password for Engine API authentication
+- `AMASS_ENGINE_PASSWORD`: Password for Engine API authentication (see
+  [Who the engine answers](../engine/index.md#who-the-engine-answers))
 - `AMASS_ENGINE_HOST`: Host for the Engine API (default: `localhost`)
 - `AMASS_ENGINE_PORT`: Port for the Engine API (default: `4000`)
 - `AMASS_ENGINE_PATH`: Path for the Engine API (default: `graphql`)
