@@ -201,6 +201,9 @@ other host as its canonical address or repeats a page already crawled in the
 run, is read no further than that page, is noted as the same site, and is
 skipped by later runs while that note is fresh. A host that doesn't answer at
 all is not marked crawled, so the next run tries it again; the same holds for
-the other web files (robots.txt, sitemaps, app-association and policy files). A
+the other web files (robots.txt, sitemaps, app-association and policy files).
+What a page gives is stored within limits: a title is cut at 200 bytes, an
+address longer than 2,048 bytes is neither fetched nor stored, and at most 64
+response headers of at most 8,192 bytes each are kept. A
 `Service->Crawler` transformation with `active: false` turns the crawler off
 (see [Transformations](../configuration/transformations.md)).
