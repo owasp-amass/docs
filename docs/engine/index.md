@@ -442,11 +442,13 @@ the target's own hosts. The engine paces itself:
   certificate checks out. A registry with a broken certificate gives no
   record.
 - **Redirects stay in scope.** When a target host answers a request for one of
-  its files or documents with a redirect, the engine follows it only to a
-  host in scope, at most five times. A redirect to anyone else's host is
-  recorded as the answer and not followed, so the engine doesn't send
+  its files, its documents or its icon with a redirect, the engine follows it
+  only to a host in scope, at most five times. A redirect to anyone else's
+  host is recorded as the answer and not followed, so the engine doesn't send
   requests to a site you didn't name, and a file is never stored under a host
-  that doesn't serve it.
+  that doesn't serve it. The one exception is ads.txt and security.txt, which
+  a domain may have another site serve for it: there a single redirect out of
+  scope is followed, and that site may not redirect again.
 - **Passive versus active.** In passive mode the target's own hosts are
   contacted only by ordinary DNS resolution. Active mode adds certificate and
   banner probes and zone transfers, and is for systems you're authorized to
@@ -462,6 +464,13 @@ the target or the network can't keep up with looks like that. When the engine
 logs to a syslog server (`SYSLOG_HOST`), it writes the same records to its
 standard error too, so `docker logs` shows them; set `AMASS_LOG_STDERR=false`
 to turn that off.
+
+When a session ends, the log says so in one line (`Session ended`): what
+ended it, how long it ran, whether the work it had was finished, and how many
+assets of each type it worked through. A run that completed has
+`finished=true`; one that was stopped or timed out has `finished=false`. The
+HTTP probes add a line of their own (`HTTP probes`) with how many of the ports
+they tried gave a page, a redirect or no answer.
 
 A write to the Asset Database that fails is logged too: the first failure of
 each kind as a warning (`database write failed`), and each kind's count when
