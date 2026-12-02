@@ -451,6 +451,10 @@ logs to a syslog server (`SYSLOG_HOST`), it writes the same records to its
 standard error too, so `docker logs` shows them; set `AMASS_LOG_STDERR=false`
 to turn that off.
 
+Some data sources take their key in the address of the request. Wherever
+such an address appears in a session's log, in a message or in an error, the
+key is replaced with `REDACTED`; the rest of the address is kept.
+
 ---
 
 ## :material-flag-checkered: When is an enumeration finished?
