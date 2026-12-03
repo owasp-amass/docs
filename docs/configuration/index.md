@@ -140,6 +140,8 @@ the Asset Database's encrypted store. See
   - `enabled` (bool): Enable or disable name alteration techniques.
   - `wordlists` (array of strings): List of wordlist files for alterations. Each
     file can be plain text or gzipped.
+  - Amass asks DNS about each altered name and stores only the ones that
+    exist. A name that only a DNS wildcard answers for is left out.
 - `resolvers` (array of strings): DNS resolvers for the enumeration's
   queries. Each entry is an IP address, with an optional port, or the path of
   a file listing one resolver per line. The `-r` and `-rf` flags override it.
