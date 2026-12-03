@@ -465,6 +465,16 @@ logs to a syslog server (`SYSLOG_HOST`), it writes the same records to its
 standard error too, so `docker logs` shows them; set `AMASS_LOG_STDERR=false`
 to turn that off.
 
+A data source that does not accept your API key answers with an error that
+looks, to the plugin that asked, like a source with nothing to say. The log
+tells the two apart. The first time a source answers 401 or 403 to a request
+that carried a key, the engine logs a warning, `data source denied a request
+that carried credentials; check its API key`, with the source's host. The
+session's network use, written every ten minutes and when the session ends,
+then names each such source with the number of requests it denied (`shared
+network use: credentials denied`). A wrong, expired or revoked key shows up
+there; fix it in the data source settings and the warning stops.
+
 When a session ends, the log says so in one line (`Session ended`): what
 ended it, how long it ran, whether the work it had was finished, and how many
 assets of each type it worked through. A run that completed has
