@@ -89,7 +89,8 @@ issued to the organization and Wikidata for its official websites, and it
 weighs what it knows about the organization again as the run stores more, so
 a domain found late can still join the scope: each time a data source that
 was asked about the organization has answered, and at least every 45 minutes
-for as long as the run lasts. The engine's log says what came
+for as long as the run lasts. A lookup that fails is tried again later in the
+same run, up to three times. The engine's log says what came
 of it: a line for each lookup with what it found or why it failed, a
 `horizontal correlation evaluated` line with how many candidate domains the
 organization has and how many were added, and a line for each candidate that
