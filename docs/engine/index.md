@@ -472,6 +472,21 @@ assets of each type it worked through. A run that completed has
 HTTP probes add a line of their own (`HTTP probes`) with how many of the ports
 they tried gave a page, a redirect or no answer.
 
+Other plugins sum up what they did in the session the same way, each in one
+line that carries the plugin's name. A plugin that did nothing in the session
+writes no line.
+
+| Line | From | What it counts |
+|:--|:--|:--|
+| `searches scraped` | Bing, DNSHistory, DuckDuckGo, RapidDNS, SiteDossier | searches that gave names in scope (`with_names`), gave none (`no_names`) or were refused or failed (`not_served`), with the `pages` served and the `names` found |
+| `autonomous system prefixes fetched` | GitHub-IPVerse | autonomous systems `answered` and `not_served`, and the `netblocks` read |
+| `autonomous systems looked up` | PeeringDB | `operators` stored, autonomous systems PeeringDB does not list (`not_listed`), lookups with `no_answer`, and the operators' `other_networks` |
+| `reputation lists checked` | Spamhaus-DROP, Tor-Exit-List, FireHOL | `addresses` and `netblocks` checked, how many were `listed`, and checks made when the lists could not be downloaded (`no_list`) |
+| `names altered` | FQDN-Alterations | `names` that guesses were made from and the `guesses` sent to be resolved |
+
+A source whose line shows only `not_served`, `no_answer` or `no_list` was
+reached for and gave nothing: it refused, rate limited or was down.
+
 A write to the Asset Database that fails is logged too: the first failure of
 each kind as a warning (`database write failed`), and each kind's count when
 the session ends (`database writes failed`). An enumeration whose log has
