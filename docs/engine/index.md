@@ -475,6 +475,14 @@ then names each such source with the number of requests it denied (`shared
 network use: credentials denied`). A wrong, expired or revoked key shows up
 there; fix it in the data source settings and the warning stops.
 
+A plugin logs a line for every relationship it stores (`relationship
+discovered`). The client that started an enumeration shows these lines as they
+come. The engine's own log leaves them out, since they are most of what a
+session logs and the relationships themselves are in the Asset Database; when
+a session ends, one line (`relationships discovered`) gives their total and
+the count for each kind of relationship. Set `AMASS_LOG_RELATIONSHIPS=true` in
+the engine's environment to keep every line in the engine's log as well.
+
 When a session ends, the log says so in one line (`Session ended`): what
 ended it, how long it ran, whether the work it had was finished, and how many
 assets of each type it worked through. A run that completed has
