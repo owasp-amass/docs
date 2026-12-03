@@ -34,6 +34,22 @@ Review shares `-format`, `-dir` and `-config` with the other subcommands,
 and takes `-journal <file>` to choose the journal (by default the one
 automatic attribution uses, set by `AMASS_AI_JOURNAL`).
 
+`amass review signals` shows, for each signal, who is speaking when its
+evidence is found (`Asserted by`), with the reason:
+
+| Asserted by | Who is speaking |
+| :--- | :--- |
+| `candidate` | The asset being judged, in its own records: its DNS, its pages, its registration |
+| `subject` | The organization, in its own records and assets |
+| `authority` | A third party that checks before it records, such as a certificate authority or an address registry |
+| `public` | A third party that anyone can write to, such as a public knowledge base |
+| `mutual` | Both sides, each confirming the other |
+
+An asset can say anything about itself, so the same evidence is worth more
+when the other side, or a party that checks, says it too. The value is shown
+so that you can weigh a proposal's evidence; it does not change what Amass
+decides.
+
 ### Where the journal lives
 
 When the Asset Database is PostgreSQL or SQLite, the review journal is kept
