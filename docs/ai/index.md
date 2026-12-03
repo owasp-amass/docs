@@ -214,8 +214,13 @@ answers first, admitting or rejecting the same way, and the main model is
 asked only about domains it isn't sure of.
 
 A domain the model is less sure of waits in the review journal for you, with
-its answer shown as advice. With attribution set to `journal` or `off`, or
-with no main model, every such domain waits for review.
+its answer shown as advice. So does a domain whose evidence is one side's word
+alone: only the domain's own records point at the organization, or only the
+organization's records name the domain. Neither model admits such a domain,
+however sure it is; its answer is kept as advice, and the domain is admitted
+when the other side or an independent party says the same, or when you
+approve it. With attribution set to `journal` or `off`, or with no main model,
+every such domain waits for review.
 `amass review proposals` lists them under "Scope expansions".
 `amass review approve -proposal hdom-… -reviewer <name>` admits
 the domain the next time an enumeration finds it, and `amass review reject`
