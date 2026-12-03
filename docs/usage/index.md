@@ -100,11 +100,19 @@ Amass also reads the reverse DNS of the addresses in the organization's own
 registered netblocks. When a name there belongs to another domain, Amass asks
 for that name's address: a domain with a host that the organization's reverse
 DNS names, and that points back at the same address, can join the scope, since
-both the organization and the domain's operator say the host is there. A
+both the organization and the domain's operator say the host is there. The log
+says how each of these checks ended: `reverse DNS confirmed by the name's
+address record`, or `reverse DNS not confirmed by the name's address record`
+with the reason (the lookup failed, or the name points at another address). A
 domain the reverse DNS alone names only goes to review, and so does the domain
 of the primary name server that one of the organization's zones names in its
 SOA record. A network whose reverse DNS names many unrelated domains, as an
 access or hosting provider's does, is ignored.
+
+A name that nobody can register is never treated as a domain of the
+organization, wherever Amass found it: the names of an internal network, such
+as `printer.example.local` or a host name with no public ending, appear in
+reverse DNS and in certificates like any other name, and are left out.
 
 `amass lens related-domains -org "Example Corporation"` lists the domains the
 stored evidence ties to an organization, each with its confidence and the
