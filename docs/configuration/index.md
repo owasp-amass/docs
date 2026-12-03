@@ -180,6 +180,14 @@ the Asset Database's encrypted store. See
   out is left for the next run, and the log says so. `0` waits for none: the
   archives are read only while the enumeration has other work. Longer holds,
   such as `2h`, suit runs that can wait for the archives. At most `24h`.
+- `examine` (object): bounds the second look Amass takes at a domain it left
+  for review as a possible domain of the organization, when it looks up the
+  domain's registration and resolves its name (see
+  [Scope](../usage/index.md)). `candidates` (default `25`, at most `1000`) is
+  how many such domains an enumeration examines; `0` examines none. `names`
+  (default `100`, at most `10000`) is how many names already known under one
+  of them are resolved along with it. For example,
+  `examine: {candidates: 50, names: 200}`.
 - `exposure_checks` (bool, default `false`): in active mode, also ask each
   live web host in scope, once per path, for well-known files and pages that
   expose source control, environment files and server internals (`/.git/HEAD`,

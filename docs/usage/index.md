@@ -126,8 +126,10 @@ the review list and in `amass lens related-domains`, which says that the
 domain resolves into the organization's network. It never adds the domain by
 itself, since a name can be pointed at any address. For each domain looked at
 this way the log has a line, `horizontal correlation examines a candidate`,
-and a run looks at no more than 25. A registration whose registrant is
-redacted confirms nothing.
+and a run looks at no more than 25 unless the configuration's
+[`examine` option](../configuration/index.md) says otherwise. The lookups
+stop for a domain that you or a model reject, and the log says so. A
+registration whose registrant is redacted confirms nothing.
 
 `amass lens related-domains -org "Example Corporation"` lists the domains the
 stored evidence ties to an organization, each with its confidence and the
