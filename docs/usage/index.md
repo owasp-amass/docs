@@ -93,6 +93,12 @@ of it: a line for each lookup with what it found or why it failed, a
 organization has and how many were added, and a line for each candidate that
 was not added, with the reason, or that was left for review.
 
+`amass lens related-domains -org "Example Corporation"` lists the domains the
+stored evidence ties to an organization, each with its confidence and the
+reasons. The list includes the domains you enumerated, since the same evidence
+ties them to the organization; name those with `-d`, separated by commas
+(`-d example.com,example.net`), to see only the others.
+
 Amass also reads the routing security records of the netblocks in scope, with
 no API key: the routing registry (IRR) route objects that name each netblock's
 maintainer, and the RPKI authorizations (ROAs) that say which autonomous
