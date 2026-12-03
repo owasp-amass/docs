@@ -87,7 +87,9 @@ Amass looks for an organization's other registered domains for as long as a
 run that may expand lasts. It asks certificate logs for the certificates
 issued to the organization and Wikidata for its official websites, and it
 weighs what it knows about the organization again as the run stores more, so
-a domain found late can still join the scope. The engine's log says what came
+a domain found late can still join the scope: each time a data source that
+was asked about the organization has answered, and at least every 45 minutes
+for as long as the run lasts. The engine's log says what came
 of it: a line for each lookup with what it found or why it failed, a
 `horizontal correlation evaluated` line with how many candidate domains the
 organization has and how many were added, and a line for each candidate that
