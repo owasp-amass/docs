@@ -93,6 +93,16 @@ of it: a line for each lookup with what it found or why it failed, a
 organization has and how many were added, and a line for each candidate that
 was not added, with the reason, or that was left for review.
 
+Amass also reads the reverse DNS of the addresses in the organization's own
+registered netblocks. When a name there belongs to another domain, Amass asks
+for that name's address: a domain with a host that the organization's reverse
+DNS names, and that points back at the same address, can join the scope, since
+both the organization and the domain's operator say the host is there. A
+domain the reverse DNS alone names only goes to review, and so does the domain
+of the primary name server that one of the organization's zones names in its
+SOA record. A network whose reverse DNS names many unrelated domains, as an
+access or hosting provider's does, is ignored.
+
 `amass lens related-domains -org "Example Corporation"` lists the domains the
 stored evidence ties to an organization, each with its confidence and the
 reasons. The list includes the domains you enumerated, since the same evidence
