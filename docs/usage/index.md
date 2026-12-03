@@ -114,6 +114,17 @@ organization, wherever Amass found it: the names of an internal network, such
 as `printer.example.local` or a host name with no public ending, appear in
 reverse DNS and in certificates like any other name, and are left out.
 
+Amass looks once more at a domain it left for review. It asks the registry
+for the domain's registration, over RDAP and WHOIS, and a resolver for the
+addresses of the domain's name. It sends nothing to the domain's own hosts: no
+probes, no crawling and no search for names under it. When the registration
+names the organization, the domain can join the scope the next time Amass
+weighs the organization's evidence. Otherwise the domain stays in review, with
+the registration and the addresses stored beside it. The log has a `horizontal
+correlation examines a candidate` line for each domain looked at this way, and
+a run looks at no more than 25. A registration whose registrant is redacted
+confirms nothing.
+
 `amass lens related-domains -org "Example Corporation"` lists the domains the
 stored evidence ties to an organization, each with its confidence and the
 reasons. The list includes the domains you enumerated, since the same evidence

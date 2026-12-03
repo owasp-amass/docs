@@ -187,6 +187,16 @@ spelling (which doesn't count), any admission decision about it, and whether
 it's waiting for the scope to grow. The engine API serves the same answer at
 `GET /sessions/{token}/standing/{id}`.
 
+One kind of asset outside the footprint is still looked at: a domain that
+Amass left for review as a possible domain of the organization. Its standing
+is `examined`, and `scope_view` shows it. The registration lookups (RDAP and
+WHOIS) and the DNS lookups of a name's alias and addresses run on it, on the
+names under it and on its registration record, and nothing else does. These
+lookups ask a registry or a resolver, never the domain's own hosts. A
+transformation with `reach: scope` doesn't run on an examined domain either,
+so a configuration that holds every transformation to the scope turns this
+off.
+
 Probing is held tighter: the port, banner and SSH probes, and HTTP probes of
 names and addresses, run only on an address or name the scope takes in by
 itself, whatever the `reach`. An address that only an in-scope name resolves
