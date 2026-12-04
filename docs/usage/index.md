@@ -133,6 +133,12 @@ registration whose registrant is redacted confirms nothing. For a domain whose
 registry keeps no registrant, as `.com` and `.net` registries do, Amass also
 asks the registrar's RDAP server that the registry's answer points to.
 
+A domain whose name is one typing mistake from one of the organization's own,
+and that only its own records tie to the organization, is never added
+automatically: it is more likely an impersonation than a sibling. It is left
+for review with the reason "possible impersonation", and a signal from the
+organization's side or from an independent party clears it.
+
 `amass lens related-domains -org "Example Corporation"` lists the domains the
 stored evidence ties to an organization, each with its confidence and the
 reasons. The list includes the domains you enumerated, since the same evidence
