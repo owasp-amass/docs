@@ -75,6 +75,33 @@ options:
 These can only lower the engine's limits. To raise them, set them for the
 engine (see [How the Engine Works](../engine/index.md)).
 
+In address space the scope holds, Amass also stores the addresses around
+each host it locates, to look up their reverse DNS names. Most of those
+addresses have no host behind them. By default, an address found only that
+way, with no DNS name, is first tried on three ports (443, 80 and 22), and
+its other ports are probed only when one of the three accepts or refuses
+the connection. Two options change that:
+
+```yaml
+options:
+  sweep_probes: likely             # or all, or named
+  sweep_first_ports: [443, 80, 22] # the ports likely tries first
+```
+
+| `sweep_probes` | A neighboring address with no DNS name |
+| :--- | :--- |
+| `likely` | Gets the first ports; the others follow a sign of a host |
+| `named` | Is not probed |
+| `all` | Is probed on every port |
+
+An address has a DNS name when a name resolves to it or its reverse lookup
+answers. Such an address, and any address found another way, is probed on
+every port whatever the value, and an address that gains a name later in
+the run is then probed in full. Only first ports that `-p` allows are
+tried. Choose `all` to find a host that has no DNS name and drops the first
+ports; in a large network that is most of the probes the run sends, nearly
+all of them unanswered.
+
 !!! warning "Authorized use"
     Active collection sends traffic to the target's own infrastructure.
     Only enumerate assets you own or are explicitly authorized to assess.

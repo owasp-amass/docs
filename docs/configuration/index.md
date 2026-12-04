@@ -213,6 +213,16 @@ the Asset Database's encrypted store. See
   limits, and the engine's probe gate bounds how many probes reach one
   domain, name or address at a time. `positions` runs them one after another,
   as earlier versions of Amass did.
+- `sweep_probes` (`likely`, `named` or `all`, default `likely`): in active
+  mode, how Amass probes the neighboring addresses it stores around each host
+  it locates in address space the scope holds. It applies only to such an
+  address with no DNS name. `likely` tries the ports of `sweep_first_ports`
+  and probes the others only when one of them accepts or refuses the
+  connection; `named` doesn't probe it; `all` probes every port. See
+  [Passive vs. active collection](../usage/enum.md#active-collection).
+- `sweep_first_ports` (array of ints, default `[443, 80, 22]`): the ports
+  `sweep_probes: likely` tries first. Only those that `scope.ports` allows
+  are tried.
 - `secrets` (object): the credential sets the enumeration takes data source
   credentials from: `set`, a set to use first; `fallback`, the set used last
   (default `shared`, or `none` for no other keys); and `sources`, a set for
