@@ -63,7 +63,13 @@ enumeration stored. See the [Asset Database](../asset_db/index.md) and
 ## :material-radar: Passive and active collection
 
 Collection is **passive** by default: Amass gathers from data sources and
-the DNS, and contacts no host in the target's own infrastructure.
+the DNS, and contacts no host in the target's own infrastructure, with one
+exception. In a run that may expand its scope, Amass asks the organization's
+own name servers one DNS question each about a domain it is weighing: whether
+the server answers for that domain's zone (see
+[When a domain is added without you](#when-a-domain-is-added-without-you)).
+The question goes straight to the name server, over TCP port 53, in passive
+and active runs alike.
 
 **Active** collection (`amass enum -active`) adds work that touches the
 target directly: zone transfer attempts, certificate name grabs, and
@@ -119,8 +125,24 @@ reverse DNS and in certificates like any other name, and are left out.
 
 Amass looks once more at a domain it left for review. It asks the registry
 for the domain's registration, over RDAP and WHOIS, and a resolver for the
-addresses of the domain's name. It sends nothing to the domain's own hosts: no
-probes, no crawling and no search for names under it. When the registration
+addresses of the domain's name, for the zone's SOA record and name servers,
+and for its DMARC policy. It sends nothing to the domain's own hosts: no
+probes, no crawling and no search for names under it. Two things it learns
+this way are confirmed by the organization's side, and then count as said by
+both:
+
+- When one of the domain's name servers is a server of the organization's, in
+  scope, Amass asks that server itself for the domain's SOA record. A server
+  that answers with authority holds the zone, which only its operator can
+  arrange, so the organization runs the domain's DNS. The log has a line,
+  `name server asked about a candidate zone`, with whether it answered.
+- When the domain's DMARC record sends its reports to one of the
+  organization's domains, Amass asks a resolver whether that domain publishes
+  the record that accepts them, as the DMARC standard has a receiver do. A
+  wildcard that accepts every sender's reports confirms nothing. The log has a
+  line, `DMARC reports accepted by the receiving domain`.
+
+Either confirmation is enough to add the domain. When the registration
 names the organization, the domain can join the scope the next time Amass
 weighs the organization's evidence. Otherwise the domain stays in review, with
 the registration and the addresses stored beside it. A registration that names

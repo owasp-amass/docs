@@ -35,7 +35,10 @@ amass -h
 
 Point `amass enum` at a domain. By default collection is **passive**: it gathers
 from data sources and the DNS and contacts no host in the target's own
-infrastructure.
+infrastructure. The one exception, in a run that may expand its scope, is a
+single DNS question to the organization's own name servers about a domain
+Amass is weighing; see "Passive and active collection" in
+[Using the Framework](../usage/index.md).
 
 ```bash
 amass enum -d example.com
