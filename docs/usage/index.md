@@ -123,7 +123,11 @@ addresses of the domain's name. It sends nothing to the domain's own hosts: no
 probes, no crawling and no search for names under it. When the registration
 names the organization, the domain can join the scope the next time Amass
 weighs the organization's evidence. Otherwise the domain stays in review, with
-the registration and the addresses stored beside it. An address inside one of
+the registration and the addresses stored beside it. A registration that names
+the organization is the domain's own word, so it adds the domain only when
+another party has spoken as well (see
+[When a domain is added without you](#when-a-domain-is-added-without-you)). An
+address inside one of
 the organization's own registered netblocks raises the domain's confidence in
 the review list and in `amass lens related-domains`, which says that the
 domain resolves into the organization's network. It never adds the domain by
@@ -157,9 +161,15 @@ organization's side or from an independent party clears it.
 
 `amass lens related-domains -org "Example Corporation"` lists the domains the
 stored evidence ties to an organization, each with its confidence and the
-reasons. The list includes the domains you enumerated, since the same evidence
-ties them to the organization; name those with `-d`, separated by commas
-(`-d example.com,example.net`), to see only the others.
+reasons, and says under each one what the rule for adding domains makes of it
+([When a domain is added without you](#when-a-domain-is-added-without-you)):
+`enough alone`, `enough together` or `waits for review`, with why. The list
+includes the
+domains you enumerated, since the same evidence ties them to the organization;
+name those with `-d`, separated by commas (`-d example.com,example.net`), to
+see only the others. The domains you name are also taken as the organization's
+own, as a run takes the domains in its scope. Without `-d` the lens takes the
+domains whose registration names the organization, and says which it took.
 
 Amass also reads the routing security records of the netblocks in scope, with
 no API key: the routing registry (IRR) route objects that name each netblock's
@@ -180,6 +190,10 @@ domain, the network can join the scope. On ARIN's registry, Amass also searches
 for the other networks named the same way (EXISP-UTICA-*), which join the scope
 when their names carry the label too. A name alone, with no address of the
 organization's in the first network, never counts.
+
+Where this page says that a domain can join the scope, its evidence is strong.
+Whether strong evidence is enough by itself depends on who is speaking: see
+[When a domain is added without you](#when-a-domain-is-added-without-you).
 
 Each domain's SOA record names the zone's administrator mailbox. Another
 domain whose zone names the same mailbox at one of the organization's own
@@ -294,3 +308,38 @@ cookie a server sets is stored as its name and attributes, never its value, for
 a crawled page and a probed web service alike. A `Service->Crawler`
 transformation with `active: false` turns the crawler off (see
 [Transformations](../configuration/transformations.md)).
+
+### When a domain is added without you
+
+Amass adds a domain to the scope by itself only when who says so is enough,
+however strong the evidence looks. Every kind of evidence records who is
+speaking: the domain itself in its own records (its registration, its DNS, its
+pages), your organization in its own records, an authority that checks before
+it records (a certificate authority, an identity provider), a public source
+anyone can edit (a knowledge base naming an official website), or both sides
+confirming each other.
+
+- Strong evidence from an authority, or confirmed by both sides, is enough
+  alone. A certificate that a certificate authority issued to the organization
+  for the domain adds it, and so does a host that the organization's reverse
+  DNS names and that points back at the same address.
+- Any other strong evidence needs a second party to say something too, strong
+  or not. A domain whose registration names the organization is added when the
+  organization's reverse DNS names one of its hosts, or when a public source
+  names it as the organization's website. A domain delegated to the
+  organization's own name servers is added the same way.
+- One party's word waits for you, however much of it there is. A registrant
+  types the registration, a zone's owner writes its records, and anyone can
+  edit a public knowledge base, so a domain that only its own records tie to
+  the organization goes to review, with a model's opinion beside it when you
+  use one. A model never adds such a domain and never rejects one that has
+  strong evidence; it advises.
+
+Your own approval in review adds a domain whatever the evidence. The rule is
+about domains: netblocks, autonomous systems and organizations are added as
+described elsewhere on this page.
+
+The evidence about the organization's own name servers, mail hosts and pages is
+measured against the domains in the run's scope, which grow as domains are
+added. A domain is not taken as the organization's own because its
+registration says so.

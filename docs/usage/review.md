@@ -47,8 +47,11 @@ evidence is found (`Asserted by`), with the reason:
 
 An asset can say anything about itself, so the same evidence is worth more
 when the other side, or a party that checks, says it too. The value is shown
-so that you can weigh a proposal's evidence; it does not change what Amass
-decides.
+so that you can weigh a proposal's evidence. For an organization's other
+domains it also decides what Amass adds without asking you: see
+[When a domain is added without you](index.md#when-a-domain-is-added-without-you).
+For ownership, duplicates, netblocks and autonomous systems it does not change
+what Amass decides.
 
 ### Where the journal lives
 
