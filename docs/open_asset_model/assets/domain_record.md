@@ -71,6 +71,11 @@ technical_contact
 billing_contact" }
 domrec --o contactrel
 contactrel --> contact
+
+url["URL"]
+urlRel@{ shape: braces, label: "rdap_url" }
+domrec --o urlRel
+urlRel --> url
 ```
 
 ---
@@ -84,6 +89,7 @@ contactrel --> contact
 | [`SimpleRelation`](../relations/simple_relation.md) | `admin_contact` | [`ContactRecord`](./contact_record.md) | Links the domain registration information with admin contact information |
 | [`SimpleRelation`](../relations/simple_relation.md) | `technical_contact` | [`ContactRecord`](./contact_record.md) | Links the domain registration information with contact information of technical personnel |
 | [`SimpleRelation`](../relations/simple_relation.md) | `billing_contact` | [`ContactRecord`](./contact_record.md) | Links the domain registration information with contact information of billing personnel |
+| [`SimpleRelation`](../relations/simple_relation.md) | `rdap_url` | [`URL`](./url.md) | Links the domain registration information to its RDAP address |
 
 ---
 

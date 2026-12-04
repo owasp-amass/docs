@@ -136,6 +136,19 @@ registration whose registrant is redacted confirms nothing. For a domain whose
 registry keeps no registrant, as `.com` and `.net` registries do, Amass also
 asks the registrar's RDAP server that the registry's answer points to.
 
+A registration that hides its owner behind a privacy or proxy service ties
+the domain to nobody. Amass stores what the registration says, so a report can
+name the service, and uses nothing from that contact, whether it names the
+service as an organization or as a person: the service never joins the scope
+as an organization, its street address does not either, and no other domain
+is tied to yours because the same service registered it. Amass
+knows the services by name and by the words such services are named with,
+such as "privacy" beside "protect" or "proxy" beside "service". When some
+part of Amass still asks to add one, the log has a line,
+`privacy service kept out of scope`. An organization you name as the target
+yourself is always in scope, whatever it is called, and your own approval in
+review still adds one.
+
 A domain whose name is one typing mistake from one of the organization's own,
 and that only its own records tie to the organization, is never added
 automatically: it is more likely an impersonation than a sibling. It is left
