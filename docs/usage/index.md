@@ -126,8 +126,9 @@ reverse DNS and in certificates like any other name, and are left out.
 
 Amass looks once more at a domain it left for review. It asks the registry
 for the domain's registration, over RDAP and WHOIS, and a resolver for the
-addresses of the domain's name, for the zone's SOA record and name servers,
-and for its DMARC policy. It sends nothing to the domain's own hosts: no
+addresses of the domain's name, for the zone's SOA record, name servers and
+mail exchangers, and for its SPF record and DMARC policy. It sends nothing to
+the domain's own hosts: no
 probes, no crawling and no search for names under it. Two things it learns
 this way are confirmed by the organization's side, and then count as said by
 both:
