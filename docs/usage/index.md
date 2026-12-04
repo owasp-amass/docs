@@ -96,7 +96,8 @@ weighs what it knows about the organization again as the run stores more, so
 a domain found late can still join the scope: each time a data source that
 was asked about the organization has answered, 5 and 20 minutes into the run
 and every 45 minutes after that, when the registration of a domain it is
-looking at arrives, and once more when the run has nothing else left to do,
+looking at arrives or its zone has been asked about, and once more when the
+run has nothing else left to do,
 so that a run does not end with evidence it has not weighed. A lookup that
 fails is tried again later in the same run, up to three times. The engine's
 log says what came of it: a line for each lookup with what it found or why it
