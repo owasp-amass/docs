@@ -458,12 +458,14 @@ The engine's log shows what this traffic met. A data source request that fails,
 times out or gets an error status is logged with its host and path (never its
 query, which can carry an API key), and every few minutes and when a session
 ends, its network use lists each probe plugin's probes by outcome: answered,
-refused (a closed port), no answer, timed out after connecting, or failed. A
-probe that timed out after connecting is logged on its own, because a burst
-the target or the network can't keep up with looks like that. When the engine
-logs to a syslog server (`SYSLOG_HOST`), it writes the same records to its
-standard error too, so `docker logs` shows them; set `AMASS_LOG_STDERR=false`
-to turn that off.
+refused (a closed port), no answer, timed out after connecting, failed, or
+unresolved (the lookup of the target's name failed or ran out of time, so no
+connection was tried). A probe that timed out after connecting is logged on its
+own, because a burst the target or the network can't keep up with looks like
+that, and so is one whose name was not resolved, because that says nothing of
+the target: its host may be up. When the engine logs to a syslog server
+(`SYSLOG_HOST`), it writes the same records to its standard error too, so
+`docker logs` shows them; set `AMASS_LOG_STDERR=false` to turn that off.
 
 A data source that does not accept your API key answers with an error that
 looks, to the plugin that asked, like a source with nothing to say. The log
