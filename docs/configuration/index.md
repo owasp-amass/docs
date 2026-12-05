@@ -223,6 +223,11 @@ the Asset Database's encrypted store. See
 - `sweep_first_ports` (array of ints, default `[443, 80, 22]`): the ports
   `sweep_probes: likely` tries first. Only those that `scope.ports` allows
   are tried.
+- `sweep_first_pace_ms` (int, default `1000`): the milliseconds between the
+  first-port tries of two neighboring addresses under `sweep_probes: likely`.
+  They are made in the background, one address each interval. A longer
+  interval is gentler on the network and makes a large netblock take longer;
+  `0` tries each address as soon as it is handled.
 - `secrets` (object): the credential sets the enumeration takes data source
   credentials from: `set`, a set to use first; `fallback`, the set used last
   (default `shared`, or `none` for no other keys); and `sources`, a set for

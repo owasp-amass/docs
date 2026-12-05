@@ -80,12 +80,14 @@ each host it locates, to look up their reverse DNS names. Most of those
 addresses have no host behind them. By default, an address found only that
 way, with no DNS name, is first tried on three ports (443, 80 and 22), and
 its other ports are probed only when one of the three accepts or refuses
-the connection. Two options change that:
+the connection. Those first tries are made in the background, one address a
+second, while the run goes on. Three options change that:
 
 ```yaml
 options:
   sweep_probes: likely             # or all, or named
   sweep_first_ports: [443, 80, 22] # the ports likely tries first
+  sweep_first_pace_ms: 1000        # time between two addresses' first tries
 ```
 
 | `sweep_probes` | A neighboring address with no DNS name |
@@ -101,6 +103,12 @@ the run is then probed in full. Only first ports that `-p` allows are
 tried. Choose `all` to find a host that has no DNS name and drops the first
 ports; in a large network that is most of the probes the run sends, nearly
 all of them unanswered.
+
+The first tries are paced because reaching several new addresses a second,
+most of which nothing answers at, can cost the run connections to the hosts
+that are there. At the default a network with 2,500 neighboring addresses
+takes about 40 minutes of background tries. A lower `sweep_first_pace_ms`
+shortens that; `0` tries each address as soon as it is handled.
 
 !!! warning "Authorized use"
     Active collection sends traffic to the target's own infrastructure.
