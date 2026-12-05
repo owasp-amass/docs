@@ -226,6 +226,21 @@ every such domain waits for review.
 the domain the next time an enumeration finds it, and `amass review reject`
 keeps every later enumeration away from it.
 
+What automatic attribution brings under the organization is held to the same
+rule. When it records the organization as an asset's owner, the assets that
+come with it are proposed for scope on the evidence the ownership rests on,
+with who is speaking for each piece. They enter scope when an authority or
+both sides say so, or two parties together, and at the confidence the
+expansion policy asks for. An ownership that rests on one side's word alone
+is still recorded, and what it brings stays out of scope, whatever a trained
+ownership model makes of it. A domain, netblock or autonomous system left out
+that way waits under "Scope expansions" like any other: approve it and the
+enumeration admits it at its next attribution pass, reject it and no
+enumeration widens its scope to it. One that was admitted is listed by
+`amass review applied` and can be retracted. Other kinds of asset an
+ownership brings, such as a contact record, have no review record yet; the
+engine's log says which were left out and why.
+
 This uses the main model (`options.ai`, or the `AMASS_LLM_*` settings), never
 the document model, so each can be a model suited to its task. When several
 engines share an enumeration, they share these decisions: the model is asked
