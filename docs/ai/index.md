@@ -241,6 +241,15 @@ enumeration widens its scope to it. One that was admitted is listed by
 ownership brings, such as a contact record, have no review record yet; the
 engine's log says which were left out and why.
 
+An ownership is proposed, and with attribution `auto` recorded, on two strong
+pieces of evidence, or on a strong one and another. Evidence read from one
+record is one piece. A certificate with the key of one of the organization's
+certificates has the same key identifier and the same public key: one shared
+key, not two findings, so by itself it waits for your review. The same holds
+for one registration contact (a shared mailbox and its mail domain), one
+security.txt file and one web page. A candidate whose evidence is one record
+is still listed for review.
+
 This uses the main model (`options.ai`, or the `AMASS_LLM_*` settings), never
 the document model, so each can be a model suited to its task. When several
 engines share an enumeration, they share these decisions: the model is asked

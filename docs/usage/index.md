@@ -359,6 +359,14 @@ confirming each other.
   use one. A model never adds such a domain and never rejects one that has
   strong evidence; it advises.
 
+Evidence read from one record counts once. A domain whose MX records name a
+mail host of the organization and a second host it shares with the
+organization has one set of MX records, not two findings, so its confidence is
+that of the stronger finding alone. The same holds for a domain's name servers,
+its SPF record, its SOA record, one web page, one app-association file and one
+ads.txt file. The confidence is what the expansion policy's own is compared
+with, so a domain is no longer lifted over that bar by one record read twice.
+
 Your own approval in review adds a domain whatever the evidence. The rule is
 about domains: netblocks, autonomous systems and organizations are added as
 described elsewhere on this page.
