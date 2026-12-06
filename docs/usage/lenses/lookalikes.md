@@ -49,6 +49,14 @@ Not tied to it (15):
   exact page content, the lookalike is marked `LIKELY CLONE`, listed first in
   its group with what it shares, and the run log reports it. A shared title
   is shown too but is not enough on its own.
+- **A copy the organization's own mail points to is its own.** When a
+  domain of the subject's sends its DMARC reports to the lookalike, the
+  lookalike is listed under "Receiving its DMARC reports (likely its own)":
+  only the organization, or a provider it hires, receives those reports. It
+  is not marked a likely clone even when its homepage shares the site, and
+  the run log says it shares the site and receives the reports. Such a domain
+  is a candidate for the organization's footprint, weighed by the
+  related-domains signals.
 - **Name servers hint at intent.** Parking hosts (`afternic.com`) suggest a
   for-sale squat; a real mail/DNS setup suggests active use.
 - **Profiles under its handles held by others** are accounts with the

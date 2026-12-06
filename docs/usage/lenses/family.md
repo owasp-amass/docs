@@ -18,31 +18,38 @@ evidence is hosting, registration and contact ties.
 
 ## Example
 
-Run against `owasp.org`:
+Run against a domain with a registrant on record, `acme.example`, hosted on
+its own netblock and on a CDN:
 
 ```text
-Organization family of owasp.org (64 of its names sampled).
-Main organization: cloudflare [435]
+Organization family of acme.example (40 of its names sampled).
+Main organization: acme corporation [512]
 
 Same institution:
-  cloudflare [435]
-    - holds 104.20.32.0/20, which serves 42 of the sampled owasp.org names
-    - holds 172.66.144.0/20, which serves 42 of the sampled owasp.org names
+  acme corporation [512]
+    - registered acme.example
+    - holds 203.0.113.0/24, which serves 12 of the sampled acme.example names
     - the domain's main organization
 
 Networks serving its names:
-  104.20.32.0/20 (cloudflare): 42 of the sampled names
-  172.66.144.0/20 (cloudflare): 42 of the sampled names
+  203.0.113.0/24 (acme corporation): 12 of the sampled names, the family's
+  104.16.0.0/13 (cloudflare): 28 of the sampled names
 ```
 
 ## Reading it
 
-- **"Main organization" is inferred from the evidence, not assumed.** For a
-  fully cloud-hosted domain like `owasp.org`, the networks serving its names
-  belong to the host (Cloudflare), so the host can surface as the main
-  organization. That is a true statement about the *hosting*, and a cue that
-  the registrant organization is thinly tied in the stored data — enabling
-  registration/identity sources would strengthen the owner's ties.
+- **"Main organization" is inferred from the evidence, not assumed.** It is
+  the organization with the most ties: registering the domain, being named on
+  its certificates, a registration contact at its domain, or holding the
+  networks that serve its names.
+- **A cloud or CDN provider is never the family by its networks alone.** A
+  provider the cloud-ranges catalog names (Cloudflare, Fastly, AWS and the
+  rest) serves its customers' names from its networks, so a network only it
+  holds is not the family's, and the provider joins the family only with a
+  tie of its own, as for its own domains. For a fully cloud-hosted domain
+  whose registrant is hidden, such as `owasp.org`, the lens can then name no
+  main organization: the stored data has no tie to the owner, and
+  registration or identity sources would add one.
 - **Evidence lines** tell you *why* each organization is in the family (which
   netblock it holds and how many names it serves), so you can weigh it.
 - `family` also records findings in the review journal; confirm or reject
