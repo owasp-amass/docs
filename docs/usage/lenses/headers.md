@@ -64,6 +64,16 @@ HTTP security headers of owasp.org and open web application security project.
   than the same gap on a brochure page: it is where passwords are typed. A
   page is listed once per path, however many query strings it was crawled
   with.
+- **Outside scripts without an integrity hash**
+  (`unpinned_third_party_script`) are code another party serves that the page
+  runs whatever it becomes: a script tag with an `integrity` attribute
+  (Subresource Integrity) is refused by the browser if the file changes.
+- **Forms that post off-site** (`form_posts_off_site`) send what is typed
+  into them outside the organization's domains, often to a payment, survey or
+  mailing-list vendor, and sometimes to a site nobody remembers. **Forms that
+  submit over plain HTTP** (`form_over_plain_http`) send it where anyone on
+  the network path can read and change it. Query values in a form's action
+  are hidden.
 - **Software on crawled pages** often names what the service probes did not
   see, such as a CMS or framework version on a deeper path; the
   [`services`](services.md) and [`vulnerable`](vulnerable.md) lenses list and

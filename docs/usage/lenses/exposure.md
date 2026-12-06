@@ -21,8 +21,9 @@ other sign-in pages fall under login pages. So does every page the built-in
 crawler read that has a password form, with the software its answer names, such
 as `https://example.com/portal (password form; PHP 8.2.12)`: the form is
 stronger evidence than a path or title, and a page is listed once per path.
-Software its maker no longer supports is listed from the crawled pages' headers
-as well as from the services. It is a triage view that points you at the
+A crawled page's form that submits over plain HTTP is listed under its own
+class. Software its maker no longer supports is listed from the crawled pages'
+headers as well as from the services. It is a triage view that points you at the
 handful of things worth looking at first, drawn from stored probes.
 
 ## Example

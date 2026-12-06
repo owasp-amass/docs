@@ -19,8 +19,9 @@ with product, vendor and version where it could tell.
 When the built-in crawler read the subject's sites (active mode), a last
 section lists the **scripts its pages load from other organizations'
 domains**, grouped by domain: how many crawled pages load one, which of the
-subject's hosts those pages are on, the hosts the scripts come from, and
-whether any is loaded over plain HTTP. A host in front of which a CDN or web
+subject's hosts those pages are on, the hosts the scripts come from,
+whether any is loaded over plain HTTP, and how many pages load one without an
+integrity hash. A host in front of which a CDN or web
 firewall sits (a CNAME to the CDN's name) is read like any other.
 
 Names that serve another host's site are listed together under that site:
@@ -74,8 +75,9 @@ Web applications recognized:
   subject's pages, with the pages' access to cookies and forms: a chat widget,
   an analytics tag, a library from a public CDN. A domain you do not
   recognize, or one loaded over plain HTTP (anyone on the network path can
-  replace it), is worth a look. The script hosts are listed only; they never
-  join the subject's footprint.
+  replace it), is worth a look. A script loaded without an integrity hash
+  (Subresource Integrity) runs whatever the other party serves next. The
+  script hosts are listed only; they never join the subject's footprint.
 
 ## See also
 
