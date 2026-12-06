@@ -114,6 +114,11 @@ signin["FQDN (sign-in site)"]
 scRel@{ shape: braces, label: "shares_credentials" }
 url --o scRel
 scRel --> signin
+
+target["URL (redirect target)"]
+rdRel@{ shape: braces, label: "redirects_to" }
+url --o rdRel
+rdRel --> target
 ```
 
 ---
@@ -132,6 +137,7 @@ scRel --> signin
 | [`SimpleRelation`](../relations/simple_relation.md) | `allowed_origin` | [`FQDN`](./fqdn.md) | A domain the cross-domain policy file at this URL (`crossdomain.xml`, `clientaccesspolicy.xml`) lets load the site's content |
 | [`SimpleRelation`](../relations/simple_relation.md) | `delegate` | [`FQDN`](./fqdn.md) | A host the well-known file at this URL delegates a service to, such as the Matrix homeserver a domain's `/.well-known/matrix` files name |
 | [`SimpleRelation`](../relations/simple_relation.md) | `shares_credentials` | [`FQDN`](./fqdn.md) | A site the Digital Asset Links file at this URL (`/.well-known/assetlinks.json`) lets use the host's saved sign-in credentials |
+| [`SimpleRelation`](../relations/simple_relation.md) | `redirects_to` | [`URL`](./url.md) | Where the page at this URL sends clients instead of answering: the target of its 3xx redirect (`Location` header) |
 | [`SimpleRelation`](../relations/simple_relation.md) | `discloses` | [`Identifier`](./identifier.md) | A credential or cloud identifier found in what it published: an exposed secret (its kind and a hash, never the value) or an AWS access key ID or account ID |
 
 ---
