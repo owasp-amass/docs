@@ -239,9 +239,13 @@ enumeration admits it at its next attribution pass, reject it and no
 enumeration widens its scope to it. One that was admitted is listed by
 `amass review applied` and can be retracted. Each such entry names the
 ownership that brought the asset (`brought by ownership own-…`), so you can
-see whose evidence you are judging. Other kinds of asset an
-ownership brings, such as a contact record, have no review record yet; the
-engine's log says which were left out and why.
+see whose evidence you are judging. The other kinds of asset an ownership
+brings, such as addresses, registration records and certificates, are left
+out together: one entry under "Scope expansions" lists them all for that
+ownership. Approve it and the enumeration admits them at its next attribution
+pass; reject it and they stay out. When all of them come into scope another
+way, for example inside a netblock that was added since, the entry is closed
+for you.
 
 An ownership is proposed, and with attribution `auto` recorded, on two strong
 pieces of evidence, or on a strong one and another. Evidence read from one
