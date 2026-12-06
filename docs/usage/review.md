@@ -164,7 +164,8 @@ the host, so it outlives the database.
   from. You approve the whole list before anything is written, so a
   contribution (`ctb-`) is listed as already applied, under the assistant's
   name (`amass-ai:<client>`). Retracting it removes what only it recorded;
-  anything an enumeration also found stays. Unless
+  anything an enumeration also found stays, even when the enumeration found
+  it after the contribution was written. Unless
   `options.ai.contributions.strong_evidence` is set, a contribution is
   supporting evidence only: it can't by itself lead to an automatic
   ownership relationship, scope expansion or merge.
