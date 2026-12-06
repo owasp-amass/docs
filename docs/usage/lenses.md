@@ -265,7 +265,8 @@ data does not yet cover, is listed as not checked. See
 
 ### [lookalikes](lenses/lookalikes.md)
 
-Domains that resemble the subject's and could be used to impersonate it.
+Domains that resemble the subject's and could be used to impersonate it,
+with those whose homepage copies the subject's site marked as likely clones.
 
 ## :material-broom: Database hygiene
 

@@ -14,7 +14,8 @@ amass lens lookalikes -org "Example Corp"
 
 The stored lookalike domains, split by whether they appear to belong to the
 subject or to someone else, each with signals that help you judge risk: whether
-it **receives mail** (can be used for phishing) and its name servers.
+it **receives mail** (can be used for phishing), its name servers, and whether
+its homepage copies the subject's site (a **likely clone**).
 
 ## Example
 
@@ -41,6 +42,13 @@ Not tied to it (15):
   send and receive mail as a near-twin of the real domain — the basis of
   business-email-compromise phishing. `0wasp.org` (zero for O) and `owasp.com`
   receiving mail are the ones to watch.
+- **A likely clone is the strongest sign of impersonation.** Amass reads each
+  lookalike's homepage as the web archive keeps it (nothing is sent to the
+  lookalike) and, in an active run, as it answers now, with its favicon. When
+  that page carries the subject's analytics identifier, its favicon or its
+  exact page content, the lookalike is marked `LIKELY CLONE`, listed first in
+  its group with what it shares, and the run log reports it. A shared title
+  is shown too but is not enough on its own.
 - **Name servers hint at intent.** Parking hosts (`afternic.com`) suggest a
   for-sale squat; a real mail/DNS setup suggests active use.
 - **Profiles under its handles held by others** are accounts with the
