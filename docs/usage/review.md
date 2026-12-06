@@ -151,7 +151,10 @@ the host, so it outlives the database.
   `-as person` or `-as organization` to record it as one; rejecting leaves
   the name on its record. The same name in the same field, such as one login
   as the author of several files, is listed once and decided together; add
-  `-only` to decide just the one proposal. With a main model, its answer is
+  `-only` to decide just the one proposal. A person's name written without a
+  space, such as a login, is recorded as a person once you say how it is
+  written: `-as person -name "Gerry Gall"`. Only spaces and punctuation may
+  differ from the name the record gave. With a main model, its answer is
   shown as advice, or applied on its own when it's confident (see
   [Person or organization?](../ai/index.md#person-or-organization)).
 
