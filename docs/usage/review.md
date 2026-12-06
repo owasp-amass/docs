@@ -27,6 +27,7 @@ amass review retract -proposal dup-1a2b -reviewer jeff # undo it
 | `amass review retract -proposal <id> -reviewer <name>` | Undo an applied one, or take back an automatic rejection |
 | `amass review signals` | Why each ownership signal counts |
 | `amass review duplicate-signals` | Why each duplicate signal counts |
+| `amass review signal-precision` | How your decisions have judged each signal, beside its weight |
 | `amass review import-journal -journal <file>` | Move a journal file into the Asset Database, once |
 | `amass review export-journal -output <file>` | Write the Asset Database's journal to a file |
 
@@ -52,6 +53,29 @@ domains it also decides what Amass adds without asking you: see
 [When a domain is added without you](index.md#when-a-domain-is-added-without-you).
 For ownership, duplicates, netblocks and autonomous systems it does not change
 what Amass decides.
+
+### How your decisions judge the signals
+
+`amass review signal-precision` lists every signal that stood behind a
+decision in the journal, in three lists: ownership proposals, scope expansions
+to a domain, and scope expansions to a netblock or an autonomous system. Each
+row has the signal's weight in its catalog and its precision, which is the
+share of your decisions that went its way.
+
+- **applied**: decisions you approved.
+- **rejected**: decisions you rejected, and automatic ones you retracted.
+- **automatic**: what a rule or a model decided and nobody has reviewed. These
+  don't enter the precision, since a rule that admits on a signal would
+  otherwise vouch for it.
+- **retracted**: what a re-check or a merge took back. These don't enter it
+  either.
+- **pending**: waiting for you.
+
+A signal with a high weight and a low precision is one to lower, in
+`internal/semantics/signals.json`. A `*` marks a signal with fewer than five
+of your decisions, whose precision says little yet. The lists fill as you
+review: a run you never review adds only to the automatic and pending counts.
+`-format json` gives the same lists as one object.
 
 ### Where the journal lives
 
