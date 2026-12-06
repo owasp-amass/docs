@@ -252,6 +252,11 @@ for one registration contact (a shared mailbox and its mail domain), one
 security.txt file and one web page. A candidate whose evidence is one record
 is still listed for review.
 
+Strong evidence that rests on a record Amass has not seen again, although it
+has seen the asset the record belongs to, counts as supporting for an
+ownership too: see
+[When a domain is added without you](../usage/index.md#when-a-domain-is-added-without-you).
+
 This uses the main model (`options.ai`, or the `AMASS_LLM_*` settings), never
 the document model, so each can be a model suited to its task. When several
 engines share an enumeration, they share these decisions: the model is asked

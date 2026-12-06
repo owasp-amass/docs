@@ -180,6 +180,20 @@ the Asset Database's encrypted store. See
   out is left for the next run, and the log says so. `0` waits for none: the
   archives are read only while the enumeration has other work. Longer holds,
   such as `2h`, suit runs that can wait for the archives. At most `24h`.
+- `evidence_age` (object): how the age of stored evidence is weighed. A record
+  that Amass has not seen again, although it has seen the asset the record
+  belongs to, for longer than that kind of evidence allows is stale, and
+  strong evidence that rests on it counts as supporting (see
+  [When a domain is added without you](../usage/index.md#when-a-domain-is-added-without-you)).
+  `apply` (default `true`): `false` keeps evidence from ever going stale.
+  `scale` (default `1`, above `0`, at most `100`): multiplies every window;
+  `2` suits a database you refresh rarely. `days`: the window of single
+  signals by ID, in whole days, in place of the built-in one (60 for DNS and
+  web evidence, 180 for registries and public sources); `0` keeps that
+  signal's evidence from going stale. `amass review signals` and
+  `amass review horizontal-signals` list the IDs and their windows. For
+  example,
+  `evidence_age: {scale: 2, days: {reverse-dns-own-network: 30}}`.
 - `examine` (object): bounds the second look Amass takes at a domain it left
   for review as a possible domain of the organization, when it looks up the
   domain's registration and resolves its name (see

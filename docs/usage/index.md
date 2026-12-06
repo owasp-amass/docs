@@ -367,6 +367,19 @@ its SPF record, its SOA record, one web page, one app-association file and one
 ads.txt file. The confidence is what the expansion policy's own is compared
 with, so a domain is no longer lifted over that bar by one record read twice.
 
+Evidence that is no longer there counts for less. In a database you keep
+between enumerations, a record stays stored after it has gone from the world:
+a delegation that moved when a domain was sold, a mail host that was retired.
+Amass notices when it has seen the asset again and not the record, for longer
+than that kind of evidence allows (60 days for what it reads from DNS and web
+pages, 180 for what registries and public sources say). Strong evidence that
+rests on such a record is then counted as supporting: it is still listed,
+marked as stale, and can still back up another party's evidence, but it no
+longer adds a domain by itself or as the strong part of a pair. A certificate
+doesn't age this way. `options.evidence_age` in the
+[configuration](../configuration/index.md) changes the windows or turns this
+off.
+
 Your own approval in review adds a domain whatever the evidence. The rule is
 about domains: netblocks, autonomous systems and organizations are added as
 described elsewhere on this page.
