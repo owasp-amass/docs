@@ -57,10 +57,13 @@ what Amass decides.
 ### How your decisions judge the signals
 
 `amass review signal-precision` lists every signal that stood behind a
-decision in the journal, in three lists: ownership proposals, scope expansions
-to a domain, and scope expansions to a netblock or an autonomous system. Each
-row has the signal's weight in its catalog and its precision, which is the
-share of your decisions that went its way.
+decision in the journal, in four lists: ownership proposals, scope expansions
+to a domain, scope expansions to a netblock or an autonomous system, and the
+scope expansions an ownership brought. The last one judges the ownership
+signals a second time, by another question: not who owns the asset, but
+whether that evidence was enough to widen the scope. Each row has the signal's
+weight in its catalog and its precision, which is the share of your decisions
+that went its way.
 
 - **applied**: decisions you approved.
 - **rejected**: decisions you rejected, and automatic ones you retracted.

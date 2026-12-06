@@ -237,7 +237,9 @@ ownership model makes of it. A domain, netblock or autonomous system left out
 that way waits under "Scope expansions" like any other: approve it and the
 enumeration admits it at its next attribution pass, reject it and no
 enumeration widens its scope to it. One that was admitted is listed by
-`amass review applied` and can be retracted. Other kinds of asset an
+`amass review applied` and can be retracted. Each such entry names the
+ownership that brought the asset (`brought by ownership own-…`), so you can
+see whose evidence you are judging. Other kinds of asset an
 ownership brings, such as a contact record, have no review record yet; the
 engine's log says which were left out and why.
 
