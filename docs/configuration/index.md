@@ -223,7 +223,8 @@ the Asset Database's encrypted store. See
 - `dispatch` (string, default `phased`): how the engine runs the data
   sources and probes for each asset it finds. `phased` runs DNS resolution
   first, then all the remaining sources and probes at once, so slow or
-  rate-limited sources don't hold an asset up. Each source keeps its own
+  rate-limited sources don't hold an asset up. A site is crawled only after
+  its robots.txt and sitemaps have been read. Each source keeps its own
   limits, and the engine's probe gate bounds how many probes reach one
   domain, name or address at a time. `positions` runs them one after another,
   as earlier versions of Amass did.

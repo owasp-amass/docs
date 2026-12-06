@@ -709,7 +709,7 @@ See [AI (Experimental)](../ai/index.md) for details.
 | **Asset** | A thing on the attack surface, typed by the Open Asset Model: an FQDN, IP address, certificate, organization, … |
 | **Event** | One asset being worked on within a session. |
 | **Session** | One enumeration: its configuration, scope, backlog and pipelines. |
-| **Pipeline** | The phases of handlers for one asset type: resolve, collect, probe, derive. |
+| **Pipeline** | The phases of handlers for one asset type: resolve, collect, probe, read, derive. |
 | **Handler** | One piece of a plugin that works on one asset type at one position. |
 | **Transformation** | An allowed path from one asset type to another through a plugin or source, with a TTL. |
 | **Backlog** | A session's durable queue of discovered assets waiting for, or finished with, a pipeline. |
