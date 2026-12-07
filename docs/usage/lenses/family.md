@@ -49,8 +49,8 @@ Networks serving its names:
   tie of its own, as for its own domains. For a fully cloud-hosted domain
   whose registrant is hidden, such as `owasp.org`, the tie is the
   organization that publishes the domain as its official website (as
-  Wikidata records it, "publishes https://owasp.org/ as its official
-  website"). With neither a registrant nor an official website stored, the
+  Wikidata records it, `publishes https://owasp.org/ as its official
+  website`). With neither a registrant nor an official website stored, the
   lens names no main organization.
 - **Evidence lines** tell you *why* each organization is in the family (which
   netblock it holds and how many names it serves), so you can weigh it.
