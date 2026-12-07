@@ -21,6 +21,9 @@ Each `SimpleProperty` includes the following core components:
   `last_monitored`).
 - **Value** – A string-encoded representation of the property's actual value
   (e.g., `"DNS-IP"`).
+- **Source** – Optionally, the name of the collector that stored it. It is
+  not part of the value: two collectors recording the same name and value are
+  two properties, so each can be told apart and removed on its own.
 
 By standardizing on this minimal structure, `SimpleProperty` allows assets and
 relations in the model to be richly annotated without enforcing strict typing or
@@ -39,6 +42,7 @@ any attached properties.
 | :--------------: | :-------: | :--------: | :----------- |
 | `property_name` | string | :material-check-decagram: | A string that identifies the nature or role of the property |
 | `property_value` | string | :material-check-decagram: | A string-encoded representation of the property's actual value |
+| `source` | string | :material-checkbox-blank-circle-outline: | The name of the collector that stored the property (e.g., `Web-Crawl`); the same property from two collectors is stored twice |
 
 ---
 

@@ -41,6 +41,8 @@ Each property answers three questions:
 
 3. **Where did it come from?**  
    Optional **source metadata**, such as the tool, timestamp, or confidence level.
+   Every property type except `SourceProperty` has a `source` field naming the
+   collector that stored it; the same fact from two collectors is two properties.
 
 ## :material-graph-outline: Core Property Types
 

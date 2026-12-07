@@ -37,6 +37,7 @@ configurations.
 | `header.class` | number | :material-checkbox-blank-circle-outline: | 1, IN class (Internet), is the most commonly used |
 | `header.ttl` | number | :material-checkbox-blank-circle-outline: | Specifies how long a DNS record should be cached |
 | `data`         | string | :material-check-decagram: | The value from the data field of the DNS resource record |
+| `source` | string | :material-checkbox-blank-circle-outline: | The name of the collector that stored the property (e.g., `Web-Crawl`); the same property from two collectors is stored twice |
 
 ---
 

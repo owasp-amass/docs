@@ -24,6 +24,7 @@ header keeps its cookie's name and attributes (`Secure`, `HttpOnly`,
 | :--------: | :--: | :------: | :---------- |
 | `status` | integer | :material-check-decagram: | The HTTP status code (e.g., `200`, `301`) |
 | `headers` | object | :material-checkbox-blank-circle-outline: | The response headers kept, each name with its list of values |
+| `source` | string | :material-checkbox-blank-circle-outline: | The name of the collector that stored the property (e.g., `Web-Crawl`); the same property from two collectors is stored twice |
 
 Example:
 
