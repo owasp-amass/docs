@@ -45,7 +45,9 @@ Networks serving its names:
 - **A cloud or CDN provider is never the family by its networks alone.** A
   provider the cloud-ranges catalog names (Cloudflare, Fastly, AWS and the
   rest) serves its customers' names from its networks, so a network only it
-  holds is not the family's, and the provider joins the family only with a
+  holds is not the family's. A network the provider publishes in its range
+  feed counts as the provider's even when no registration for it is
+  stored. The provider joins the family only with a
   tie of its own, as for its own domains. For a fully cloud-hosted domain
   whose registrant is hidden, such as `owasp.org`, the tie is the
   organization that publishes the domain as its official website (as
