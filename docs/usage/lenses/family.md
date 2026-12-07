@@ -39,17 +39,19 @@ Networks serving its names:
 ## Reading it
 
 - **"Main organization" is inferred from the evidence, not assumed.** It is
-  the organization with the most ties: registering the domain, being named on
-  its certificates, a registration contact at its domain, or holding the
-  networks that serve its names.
+  the organization with the most ties: registering the domain, publishing it
+  as its official website, being named on its certificates, a registration
+  contact at its domain, or holding the networks that serve its names.
 - **A cloud or CDN provider is never the family by its networks alone.** A
   provider the cloud-ranges catalog names (Cloudflare, Fastly, AWS and the
   rest) serves its customers' names from its networks, so a network only it
   holds is not the family's, and the provider joins the family only with a
   tie of its own, as for its own domains. For a fully cloud-hosted domain
-  whose registrant is hidden, such as `owasp.org`, the lens can then name no
-  main organization: the stored data has no tie to the owner, and
-  registration or identity sources would add one.
+  whose registrant is hidden, such as `owasp.org`, the tie is the
+  organization that publishes the domain as its official website (as
+  Wikidata records it, "publishes https://owasp.org/ as its official
+  website"). With neither a registrant nor an official website stored, the
+  lens names no main organization.
 - **Evidence lines** tell you *why* each organization is in the family (which
   netblock it holds and how many names it serves), so you can weigh it.
 - `family` also records findings in the review journal; confirm or reject
