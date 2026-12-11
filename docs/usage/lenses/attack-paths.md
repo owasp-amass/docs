@@ -78,6 +78,11 @@ Show one path in full with -path <number>.
   lost.
 - **`-path <number>`** shows one path in full: what each step rests on, its
   findings, and when it can be wrong.
+- **Vulnerable software is named with where it runs,** such as
+  `nginx 1.18.0 · 2 CVEs, 1 known exploited on www.example.com:443`. The
+  graph explorer draws it the same way: the host, the service listening on
+  it, and the product the service runs (the stored product when there is
+  one), so each can be opened.
 - **The fixes come first for a defender.** Each fix removes one step, and
   the list starts with the fixes that break the most paths.
 - **A lens that could not be read, or stopped early,** is named at the top:
