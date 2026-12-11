@@ -1,11 +1,11 @@
 # :material-keyboard-tab: Shell Completion
 
-Amass completes its command lines in bash, zsh, fish and PowerShell. Press Tab to see
-what can come next: the subcommands, the commands of `amass lens`, `db`,
-`review`, `ai` and `secrets`, and every flag, each shown with its help. A
-flag's value is completed too when its help lists the choices (such as
-`-format text|json`), and a file flag (`-config`, `-dir`, `-journal`)
-completes file names.
+Amass completes its command lines in bash, zsh, fish and PowerShell. Press Tab
+to see what can come next: the subcommands, the commands of `amass lens`, `db`,
+`review`, `ai` and `secrets`, and every flag, each shown with its help. A flag's
+value is completed too when its help lists the choices (such as
+`-format text|json`), and a file flag (`-config`, `-dir`, `-journal`) completes
+file names.
 
 ## :material-download: Set it up once
 
@@ -74,6 +74,6 @@ them in your user cache directory for that build of Amass. A new build
 reads them afresh, so new commands and flags appear without anything to
 update. Reading `-h` makes no network calls and never starts the engine.
 
-zsh, fish and PowerShell show each choice's help beside it. bash has no place for help,
-so Amass writes it into the list of choices and leaves it out once one
+zsh, fish and PowerShell show each choice's help beside it. bash has no place
+for help, so Amass writes it into the list of choices and leaves it out once one
 choice is left.
