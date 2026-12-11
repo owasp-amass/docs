@@ -50,6 +50,11 @@ so an AI assistant can explore the Asset Database on your behalf:
 - `walk_relations` — traverse a bounded neighborhood of the graph.
 - `get_evidence` — read the evidence and source behind a fact.
 - `render_graph` — draw a bounded result as a diagram.
+- `visualize` — draw an organization, a domain or any asset, with a link to
+  the graph explorer (opened on the view asked for) and the drawing as files.
+- `attack_paths` — plan what an attacker could do with what the lenses
+  found, step by step, with ATT&CK techniques and fixes (see
+  [attack-paths](../usage/lenses/attack-paths.md)).
 
 What these tools return was written by whoever runs the systems Amass
 observed: page text, titles, headers, banners, DNS records. The server tells

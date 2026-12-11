@@ -44,6 +44,26 @@ assets, walking relationships, reading the evidence behind a fact, and drawing
 bounded graphs. The assistant can only read, within fixed limits; it has no raw
 query, shell, or arbitrary network access.
 
+Ask it to **visualize** an organization, a domain or any asset (a person, a
+street address, a phone number) and it draws a diagram and gives you a link
+to the **graph explorer**: a window of the graph you travel through in your
+browser, in 2D or 3D. Click an asset or a relationship to see everything
+about it (its properties, when it was seen, who recorded it and the
+evidence), double-click to bring in its neighbours, and see who owns each
+asset by its outline. The panel turns on the views: what the organization
+controls, where its names are hosted, the signals that tie domains,
+networks and unattributed assets to it, the proposals awaiting your
+decision, a time view of what is new, and its **attack paths**. The answer
+also links the drawing as files for Gephi, Cytoscape, yEd, Graphviz and
+NetworkX, and the explorer exports whatever it shows in the same formats.
+
+Ask what an attacker could do with what Amass found, and the assistant uses
+the `attack_paths` tool: paths from a way in to an outcome, most likely
+first, each step with its MITRE ATT&CK techniques and its fix, then the
+fixes that break the most paths. It only plans; nothing is tested or
+contacted. The same plan is on the command line as
+[`amass lens attack-paths`](../usage/lenses/attack-paths.md).
+
 ## Review what it proposes
 
 Correlations the AI suggests — such as two organizations that may be the same

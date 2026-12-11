@@ -165,12 +165,14 @@ nav:
       - compare: usage/lenses/compare.md
       - vulnerable: usage/lenses/vulnerable.md
       - lookalikes: usage/lenses/lookalikes.md
+      - attack-paths: usage/lenses/attack-paths.md
     - Database Hygiene: usage/db.md
     - Review: usage/review.md
     - Other Subcommands:
       - Overview: usage/tools.md
       - Association Walks: usage/assoc.md
       - Vulnerability Data: usage/vuln-update.md
+      - Shell Completion: usage/completion.md
   - Engine:
     - How the Engine Works: engine/index.md
     - The Logic Behind the Design: engine/design.md

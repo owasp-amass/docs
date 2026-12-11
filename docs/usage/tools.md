@@ -17,6 +17,13 @@ a series of triples (subject–predicate–object) — the
 CISA KEV data that the [`vulnerable`](lenses/vulnerable.md) lens matches
 against. See **[Vulnerability data](vuln-update.md)**.
 
+## :material-keyboard-tab: Shell completion { #completion }
+
+[`amass completion`](completion.md) completes subcommands, commands and
+flags with Tab in bash, zsh and fish, each shown with its help;
+`amass completion install` sets it up once. See
+**[Shell completion](completion.md)**.
+
 ---
 
 *© 2026 Jeff Foley — Licensed under Apache 2.0.*

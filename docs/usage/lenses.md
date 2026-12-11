@@ -268,6 +268,17 @@ data does not yet cover, is listed as not checked. See
 Domains that resemble the subject's and could be used to impersonate it,
 with those whose homepage copies the subject's site marked as likely clones.
 
+### [attack-paths](lenses/attack-paths.md)
+
+```bash
+amass lens attack-paths -d example.com
+```
+
+What an attacker could do with what the other lenses found, step by step:
+paths from a way in to an outcome, most likely first, each step with its
+MITRE ATT&CK techniques and the fix that breaks it, then the fixes that break
+the most paths. A plan only: nothing is tested or contacted.
+
 ## :material-broom: Database hygiene
 
 The scans that find records to fix — duplicate organizations, contradicted
