@@ -48,11 +48,22 @@ Git Bash works too.
 
 ## :material-docker: With Docker Compose
 
-Completion needs `amass` installed where your shell runs. With Docker
-Compose, Amass runs inside containers (`docker compose run --rm lens ...`),
-so there is no `amass` command on the host to complete, and running
-`completion install` in a container would only change that container, which
-is gone when it exits. Install Amass on the host to use completion.
+The Compose directory has its own `amass` command, in `bin`, which runs the
+command line in the Compose services from any directory: `amass lens
+attack-paths -d example.com` runs `docker compose run --rm lens attack-paths
+-d example.com` there. Set it up once from the Compose directory:
+
+```bash
+./bin/amass completion install       # Linux and macOS
+bin\amass.cmd completion install     # Windows
+```
+
+This puts `bin` on your PATH and sets up completion in your shell, and it
+works on Linux, macOS and Windows. Completion asks a running container (the
+`mcp` or `engine` service) when there is one, which is quick, or starts a
+short-lived one. Running `completion install` inside a container
+(`docker compose run`) would only change that container, so use the
+command in `bin`.
 
 ## :material-help-circle-outline: How it works
 
