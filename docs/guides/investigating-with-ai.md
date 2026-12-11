@@ -57,6 +57,14 @@ decision, a time view of what is new, and its **attack paths**. The answer
 also links the drawing as files for Gephi, Cytoscape, yEd, Graphviz and
 NetworkX, and the explorer exports whatever it shows in the same formats.
 
+When your assistant is connected as the operator, the explorer's Review
+section also decides the proposals: click one, on the drawing or in its
+list, read it in full and approve or reject it, or tick several and decide
+them together. The explorer asks the same question an approval page asks,
+nothing is decided until you press Confirm, and the drawing then shows what
+your decisions changed. An explorer opened through a read-only connection
+shows the proposals without deciding them.
+
 Ask what an attacker could do with what Amass found, and the assistant uses
 the `attack_paths` tool: paths from a way in to an outcome, most likely
 first, each step with its MITRE ATT&CK techniques and its fix, then the
