@@ -91,7 +91,7 @@ automatically. Work through them with the review workflow:
 
 ```bash
 amass review proposals       # list what is pending
-amass review approve -proposal <id>   # accept one (reject to decline)
+amass review approve <id>   # accept one (reject to decline)
 ```
 
 Approving a proposal records the decision, and only your decisions change

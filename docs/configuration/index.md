@@ -191,7 +191,7 @@ the Asset Database's encrypted store. See
   signals by ID, in whole days, in place of the built-in one (60 for DNS and
   web evidence, 180 for registries and public sources); `0` keeps that
   signal's evidence from going stale. `amass review signals` and
-  `amass review horizontal-signals` list the IDs and their windows. For
+  `amass review signals domains` list the IDs and their windows. For
   example,
   `evidence_age: {scale: 2, days: {reverse-dns-own-network: 30}}`.
 - `examine` (object): bounds the second look Amass takes at a domain it left

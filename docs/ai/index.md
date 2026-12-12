@@ -206,7 +206,7 @@ domain:
   `watch_decisions` and the end-of-run summary report;
 - can be undone: `amass review applied` lists automatic decisions, rejections
   included, and
-  `amass review retract -proposal <id> -reviewer <name>` retracts one. Later
+  `amass review retract <id> -reviewer <name>` retracts one. Later
   enumerations then never widen their scope to that domain again; what the
   run already collected stays in the database.
 
@@ -227,7 +227,7 @@ when the other side or an independent party says the same, or when you
 approve it. With attribution set to `journal` or `off`, or with no main model,
 every such domain waits for review.
 `amass review proposals` lists them under "Scope expansions".
-`amass review approve -proposal hdom-… -reviewer <name>` admits
+`amass review approve hdom-… -reviewer <name>` admits
 the domain the next time an enumeration finds it, and `amass review reject`
 keeps every later enumeration away from it.
 

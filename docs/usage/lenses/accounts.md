@@ -70,7 +70,7 @@ would surface them.
 - `amass review accounts -d <domain>` records review proposals for the
   accounts derived from profile URLs, and for the organization's leads, with
   the model's judgment beside each. Approving a lead (`amass review approve
-  -proposal <id>`) links it to the organization as a verified account;
+  <id>`) links it to the organization as a verified account;
   `amass review retract` makes it a lead again, and rejecting it leaves it a
   lead. The model's own decisions are listed the same way, under its name:
   retract a link it made to make the lead a lead again, approve a lead it

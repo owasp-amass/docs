@@ -11,8 +11,8 @@ and every decision records who made it.
 ```bash
 amass db dup-orgs                                    # record proposals
 amass review proposals                                 # see them
-amass review approve -proposal dup-1a2b -reviewer jeff # apply one
-amass review retract -proposal dup-1a2b -reviewer jeff # undo it
+amass review approve dup-1a2b -reviewer jeff # apply one
+amass review retract dup-1a2b -reviewer jeff # undo it
 ```
 
 ## :material-format-list-checks: Commands
@@ -21,13 +21,13 @@ amass review retract -proposal dup-1a2b -reviewer jeff # undo it
 | :--- | :--- |
 | `amass review proposals` | List every proposal in the journal and its status |
 | `amass review applied` | List what the AI applied or rejected on its own, with each ID |
-| `amass review approve -proposal <id> -reviewer <name>` | Apply a proposal |
-| `amass review approve -proposal <id> -as <kind> -reviewer <name>` | Say whether a name is a `person` or an `organization` |
-| `amass review reject -proposal <id> -reviewer <name>` | Decline a proposal |
-| `amass review retract -proposal <id> -reviewer <name>` | Undo an applied one, or take back an automatic rejection |
+| `amass review approve <id> -reviewer <name>` | Apply a proposal |
+| `amass review approve <id> -as <kind> -reviewer <name>` | Say whether a name is a `person` or an `organization` |
+| `amass review reject <id> -reviewer <name>` | Decline a proposal |
+| `amass review retract <id> -reviewer <name>` | Undo an applied one, or take back an automatic rejection |
 | `amass review signals` | Why each ownership signal counts |
-| `amass review duplicate-signals` | Why each duplicate signal counts |
-| `amass review signal-precision` | How your decisions have judged each signal, beside its weight |
+| `amass review signals duplicates` | Why each duplicate signal counts |
+| `amass review precision` | How your decisions have judged each signal, beside its weight |
 | `amass review import-journal -journal <file>` | Move a journal file into the Asset Database, once |
 | `amass review export-journal -output <file>` | Write the Asset Database's journal to a file |
 
@@ -56,7 +56,7 @@ what Amass decides.
 
 ### How your decisions judge the signals
 
-`amass review signal-precision` lists every signal that stood behind a
+`amass review precision` lists every signal that stood behind a
 decision in the journal, in four lists: ownership proposals, scope expansions
 to a domain, scope expansions to a netblock or an autonomous system, and the
 scope expansions an ownership brought. The last one judges the ownership

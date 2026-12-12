@@ -142,13 +142,13 @@ amass review applied
 To see everything one confirmed lead led to:
 
 ```bash
-amass review lead -proposal doclead:<run>:<entity>
+amass review lead doclead:<run>:<entity>
 ```
 
 To take one back:
 
 ```bash
-amass review retract -proposal doclead:<run>:<entity> -reviewer <your name>
+amass review retract doclead:<run>:<entity> -reviewer <your name>
 ```
 
 Retracting removes the lead's marks, and the asset itself if the engine linked
