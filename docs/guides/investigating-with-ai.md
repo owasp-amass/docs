@@ -50,7 +50,12 @@ to the **graph explorer**: a window of the graph you travel through in your
 browser, in 2D or 3D. Click an asset or a relationship to see everything
 about it (its properties, when it was seen, who recorded it and the
 evidence), double-click to bring in its neighbours, and see who owns each
-asset by its outline. The panel turns on the views: what the organization
+asset by its outline. An asset's details also name who hosts or runs it,
+apart from who owns it (the holder of the address space it is on and the
+network announcing it), and, for an asset with no owner, which registration
+is missing. An address in a cloud provider's published IP ranges with no
+registration on record is shown as the provider's address space. The
+panel turns on the views: what the organization
 controls, where its names are hosted, the signals that tie domains,
 networks and unattributed assets to it, the proposals awaiting your
 decision, a time view of what is new, and its **attack paths**. The answer
