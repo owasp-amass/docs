@@ -56,7 +56,11 @@ network announcing it), and, for an asset with no owner, which registration
 is missing. An address in a cloud provider's published IP ranges with no
 registration on record is shown as the provider's address space, and one
 inside a wider registered block, with no narrower registration of its own,
-as that block's holder's. The panel turns on
+as that block's holder's. When the explorer was opened through the
+operator's connection, an asset with no owner has a **Look up the owner**
+button: Amass asks the registry for the missing registration right away, in
+a small run that does only that lookup, and shows the owner it names. The
+panel turns on
 the views: what the organization
 controls, where its names are hosted, the signals that tie domains,
 networks and unattributed assets to it, the proposals awaiting your
