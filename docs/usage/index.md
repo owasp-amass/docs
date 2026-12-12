@@ -106,6 +106,14 @@ failed, a
 organization has and how many were added, and a line for each candidate that
 was not added, with the reason, or that was left for review.
 
+Only the front page of a site counts as an organization's official website.
+A page it lists, such as a college's admissions or athletics page in its
+IPEDS record or a page deep in a site, only adds to a domain other evidence
+found. A web service that hosts pages for many organizations (a hosted net
+price calculator or application portal, listed in
+`shared_web_services.json`), or a site more than five organizations list as
+their website, never counts.
+
 Amass also reads the reverse DNS of the addresses in the organization's own
 registered netblocks. When a name there belongs to another domain, Amass asks
 for that name's address: a domain with a host that the organization's reverse
