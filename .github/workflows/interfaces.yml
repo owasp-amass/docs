@@ -34,4 +34,19 @@ jobs:
         working-directory: ${{ runner.temp }}/amass
         env:
           AMASS_DOCS_DIRS: ${{ github.workspace }}/docs
-        run: go test ./internal/docscheck
+        # The pages can reach GitHub a minute or two before the amass commit
+        # they describe. A failure is tried again, on the newest amass,
+        # before it counts: six tries, a minute apart.
+        run: |
+          for try in 1 2 3 4 5 6; do
+            if go test -count=1 ./internal/docscheck; then
+              exit 0
+            fi
+            if [ "$try" = 6 ]; then
+              break
+            fi
+            echo "Waiting a minute for the amass branch, then trying again ($try of 6)"
+            sleep 60
+            git fetch --depth 1 origin "$GITHUB_REF_NAME" && git reset --hard FETCH_HEAD || true
+          done
+          exit 1
