@@ -59,7 +59,7 @@ left unprotected by mistake.
   or page the check looks for. A credential found in one is stored only as its
   kind and a hash, and appears under leaked credentials.
 - Exposure is a **summary**; the [`dangling`](dangling.md),
-  [`certificates`](certificates.md) and [`vulnerable`](vulnerable.md) lenses go
+  [`certs`](certificates.md) and [`vulns`](vulnerable.md) lenses go
   deeper on their own areas.
 
 ## See also

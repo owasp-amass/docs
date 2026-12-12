@@ -9,7 +9,7 @@ approves, rejects or undoes it. Every proposal keeps enough to be reversed,
 and every decision records who made it.
 
 ```bash
-amass db duplicates                                    # record proposals
+amass db dup-orgs                                    # record proposals
 amass review proposals                                 # see them
 amass review approve -proposal dup-1a2b -reviewer jeff # apply one
 amass review retract -proposal dup-1a2b -reviewer jeff # undo it
@@ -113,7 +113,7 @@ the host, so it outlives the database.
 
 ## :material-source-branch: What produces proposals
 
-- **`db duplicates`** proposes merging organizations stored more than
+- **`db dup-orgs`** proposes merging organizations stored more than
   once. Approving moves the duplicate's relationships and properties onto the
   record with more evidence, fills that record's empty fields, and deletes
   the duplicate. No name is lost: the merged record shows the more complete
@@ -123,9 +123,9 @@ the host, so it outlives the database.
 - **`db identity`** proposes correcting a legal identity that contradicts
   the evidence. Approving removes what only an enrichment source recorded and
   clears the legal fields.
-- **`db person-named`** proposes removing an organization that is really a
+- **`db orgs-as-people`** proposes removing an organization that is really a
   person. Approving deletes the organization and keeps the person.
-- **`db org-named`** proposes converting a person that is really an
+- **`db people-as-orgs`** proposes converting a person that is really an
   organization, such as a company name stored in a contact's person field.
   Approving turns the person into an organization (reusing the one its
   contact record already names, if any) and moves its relationships there.

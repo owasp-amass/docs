@@ -50,7 +50,7 @@ Shared outside parties (2):
 ## See also
 
 - [`family`](family.md) · [`vendors`](vendors.md) ·
-  [`db duplicates`](../db.md)
+  [`db dup-orgs`](../db.md)
 
 ---
 

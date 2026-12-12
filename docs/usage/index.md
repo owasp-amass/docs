@@ -161,7 +161,7 @@ another party has spoken as well (see
 [When a domain is added without you](#when-a-domain-is-added-without-you)). An
 address inside one of
 the organization's own registered netblocks raises the domain's confidence in
-the review list and in `amass lens related-domains`, which says that the
+the review list and in `amass lens related`, which says that the
 domain resolves into the organization's network. It never adds the domain by
 itself, since a name can be pointed at any address. For each domain looked at
 this way the log has a line, `horizontal correlation examines a candidate`,
@@ -205,7 +205,7 @@ automatically: it is more likely an impersonation than a sibling. It is left
 for review with the reason "possible impersonation", and a signal from the
 organization's side or from an independent party clears it.
 
-`amass lens related-domains -org "Example Corporation"` lists the domains the
+`amass lens related -org "Example Corporation"` lists the domains the
 stored evidence ties to an organization, each with its confidence and the
 reasons, and says under each one what the rule for adding domains makes of it
 ([When a domain is added without you](#when-a-domain-is-added-without-you)):

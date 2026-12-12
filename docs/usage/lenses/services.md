@@ -57,7 +57,7 @@ Services:
   from headers and banners, the stored page (its title names consoles such as
   Jenkins or Grafana, and a WordPress generator tag gives its release) and the
   names of the cookies a service set (such as PHP's `PHPSESSID`). That
-  product-and-version is what [`vulnerable`](vulnerable.md) checks against CVE
+  product-and-version is what [`vulns`](vulnerable.md) checks against CVE
   data, together with the software the crawled pages name.
 - **The certificate** on each line — its subject and expiry — lets you spot a
   name served under a different certificate (e.g. `genai.owasp.org` under
@@ -68,7 +68,7 @@ Services:
 
 ## See also
 
-- [`web`](web.md) · [`certificates`](certificates.md) ·
+- [`web`](web.md) · [`certs`](certificates.md) ·
   [`headers`](headers.md) · [`exposure`](exposure.md)
 
 ---

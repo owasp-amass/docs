@@ -6,7 +6,7 @@ version against NVD CVE data. Part of [`amass lens`](../lenses.md).
 
 ```bash
 amass vuln-update                      # fetch/refresh the data first
-amass lens vulnerable -d owasp.org
+amass lens vulns -d owasp.org
 ```
 
 ## What you get

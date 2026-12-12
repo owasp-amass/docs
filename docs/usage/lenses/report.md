@@ -49,14 +49,14 @@ stored, not a live scan._
 - **Breach exposure rises to the top.** If any collected email identifier
   appears in a known data breach, it is a priority-1 key finding
   ("Identifiers exposed in a known data breach") — the breach names only,
-  never a secret. Enable a breach source (see [`identifiers`](identifiers.md))
+  never a secret. Enable a breach source (see [`ids`](identifiers.md))
   to populate it.
 - **Read Key findings first.** It is the triage layer — each item is drawn from
   a lens below and ordered by priority, so you can act before reading the full
   sections. For owasp.org the top items are mail-receiving lookalike domains.
 - **Each section is a full lens result**, so the per-lens pages in this
   reference explain how to read every part of the report.
-- **Large targets** may need a longer `-investigation-timeout`; the report
+- **Large targets** may need a longer `-timeout`; the report
   says when a section is partial.
 - For a diagram instead of text, ask an AI assistant connected to
   [Amass over MCP](../../ai/index.md) to draw the same data.
@@ -65,7 +65,7 @@ stored, not a live scan._
 
 Every lens it includes has its own page — start with
 [`exposure`](exposure.md), [`dangling`](dangling.md),
-[`certificates`](certificates.md) and [`vulnerable`](vulnerable.md).
+[`certs`](certificates.md) and [`vulns`](vulnerable.md).
 
 ---
 

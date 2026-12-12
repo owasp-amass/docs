@@ -1,7 +1,7 @@
 # :material-shield-bug: Vulnerability data
 
 `amass vuln-update` fetches and refreshes the vulnerability data that the
-[`vulnerable`](lenses/vulnerable.md) lens matches against: the National
+[`vulns`](lenses/vulnerable.md) lens matches against: the National
 Vulnerability Database (NVD) CVE feed and CISA's Known Exploited
 Vulnerabilities (KEV) catalog. It writes a single `vulnerabilities.json` file
 into the Amass data directory; nothing else reads the network for this.
@@ -10,7 +10,7 @@ into the Amass data directory; nothing else reads the network for this.
 amass vuln-update
 ```
 
-Run it before the `vulnerable` lens, and refresh it periodically — CVE data
+Run it before the `vulns` lens, and refresh it periodically — CVE data
 changes daily. The lens tells you when the data is missing or stale.
 
 ## Keeping it fresh automatically
@@ -38,14 +38,14 @@ wrote them. After it finishes, run the lens:
 
 ```bash
 amass vuln-update
-amass lens vulnerable -d owasp.org
+amass lens vulns -d owasp.org
 ```
 
 The lens reads `vulnerabilities.json`, matches it against the software versions
 the [`services`](lenses/services.md) lens identified, and lists the affected
 products — known-exploited (CISA KEV) first. A product with no version, or a
 version the feed does not cover, is reported as *not checked* rather than
-silently dropped. See the [`vulnerable`](lenses/vulnerable.md) lens for how to
+silently dropped. See the [`vulns`](lenses/vulnerable.md) lens for how to
 read those results.
 
 ---

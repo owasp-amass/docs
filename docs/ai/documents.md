@@ -90,7 +90,7 @@ behind that site. Agencies, contractors, vendors and partners stay separate
 organizations. These units:
 
 - are listed under "Units its own documents name" by the
-  [`org-group`](../usage/lenses/org-group.md) lens;
+  [`group`](../usage/lenses/org-group.md) lens;
 - become review proposals: approving one adds the unit as an organization
   under its parent, and undoing the approval removes it again. A unit's record
   belongs to its parent, so offices of one name at two organizations
@@ -177,7 +177,7 @@ the same run.
 ## Reading documents on demand
 
 ```bash
-amass ai read-documents -d example.com
+amass ai read-docs -d example.com
 ```
 
 reads the stored documents of a domain (or `-org "Example University"`) that
@@ -186,7 +186,7 @@ and checks without storing anything, and `-reread` reads documents again,
 replacing their earlier findings. Each reading can be undone:
 
 ```bash
-amass ai read-documents -undo doc:<file id>:<time>
+amass ai read-docs -undo doc:<file id>:<time>
 ```
 
 The documents lens (`amass lens documents -d example.com`) shows how many
@@ -305,7 +305,7 @@ change for a particular model:
   time it asks for, a few times, before that part of the document fails.
 - An error shows the reason the provider gave, never the key.
 
-With Ollama, `amass ai read-documents` and the MCP server's log check at
+With Ollama, `amass ai read-docs` and the MCP server's log check at
 startup that the model has room for one request (the instructions, a chunk and
 the reply), and that `context_tokens` isn't larger than the window the model
 was trained with. If either doesn't fit, they name the setting to change.
@@ -361,14 +361,14 @@ none of them skips anything: what isn't read now is read later.
 
 ### Comparing models on your own documents
 
-`read-documents` with `-reread` and `-dry-run` reads documents again with the
+`read-docs` with `-reread` and `-dry-run` reads documents again with the
 model a configuration names, and stores nothing, so you can try a model before
 using it. Make a copy of your configuration for each model to compare, change
 its `options.ai.documents` section, set `document_timeout: 0` so each model
 reads whole documents, and run each one over the same documents:
 
 ```bash
-docker compose run --rm --entrypoint /bin/amass ai ai read-documents \
+docker compose run --rm --entrypoint /bin/amass ai ai read-docs \
   -config /.config/amass/doc-qwen3-30b.yaml -domain example.com \
   -max-documents 6 -reread -dry-run > doc-qwen3-30b.txt 2>&1
 ```

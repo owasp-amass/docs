@@ -51,7 +51,7 @@ mail providers: spread; the largest outside provider serves 50% (2 domains).
 
 ## See also
 
-- [`network`](network.md) · [`cloud`](cloud.md) · [`certificates`](certificates.md)
+- [`network`](network.md) · [`cloud`](cloud.md) · [`certs`](certificates.md)
 
 ---
 

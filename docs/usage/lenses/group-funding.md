@@ -45,12 +45,12 @@ Funding across the corporate group of Example Holdings:
 - **The group total** only sums rounds that share a currency; mixed-currency
   groups are listed without a single total.
 - The group is built from stored control relationships (see
-  [`org-group`](org-group.md)); if the group is a single node, this equals
+  [`group`](org-group.md)); if the group is a single node, this equals
   [`funding`](funding.md).
 
 ## See also
 
-- [`funding`](funding.md) · [`org-group`](org-group.md) ·
+- [`funding`](funding.md) · [`group`](org-group.md) ·
   [Funding and procurement](../../ai/funding.md)
 
 ---

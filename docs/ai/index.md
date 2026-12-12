@@ -54,7 +54,7 @@ so an AI assistant can explore the Asset Database on your behalf:
   the graph explorer (opened on the view asked for) and the drawing as files.
 - `attack_paths` — plan what an attacker could do with what the lenses
   found, step by step, with ATT&CK techniques and fixes (see
-  [attack-paths](../usage/lenses/attack-paths.md)).
+  [attack](../usage/lenses/attack-paths.md)).
 
 What these tools return was written by whoever runs the systems Amass
 observed: page text, titles, headers, banners, DNS records. The server tells
@@ -315,7 +315,7 @@ like the model's, and about one name in ten that it is sure of is still
 asked of the main model to check it. When the two disagree, nothing is
 applied and the name waits for you, with both answers. Without a main model,
 a trained classifier still gives its advice. It also gives its advice on
-each new `amass db org-named` proposal, a person stored under what looks
+each new `amass db people-as-orgs` proposal, a person stored under what looks
 like an organization's name.
 
 Names that were left for you before the classifier was trained (say, a run

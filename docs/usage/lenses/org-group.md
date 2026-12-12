@@ -6,8 +6,8 @@ jurisdiction and registration number. From a domain, the group of its main
 organization. Part of [`amass lens`](../lenses.md).
 
 ```bash
-amass lens org-group -org "Example Corp"
-amass lens org-group -d owasp.org
+amass lens group -org "Example Corp"
+amass lens group -d owasp.org
 ```
 
 ## What you get

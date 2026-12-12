@@ -1,4 +1,4 @@
-# :material-sword-cross: attack-paths
+# :material-sword-cross: attack
 
 What an attacker could do with what Amass found, step by step: attack paths
 that chain the other lenses' findings from a way in to an outcome, each step
@@ -6,10 +6,10 @@ with its MITRE ATT&CK techniques, what it rests on and the fix that breaks
 it. Part of [`amass lens`](../lenses.md).
 
 ```bash
-amass lens attack-paths -d example.com
-amass lens attack-paths -org "Example Corp"
-amass lens attack-paths -d example.com -path 2
-amass lens attack-paths -d example.com -format json
+amass lens attack -d example.com
+amass lens attack -org "Example Corp"
+amass lens attack -d example.com -path 2
+amass lens attack -d example.com -format json
 ```
 
 It is a plan only. Nothing is tested, probed or contacted, it gives no

@@ -6,8 +6,8 @@ cover, and wildcards — the other domains a shared certificate covers,
 and the certificate authorities relied on. Part of [`amass lens`](../lenses.md).
 
 ```bash
-amass lens certificates -d owasp.org
-amass lens certificates -org "Example Corp"
+amass lens certs -d owasp.org
+amass lens certs -org "Example Corp"
 ```
 
 ## What you get
@@ -62,7 +62,7 @@ No CAA policy (1):
   domains the certificate covers. The usual TLS validity limits are not
   applied to them.
 - A run cut short by its time says so; give it a longer
-  `-investigation-timeout`.
+  `-timeout`.
 
 ## See also
 

@@ -87,5 +87,5 @@ candidates as [review](../usage/review.md) proposals for you to confirm — it d
 not merge them on a name match. Two records linked to the same platform
 account, such as one social media profile, support a match but are never
 merged on that alone, since an agency or a parent can run one account for
-several organizations. The [`duplicates`](../usage/lenses.md) and
+several organizations. The [`dup-orgs`](../usage/lenses.md) and
 [`identity`](../usage/lenses.md) lenses show these candidates.

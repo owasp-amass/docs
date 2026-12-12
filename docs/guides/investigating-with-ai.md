@@ -81,7 +81,7 @@ the `attack_paths` tool: paths from a way in to an outcome, most likely
 first, each step with its MITRE ATT&CK techniques and its fix, then the
 fixes that break the most paths. It only plans; nothing is tested or
 contacted. The same plan is on the command line as
-[`amass lens attack-paths`](../usage/lenses/attack-paths.md).
+[`amass lens attack`](../usage/lenses/attack-paths.md).
 
 ## Review what it proposes
 

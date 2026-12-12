@@ -41,10 +41,10 @@ the one you meant instead of failing.
 | `-owner-steps <n>` | How many assets the search for an asset's owner visits before giving up (default 100) |
 | `-owner-depth <n>` | How many levels the search for the subject's own owner climbs (default 8) |
 | `-read-stats` | Report what the run read and how long it took |
-| `-vuln-data <file>` | Data file the `vulnerable` lens reads |
+| `-vuln-data <file>` | Data file the `vulns` lens reads |
 
 A lens reads the whole footprint, so a result is complete unless the run
-ran out of time (`-investigation-timeout`) or reached a limit you set; then
+ran out of time (`-timeout`) or reached a limit you set; then
 it says it is partial and why.
 
 Text output prints stored text such as page titles and banners, which the
@@ -253,7 +253,7 @@ parties.
 
 ```bash
 amass vuln-update                      # fetch/refresh the data first
-amass lens vulnerable -d example.com
+amass lens vulns -d example.com
 ```
 
 Checks the software versions the `services` lens identifies, crawled pages'
@@ -268,10 +268,10 @@ data does not yet cover, is listed as not checked. See
 Domains that resemble the subject's and could be used to impersonate it,
 with those whose homepage copies the subject's site marked as likely clones.
 
-### [attack-paths](lenses/attack-paths.md)
+### [attack](lenses/attack-paths.md)
 
 ```bash
-amass lens attack-paths -d example.com
+amass lens attack -d example.com
 ```
 
 What an attacker could do with what the other lenses found, step by step:

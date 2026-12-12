@@ -50,7 +50,7 @@ Git Bash works too.
 
 The Compose directory has its own `amass` command, in `bin`, which runs the
 command line in the Compose services from any directory: `amass lens
-attack-paths -d example.com` runs `docker compose run --rm lens attack-paths
+attack -d example.com` runs `docker compose run --rm lens attack
 -d example.com` there. Set it up once from the Compose directory:
 
 ```bash

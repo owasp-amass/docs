@@ -43,7 +43,7 @@ certificates each host presented.
 
 ```bash
 amass lens exposure     -d example.com   # internet-facing surface worth review
-amass lens certificates -d example.com   # expiring or weak certificates
+amass lens certs -d example.com   # expiring or weak certificates
 amass lens dangling     -d example.com   # dangling records (takeover risk)
 ```
 
@@ -51,7 +51,7 @@ For known vulnerabilities, refresh the data first, then read the lens:
 
 ```bash
 amass vuln-update
-amass lens vulnerable -d example.com
+amass lens vulns -d example.com
 ```
 
 ## Concentration and coverage

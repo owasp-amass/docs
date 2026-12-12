@@ -58,7 +58,7 @@ registrant phone or an RDAP abuse address, which the
 
 ## See also
 
-- [`disclosure`](disclosure.md) · [`identifiers`](identifiers.md) ·
+- [`disclosure`](disclosure.md) · [`ids`](identifiers.md) ·
   [`geography`](geography.md)
 
 ---

@@ -67,7 +67,7 @@ Web applications recognized:
   intent.
 - **Recognized applications** are the highest-value part: a named product and
   version (`WordPress`, `jQuery 3.7.1`, specific plugin versions) is what the
-  [`vulnerable`](vulnerable.md) lens matches against CVE data. Software is
+  [`vulns`](vulnerable.md) lens matches against CVE data. Software is
   identified from stored evidence, never written back, since markup can be
   faked.
 
@@ -83,7 +83,7 @@ Web applications recognized:
 
 - [`services`](services.md) — listeners, ports and certificates
 - [`headers`](headers.md) — HTTP security headers on these sites
-- [`vulnerable`](vulnerable.md) — CVEs for the identified software
+- [`vulns`](vulnerable.md) — CVEs for the identified software
 
 ---
 

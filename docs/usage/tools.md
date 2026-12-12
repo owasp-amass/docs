@@ -14,7 +14,7 @@ a series of triples (subject–predicate–object) — the
 ## :material-shield-bug: Vulnerability data { #vulnerability-data }
 
 [`amass vuln-update`](vuln-update.md) fetches and refreshes the NVD CVE and
-CISA KEV data that the [`vulnerable`](lenses/vulnerable.md) lens matches
+CISA KEV data that the [`vulns`](lenses/vulnerable.md) lens matches
 against. See **[Vulnerability data](vuln-update.md)**.
 
 ## :material-keyboard-tab: Shell completion { #completion }

@@ -61,7 +61,7 @@ Networks serving its names:
 
 ## See also
 
-- [`org-group`](org-group.md) · [`network`](network.md) ·
+- [`group`](org-group.md) · [`network`](network.md) ·
   [Organizations & geography](../../ai/organizations.md)
 
 ---

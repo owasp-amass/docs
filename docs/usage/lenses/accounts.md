@@ -83,7 +83,7 @@ would surface them.
 
 ## See also
 
-- [`web`](web.md) · [`identifiers`](identifiers.md)
+- [`web`](web.md) · [`ids`](identifiers.md)
 
 ---
 

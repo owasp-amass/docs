@@ -5,8 +5,8 @@ registry numbers and handles — attached to what it controls, grouped by type.
 Part of [`amass lens`](../lenses.md).
 
 ```bash
-amass lens identifiers -d owasp.org
-amass lens identifiers -org "Example Corp"
+amass lens ids -d owasp.org
+amass lens ids -org "Example Corp"
 ```
 
 ## What you get
@@ -36,7 +36,7 @@ By type:
 
 - **Identifier types** range from names (`ORG_NAME`, `LEGAL_NAME`) to strong
   registry keys (`LEI`, `DUNS`, `EIN`, company and tax numbers). A registry key
-  is what lets the [`db identity`](../db.md) and [`db duplicates`](../db.md)
+  is what lets the [`db identity`](../db.md) and [`db dup-orgs`](../db.md)
   scans decide two records are the same company without relying on the name.
 - Here only the names are on record. Enabling identity sources (GLEIF by LEI,
   registries) would add registry numbers — see

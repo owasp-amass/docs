@@ -47,7 +47,7 @@ Services one group organization provides another:
 
 ## See also
 
-- [`vendors`](vendors.md) · [`org-group`](org-group.md) ·
+- [`vendors`](vendors.md) · [`group`](org-group.md) ·
   [`group-funding`](group-funding.md)
 
 ---

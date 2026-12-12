@@ -76,7 +76,7 @@ HTTP security headers of owasp.org and open web application security project.
   are hidden.
 - **Software on crawled pages** often names what the service probes did not
   see, such as a CMS or framework version on a deeper path; the
-  [`services`](services.md) and [`vulnerable`](vulnerable.md) lenses list and
+  [`services`](services.md) and [`vulns`](vulnerable.md) lenses list and
   check it too.
 - A static site behind a CDN often misses several and that may be acceptable;
   an application or login host missing them is worth fixing. Cross-reference
