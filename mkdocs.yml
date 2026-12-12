@@ -140,7 +140,7 @@ nav:
       - family: usage/lenses/family.md
       - vendors: usage/lenses/vendors.md
       - group-vendors: usage/lenses/group-vendors.md
-      - org-group: usage/lenses/org-group.md
+      - group: usage/lenses/org-group.md
       - affiliation: usage/lenses/affiliation.md
       - accounts: usage/lenses/accounts.md
       - funding: usage/lenses/funding.md
@@ -151,11 +151,11 @@ nav:
       - cloud: usage/lenses/cloud.md
       - dangling: usage/lenses/dangling.md
       - changes: usage/lenses/changes.md
-      - certificates: usage/lenses/certificates.md
+      - certs: usage/lenses/certificates.md
       - domains: usage/lenses/domains.md
       - email: usage/lenses/email.md
       - contacts: usage/lenses/contacts.md
-      - identifiers: usage/lenses/identifiers.md
+      - ids: usage/lenses/identifiers.md
       - exposure: usage/lenses/exposure.md
       - headers: usage/lenses/headers.md
       - disclosure: usage/lenses/disclosure.md
@@ -163,11 +163,12 @@ nav:
       - coverage: usage/lenses/coverage.md
       - geography: usage/lenses/geography.md
       - compare: usage/lenses/compare.md
-      - vulnerable: usage/lenses/vulnerable.md
+      - vulns: usage/lenses/vulnerable.md
       - lookalikes: usage/lenses/lookalikes.md
-      - attack-paths: usage/lenses/attack-paths.md
+      - attack: usage/lenses/attack-paths.md
     - Database Hygiene: usage/db.md
     - Review: usage/review.md
+    - Exports: usage/export.md
     - Other Subcommands:
       - Overview: usage/tools.md
       - Association Walks: usage/assoc.md
