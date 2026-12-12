@@ -135,7 +135,7 @@ weights with weights learned from your choices, one for each question:
   and from the main model's answers at 90% confidence or more.
 - `account_relevance`: whether a platform profile that only shares one of the
   organization's handles is its own, from your approvals and rejections of
-  its leads (`amass review accounts`, then `amass review approve` or
+  its leads (`amass lens accounts`, then `amass review approve` or
   `reject`), and from the main model's judgments of 90% or more on leads
   you haven't decided. Once trained, it judges leads before the main model,
   as advice unless `classifier_applies` is on.

@@ -67,7 +67,7 @@ would surface them.
   documents collected.
 - Check a lead before acting on it, for example by looking for a link back to
   the organization on the profile.
-- `amass review accounts -d <domain>` records review proposals for the
+- `amass lens accounts -d <domain>` records review proposals for the
   accounts derived from profile URLs, and for the organization's leads, with
   the model's judgment beside each. Approving a lead (`amass review approve
   <id>`) links it to the organization as a verified account;
