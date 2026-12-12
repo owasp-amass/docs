@@ -1,7 +1,8 @@
 # :material-export: Exports
 
-`amass export` writes what Amass found, and what changed, as records
-another system reads. It only reads the
+`amass export` writes what Amass found, what changed, what the subject
+holds and how that differs from your own inventory, as records another
+system reads. It only reads the
 [Asset Database](../asset_db/index.md): nothing is collected and nothing is
 changed.
 
@@ -100,6 +101,133 @@ addresses are counted, never named: their changes are one record for each
 kind of change and type, with the number in `detail`. If the lens stops
 early, a line on standard error says the records are partial.
 
+## The inventory, for an asset inventory
+
+```bash
+amass export inventory -org "Example Corp" -format csv -o amass-assets.csv
+```
+
+`inventory` writes one record for each asset the subject holds, as an asset
+inventory, a CMDB or an IPAM lists assets: by kind, and by what names it.
+
+| Kind | What it is | Written as |
+|---|---|---|
+| `name` | A host name | `www.example.com` |
+| `address` | An IP address | `198.51.100.7` |
+| `network` | A network range | `198.51.100.0/24` |
+| `domain` | A registered domain | `example.com` |
+| `asn` | An autonomous system | `64496` |
+| `certificate` | A TLS certificate | its serial number |
+| `service` | A listening service | `www.example.com:443` |
+| `url` | A web address | `https://www.example.com/login` |
+| `bucket` | A cloud storage bucket | its name |
+| `account` | A cloud account or tenant | its ID |
+| `software` | A product a service runs | its name |
+| `organization` | The organization and those it controls | its name |
+
+Each record has `kind`, `asset`, the asset's type and ID in the Asset
+Database, the `addresses` a name points at, the `owner` the assets are
+attributed to, and when the asset was first stored and last seen. People,
+phone numbers and street addresses are never written. The schema is
+`amass.asset/1`.
+
+## Reconcile with your inventory
+
+```bash
+amass export reconcile -org "Example Corp" -inventory cmdb.csv
+amass export reconcile -d example.com -inventory ipam.json -format csv
+```
+
+`reconcile` compares an inventory file you keep with what Amass holds for
+the subject, and writes one record for each difference:
+
+| Difference | Meaning |
+|---|---|
+| `unknown_to_inventory` | Amass holds it for the subject; the file does not list it |
+| `not_seen` | The file lists it; Amass never stored it (`never`) or has not seen it in the time compared (`not_since`) |
+| `disagreement` | Both have it and say different things (see below) |
+
+A disagreement has a reason:
+
+- `addresses_differ`: the file gives a name addresses, and Amass sees it
+  point at none of them.
+- `retired_but_seen`: the file's status says the asset is out of use, and
+  Amass has seen it in the time compared.
+- `owner_differs`: the file's owner is not an organization Amass attributes
+  the subject's assets to. Organizations are matched by name, so this one is
+  marked `approximate`.
+
+A summary goes to standard error: how many rows and assets were read, how
+many agree, and the count of each difference. Nothing in the file is ever
+added to an enumeration's scope, and neither the file nor the database is
+changed.
+
+### The file
+
+The file is CSV with a header row, or JSON: an array of objects, an object
+holding one under `result`, `results`, `data` or `items`, or one object on
+each line. Columns are found by their headers:
+
+| A column holds | Headers recognized |
+|---|---|
+| Host names | `name`, `hostname`, `host`, `fqdn`, `dns_name` |
+| IP addresses | `address`, `ip`, `ip_address`, `ipv4`, `ipv6`, `primary_ip` |
+| Networks | `network`, `cidr`, `prefix`, `subnet` |
+| Registered domains | `domain`, `domain_name`, `zone` |
+| AS numbers | `asn`, `as_number` |
+| Certificates | `serial`, `serial_number`, `public_key_sha256` |
+| Services | `service` or `endpoint` (`host:port`), or `port` beside a host |
+| Web addresses | `url`, `uri` |
+| Buckets | `bucket`, `bucket_name` |
+| Accounts | `account`, `account_id`, `tenant_id`, `subscription_id`, `project_id` |
+| Software | `software`, `product`, `application`, with `version` |
+| Owner | `owner`, `organization`, `company`, `tenant`, `legal_entity` |
+| Status | `status`, `state`, `install_status`, `operational_status` |
+
+Capitals, spaces and punctuation in a header do not matter (`IP Address` is
+`ip_address`). A row can name several assets: a host with an address and a
+port is a name, an address and a service. An address beside a name is where
+the name points. An organization beside another asset is its owner; a row
+with only an organization lists the organization. A file can also have just
+two columns, `kind` and `asset`, which is how `amass export inventory`
+writes it.
+
+When your headers are different, name the columns:
+
+```bash
+amass export reconcile -d example.com -inventory cmdb.csv \
+  -columns "name=CI Name,owner=Dept,status=Lifecycle"
+```
+
+| Flag | Meaning |
+|---|---|
+| `-inventory <file>` | The inventory file to compare |
+| `-columns <list>` | What a column holds, `=`, and its header; separated by commas |
+| `-since <time>` | The time compared with: a date, an age such as `30d` (the default), or `all` |
+| `-retired <list>` | The statuses that mean out of use |
+
+The statuses that mean out of use, unless you name your own, are `retired`,
+`decommissioned`, `decommissioning`, `disposed`, `removed`, `deprecated`,
+`absent` and `stolen`.
+
+### Reading the result
+
+- Only the kinds your file lists are compared. If it has no certificates,
+  the certificates Amass holds are not called unknown; the summary names the
+  kinds left out.
+- A name under none of the subject's domains, or an address in none of its
+  networks, that Amass does not hold is counted as outside the subject, not
+  reported as not seen.
+- An asset Amass has not seen in the time compared, and your file does not
+  list, is left out and counted in the summary.
+- Software and organizations are matched by name ("Nginx 1.24" and "nginx"
+  are the same product; "Acme, Inc." and "ACME" the same organization), so
+  their differences are marked `approximate`. Versions are not compared.
+
+The schema is `amass.difference/1`. Each record has `difference`, `reason`,
+`kind`, `asset`, the `row` of your file that lists it, what the `inventory`
+and `amass` each say for a disagreement, and when Amass last saw the asset.
+
 ## Send the records to a SIEM
 
 `-to` sends the records to Splunk, Elastic or Microsoft Sentinel itself, with
@@ -149,7 +277,8 @@ read -rs KEY && printf '%s' "$KEY" | amass secrets set -set export Splunk apikey
 | `elastic` | url; optional index | `Elastic apikey` |
 | `sentinel` | endpoint, rule, stream, tenant, client_id | `Sentinel secret` |
 
-Changes are kept apart from findings, with settings of their own:
+Each other kind of record is kept apart from findings, with settings of its
+own. For changes:
 
 | System | Changes go to | Setting to change it |
 |---|---|---|
@@ -158,7 +287,10 @@ Changes are kept apart from findings, with settings of their own:
 | `sentinel` | nowhere until a stream is named | `changes_stream` |
 
 Sentinel needs `changes_stream` because a stream feeds one table, and the
-two records have different columns.
+records have different columns. Differences and assets work the same way,
+with `differences_` and `assets_` in place of `changes_`
+(`amass:difference`, `amass-differences`, `differences_stream`, and
+`amass:asset`, `amass-assets`, `assets_stream`).
 
 - **Splunk** takes the records at its HTTP Event Collector. `url` is the
   collector's address and the secret is the collector's token. The source
@@ -207,4 +339,12 @@ stored:
 docker compose run --rm export findings -d example.com > findings.jsonl
 docker compose run --rm -T secrets set -set export Splunk apikey < hec.token
 docker compose run --rm export findings -d example.com -to splunk
+```
+
+For `reconcile`, put the inventory file in the stack's `data` directory,
+which the service reads as `/amass-data`:
+
+```bash
+docker compose run --rm export reconcile -d example.com \
+  -inventory /amass-data/cmdb.csv
 ```
