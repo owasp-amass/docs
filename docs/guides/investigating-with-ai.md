@@ -85,8 +85,9 @@ contacted. The same plan is on the command line as
 
 Ask for the findings as data, for a ticket or a report, and the assistant
 uses the `export_findings` tool: the records
-[`amass export findings`](../usage/export.md) writes, most severe first. The
-tool only reads. Sending findings to a SIEM stays with you, on the command
+[`amass export findings`](../usage/export.md) writes, most severe first.
+`export_changes` does the same for what appeared and what went quiet. The
+tools only read. Sending records to a SIEM stays with you, on the command
 line.
 
 ## Review what it proposes

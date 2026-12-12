@@ -1,8 +1,9 @@
 # :material-export: Exports
 
-`amass export` writes what Amass found as records another system reads. It
-only reads the [Asset Database](../asset_db/index.md): nothing is collected
-and nothing is changed.
+`amass export` writes what Amass found, and what changed, as records
+another system reads. It only reads the
+[Asset Database](../asset_db/index.md): nothing is collected and nothing is
+changed.
 
 ## Findings, for a SIEM
 
@@ -29,13 +30,84 @@ are planned from.
 JSON Lines is one JSON object on each line, which Splunk, Elastic and
 Microsoft Sentinel forwarders read as they are. CSV has a header row.
 
-### Send the findings to a SIEM
+### The record
+
+| Field | Meaning |
+|---|---|
+| `schema` | The record's version, `amass.finding/1` |
+| `time` | When the record was written (UTC) |
+| `subject`, `subject_type` | The domain or organization asked about |
+| `lens`, `kind` | What was found, in the lens's own names |
+| `title` | The kind in words |
+| `severity` | `high`, `medium` or `low`; `info` when no attack step uses it |
+| `asset`, `asset_type` | What the finding is about |
+| `asset_id` | Its ID in the Asset Database, when it is stored there |
+| `via` | What it is reached through: a product's host, a service's address |
+| `count` | How many more the record stands for, when it names no asset |
+| `detail` | More about the finding |
+| `vulnerability`, `cvss` | The CVE and its score, for vulnerable software |
+| `known_exploited` | `true` when the CVE is in CISA's catalog of exploited ones |
+| `software` | The software and version the vulnerability is in |
+| `attack_step` | The attack step that uses the finding |
+| `tactic`, `techniques` | Its MITRE ATT&CK tactic and technique IDs |
+| `fix` | What breaks that step |
+
+The severity is how likely the attack rules rate an attacker to use the
+finding, not a measured risk to your organization. A lens names a few assets
+of many; the rest are counted in one more record with no asset.
+
+A field keeps its name and meaning from one release to the next. A new field
+may be added, last in the CSV; the version changes only when a field is
+renamed, removed or changes its meaning.
+
+## Changes, for a SIEM
+
+```bash
+amass export changes -d example.com -since 7d
+amass export changes -org "Example Corp" -since 2026-11-01 -o changes.jsonl
+```
+
+`changes` writes one record for each thing that changed in what the subject
+controls since a time: an asset or a relation first stored since then
+(`new`), one not seen again since then though the subject was (`quiet`), and
+a crawled page that answers differently (`answer_changed`). It is the
+[changes lens](lenses/changes.md) with every change listed, where the lens
+shows counts and a few examples. Run after each enumeration, it tells a SIEM
+what appeared on the attack surface and what dropped off it.
+
+`-since` takes a date, an RFC 3339 time, or an age such as `7d` or `72h`;
+without it the last 30 days are compared. The other flags are those of
+`findings`.
+
+| Field | Meaning |
+|---|---|
+| `schema` | The record's version, `amass.change/1` |
+| `time` | When the record was written (UTC) |
+| `subject`, `subject_type` | The domain or organization asked about |
+| `since` | The start of the time compared with |
+| `change` | `new`, `quiet` or `answer_changed` |
+| `object` | `asset`, `relation` or `page` |
+| `type` | The asset's type, or what the relation is for |
+| `asset`, `asset_id` | The asset, the relation's source, or the page's URL |
+| `relation` | The relation's label |
+| `to`, `to_type`, `to_id` | The relation's target |
+| `first_stored`, `last_seen` | The stored times the change is read from |
+| `compared_with` | The enumeration a quiet record was not seen by |
+| `detail` | How a page's answer changed, or how many a record counts |
+
+Quiet means not observed again, not proven removed. People and their mail
+addresses are counted, never named: their changes are one record for each
+kind of change and type, with the number in `detail`. If the lens stops
+early, a line on standard error says the records are partial.
+
+## Send the records to a SIEM
 
 `-to` sends the records to Splunk, Elastic or Microsoft Sentinel itself, with
 no forwarder in between:
 
 ```bash
 amass export findings -d example.com -to splunk
+amass export changes -d example.com -since 7d -to splunk
 ```
 
 The records are sent, not printed; what is printed is how many the system
@@ -77,6 +149,17 @@ read -rs KEY && printf '%s' "$KEY" | amass secrets set -set export Splunk apikey
 | `elastic` | url; optional index | `Elastic apikey` |
 | `sentinel` | endpoint, rule, stream, tenant, client_id | `Sentinel secret` |
 
+Changes are kept apart from findings, with settings of their own:
+
+| System | Changes go to | Setting to change it |
+|---|---|---|
+| `splunk` | the same index, source type `amass:change` | `changes_sourcetype` |
+| `elastic` | the index `amass-changes` | `changes_index` |
+| `sentinel` | nowhere until a stream is named | `changes_stream` |
+
+Sentinel needs `changes_stream` because a stream feeds one table, and the
+two records have different columns.
+
 - **Splunk** takes the records at its HTTP Event Collector. `url` is the
   collector's address and the secret is the collector's token. The source
   type is `amass:finding` unless you name another.
@@ -101,49 +184,20 @@ Without the encrypted store, the secret can be given in the environment
 instead, as `AMASS_SECRET_SPLUNK_APIKEY`, `AMASS_SECRET_ELASTIC_APIKEY` or
 `AMASS_SECRET_SENTINEL_SECRET`.
 
-### The record
-
-| Field | Meaning |
-|---|---|
-| `schema` | The record's version, `amass.finding/1` |
-| `time` | When the record was written (UTC) |
-| `subject`, `subject_type` | The domain or organization asked about |
-| `lens`, `kind` | What was found, in the lens's own names |
-| `title` | The kind in words |
-| `severity` | `high`, `medium` or `low`; `info` when no attack step uses it |
-| `asset`, `asset_type` | What the finding is about |
-| `asset_id` | Its ID in the Asset Database, when it is stored there |
-| `via` | What it is reached through: a product's host, a service's address |
-| `count` | How many more the record stands for, when it names no asset |
-| `detail` | More about the finding |
-| `vulnerability`, `cvss` | The CVE and its score, for vulnerable software |
-| `known_exploited` | `true` when the CVE is in CISA's catalog of exploited ones |
-| `software` | The software and version the vulnerability is in |
-| `attack_step` | The attack step that uses the finding |
-| `tactic`, `techniques` | Its MITRE ATT&CK tactic and technique IDs |
-| `fix` | What breaks that step |
-
-The severity is how likely the attack rules rate an attacker to use the
-finding, not a measured risk to your organization. A lens names a few assets
-of many; the rest are counted in one more record with no asset.
-
-A field keeps its name and meaning from one release to the next. A new field
-may be added, last in the CSV; the version changes only when a field is
-renamed, removed or changes its meaning.
-
 !!! warning "Keep the output private"
     The records say where an organization is weak. A file written with `-o`
     can be read only by you; treat what you forward the same way.
 
-### Through an assistant
+## Through an assistant
 
 An assistant connected to the [MCP server](../ai/index.md) can ask for the
-same records with the `export_findings` tool, to list or count findings or
-to put them in a ticket or a report. It gives the most severe first, 100
-unless the assistant asks for more (at most 500), and says how many there
-are in all. `min_severity` leaves out the less severe. The tool only reads:
-it cannot send findings to a SIEM or anywhere else. That stays with
-`amass export findings -to`, which you run.
+same records with the `export_findings` and `export_changes` tools, to list
+or count them or to put them in a ticket or a report. Each gives 100 records
+unless the assistant asks for more (at most 500) and says how many there are
+in all. `export_findings` gives the most severe first, and `min_severity`
+leaves out the less severe; `export_changes` takes `since_days`. The tools
+only read: they cannot send records to a SIEM or anywhere else. That stays
+with `amass export` and `-to`, which you run.
 
 With the Compose stack, the `export` service writes to standard output, or
 sends with `-to` once the system is in `config/config.yaml` and its secret is

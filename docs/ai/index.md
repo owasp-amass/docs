@@ -58,6 +58,8 @@ so an AI assistant can explore the Asset Database on your behalf:
 - `export_findings` — give the findings as records, most severe first, for
   a ticket, a report or another tool (see
   [exports](../usage/export.md)). It sends nothing anywhere.
+- `export_changes` — give what appeared and what went quiet as records, in
+  the same way.
 
 What these tools return was written by whoever runs the systems Amass
 observed: page text, titles, headers, banners, DNS records. The server tells
