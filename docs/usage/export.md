@@ -22,11 +22,84 @@ are planned from.
 | `-d <domain>` or `-org <name>` | The subject whose findings are written |
 | `-format jsonl` or `csv` | JSON Lines (when none is named) or CSV |
 | `-o <file>` | Write to a file only you can read, not standard output |
+| `-to <system>` | Send to `splunk`, `elastic` or `sentinel` (see below) |
 | `-vuln-data <file>` | The vulnerability data the vulnerable-software findings use |
 | `-max-assets`, `-max-reads`, `-timeout` | Limits, as for a lens |
 
 JSON Lines is one JSON object on each line, which Splunk, Elastic and
 Microsoft Sentinel forwarders read as they are. CSV has a header row.
+
+### Send the findings to a SIEM
+
+`-to` sends the records to Splunk, Elastic or Microsoft Sentinel itself, with
+no forwarder in between:
+
+```bash
+amass export findings -d example.com -to splunk
+```
+
+The records are sent, not printed; what is printed is how many the system
+took. Add `-o` to keep a file of them as well. They are sent 200 at a time,
+and a refusal stops the run and says how many were taken before it.
+
+Each system is set up in two places. Where it is goes in the
+[configuration file](../configuration/index.md), under `options`:
+
+```yaml
+options:
+  export:
+    splunk:
+      url: "https://splunk.example.com:8088"
+      index: "security"
+    elastic:
+      url: "https://elastic.example.com:9200"
+      index: "amass-findings"
+    sentinel:
+      endpoint: "https://example.eastus-1.ingest.monitor.azure.com"
+      rule: "dcr-00000000000000000000000000000000"
+      stream: "Custom-AmassFindings_CL"
+      tenant: "00000000-0000-0000-0000-000000000000"
+      client_id: "00000000-0000-0000-0000-000000000000"
+```
+
+Its token or key never goes in that file: Amass refuses a configuration that
+holds one. It is kept encrypted in the Asset Database, in a credential set
+named `export`, apart from the
+[data source keys](../configuration/data_sources.md) an enumeration is given:
+
+```bash
+read -rs KEY && printf '%s' "$KEY" | amass secrets set -set export Splunk apikey
+```
+
+| System | Settings | Secret |
+|---|---|---|
+| `splunk` | url; optional index, sourcetype | `Splunk apikey` |
+| `elastic` | url; optional index | `Elastic apikey` |
+| `sentinel` | endpoint, rule, stream, tenant, client_id | `Sentinel secret` |
+
+- **Splunk** takes the records at its HTTP Event Collector. `url` is the
+  collector's address and the secret is the collector's token. The source
+  type is `amass:finding` unless you name another.
+- **Elastic** takes them through its bulk API into the index or data stream
+  named, `amass-findings` when none is. The secret is an API key, in the
+  encoded form Elastic shows when it makes one. Each document also carries
+  `@timestamp`.
+- **Microsoft Sentinel** takes them through the Azure Monitor Logs Ingestion
+  API. You need a data collection rule with a stream for a custom table, and
+  an application registered in Microsoft Entra ID that holds the Monitoring
+  Metrics Publisher role on that rule. `endpoint` is the rule's logs ingestion
+  endpoint (or a data collection endpoint), `rule` its immutable ID, `stream`
+  the stream's name, `tenant` and `client_id` the application's; the secret is
+  the application's client secret. Each row also carries `TimeGenerated`.
+  In a cloud other than Azure's public one, also set `authority` (where the
+  application signs in) and `scope` (the token's audience followed by
+  `/.default`), as Microsoft documents them for that cloud.
+
+An address must begin with `https://`, so that a token is never sent
+unprotected; only an address on the same machine may be plain `http://`.
+Without the encrypted store, the secret can be given in the environment
+instead, as `AMASS_SECRET_SPLUNK_APIKEY`, `AMASS_SECRET_ELASTIC_APIKEY` or
+`AMASS_SECRET_SENTINEL_SECRET`.
 
 ### The record
 
@@ -62,8 +135,12 @@ renamed, removed or changes its meaning.
     The records say where an organization is weak. A file written with `-o`
     can be read only by you; treat what you forward the same way.
 
-With the Compose stack, the `export` service writes to standard output:
+With the Compose stack, the `export` service writes to standard output, or
+sends with `-to` once the system is in `config/config.yaml` and its secret is
+stored:
 
 ```bash
 docker compose run --rm export findings -d example.com > findings.jsonl
+docker compose run --rm -T secrets set -set export Splunk apikey < hec.token
+docker compose run --rm export findings -d example.com -to splunk
 ```
