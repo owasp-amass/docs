@@ -60,6 +60,8 @@ so an AI assistant can explore the Asset Database on your behalf:
   [exports](../usage/export.md)). It sends nothing anywhere.
 - `export_changes` — give what appeared and what went quiet as records, in
   the same way.
+- `export_inventory` — give the assets a subject holds as records, all of
+  them or one kind, such as every certificate or every service.
 
 What these tools return was written by whoever runs the systems Amass
 observed: page text, titles, headers, banners, DNS records. The server tells

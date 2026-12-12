@@ -323,13 +323,16 @@ instead, as `AMASS_SECRET_SPLUNK_APIKEY`, `AMASS_SECRET_ELASTIC_APIKEY` or
 ## Through an assistant
 
 An assistant connected to the [MCP server](../ai/index.md) can ask for the
-same records with the `export_findings` and `export_changes` tools, to list
-or count them or to put them in a ticket or a report. Each gives 100 records
-unless the assistant asks for more (at most 500) and says how many there are
-in all. `export_findings` gives the most severe first, and `min_severity`
-leaves out the less severe; `export_changes` takes `since_days`. The tools
-only read: they cannot send records to a SIEM or anywhere else. That stays
-with `amass export` and `-to`, which you run.
+same records with the `export_findings`, `export_changes` and
+`export_inventory` tools, to list or count them or to put them in a ticket
+or a report. Each gives 100 records unless the assistant asks for more (at
+most 500) and says how many there are in all. `export_findings` gives the
+most severe first, and `min_severity` leaves out the less severe;
+`export_changes` takes `since_days`; `export_inventory` takes a `kind`, such
+as `certificate` or `service`, and counts what is held of every kind. The
+tools only read: they cannot send records to a SIEM or anywhere else. That
+stays with `amass export` and `-to`, which you run. There is no tool for
+`reconcile`, which compares with a file on your own disk.
 
 With the Compose stack, the `export` service writes to standard output, or
 sends with `-to` once the system is in `config/config.yaml` and its secret is
