@@ -202,7 +202,7 @@ amass export reconcile -d example.com -inventory cmdb.csv \
 | Flag | Meaning |
 |---|---|
 | `-inventory <file>` | The inventory file to compare |
-| `-from <system>` | Read the inventory from `netbox` or `servicenow` in place of a file |
+| `-from <system>` | Read the inventory from `netbox`, `servicenow` or `jira-assets` in place of a file |
 | `-columns <list>` | What a column holds, `=`, and its header; separated by commas |
 | `-since <time>` | The time compared with: a date, an age such as `30d` (the default), or `all` |
 | `-retired <list>` | The statuses that mean out of use |
@@ -238,7 +238,8 @@ of an address, so a name goes in with the address it points at; the other
 kinds are not written.
 
 Say where NetBox is in the [configuration file](../configuration/index.md),
-and store its API token as you store a SIEM's:
+and store its API token as you store a SIEM's. The default configuration
+file carries a commented example of every system on this page.
 
 ```yaml
 options:
@@ -390,6 +391,71 @@ the CMDB was read to hold is never sent, and nothing is deleted.
     `-apply`, add the discovery source (`Amass`, or the one you name in
     `source`) to the instance's list of discovery sources, and check that
     the classes above exist in your instance and have identification rules.
+
+## Jira Service Management Assets
+
+Amass can read a Jira Service Management Assets workspace (the cloud
+product) as the inventory to reconcile with, and can create there the
+objects it lacks. Assets has no layout of its own: each site defines its
+object types and their attributes. So you say, for each kind of asset you
+keep there, which object type holds it and which attribute names it.
+
+```yaml
+options:
+  export:
+    jira-assets:
+      url: "https://api.atlassian.com/jsm/assets/workspace/<id>/v1"
+      name_type: "23"
+      address_type: "24"
+      address_attribute: "IP Address"
+      status_attribute: "Status"
+      owner_attribute: "Owner"
+      source_attribute: "Source"
+```
+
+```bash
+read -rs V && printf '%s' "$V" | \
+  amass secrets set -set export Jira-Assets username
+read -rs V && printf '%s' "$V" | \
+  amass secrets set -set export Jira-Assets apikey
+```
+
+The credentials are the Atlassian account's email address, stored as
+`username`, and an API token of that account, stored as `apikey`.
+
+| Setting | Meaning |
+|---|---|
+| `url` | The workspace's API address, which holds the workspace ID |
+| `<kind>_type` | The number of the object type that holds a kind |
+| `<kind>_attribute` | The attribute that names it there; `Name` when not set |
+| `status_attribute` | The attribute read as an object's status |
+| `owner_attribute` | The attribute read as its owner |
+| `source_attribute` | A text attribute set on what Amass creates |
+| `source` | What it is set to; `OWASP Amass` when not set |
+
+`<kind>` is any of the [kinds](#the-inventory-for-an-asset-inventory), such
+as `name_type` or `certificate_attribute`. A kind with no object type is
+neither read nor created, and the run names the kinds left out. An object
+type's number is in its address in Assets, and in its configuration.
+
+```bash
+amass export reconcile -org "Example Corp" -from jira-assets
+amass export inventory -org "Example Corp" -to jira-assets
+amass export inventory -org "Example Corp" -to jira-assets -apply
+```
+
+`-from jira-assets` reads the objects of each mapped object type and
+compares them as it compares a file. `-to jira-assets` prints the assets
+the workspace has no object for and changes nothing; with `-apply` it
+creates an object for each, named by the mapped attribute. It changes no
+existing object and deletes none.
+
+There are no import files of its own: Assets' importer reads the plain
+inventory file and maps its columns on its own screen.
+
+```bash
+amass export inventory -org "Example Corp" -format csv -o amass-assets.csv
+```
 
 ## Send the records to a SIEM
 
