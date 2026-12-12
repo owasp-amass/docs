@@ -202,6 +202,7 @@ amass export reconcile -d example.com -inventory cmdb.csv \
 | Flag | Meaning |
 |---|---|
 | `-inventory <file>` | The inventory file to compare |
+| `-from netbox` | Read the inventory from NetBox in place of a file |
 | `-columns <list>` | What a column holds, `=`, and its header; separated by commas |
 | `-since <time>` | The time compared with: a date, an age such as `30d` (the default), or `all` |
 | `-retired <list>` | The statuses that mean out of use |
@@ -227,6 +228,86 @@ The statuses that mean out of use, unless you name your own, are `retired`,
 The schema is `amass.difference/1`. Each record has `difference`, `reason`,
 `kind`, `asset`, the `row` of your file that lists it, what the `inventory`
 and `amass` each say for a disagreement, and when Amass last saw the asset.
+
+## NetBox
+
+Amass can read a NetBox instance as the inventory to reconcile with, and
+can put what it holds into NetBox. NetBox has a place for addresses,
+networks and autonomous systems. It keeps a host name only as the DNS name
+of an address, so a name goes in with the address it points at; the other
+kinds are not written.
+
+Say where NetBox is in the [configuration file](../configuration/index.md),
+and store its API token as you store a SIEM's:
+
+```yaml
+options:
+  export:
+    netbox:
+      url: "https://netbox.example.com"
+      rir: "ARIN"
+```
+
+```bash
+read -rs KEY && printf '%s' "$KEY" | amass secrets set -set export NetBox apikey
+```
+
+Both kinds of NetBox token work: the newer ones, which begin with `nbt_`,
+and the older ones. `rir` is the registry NetBox files autonomous systems
+under, by the name NetBox gives it; without it they are left out, because
+NetBox takes none without one. `tag` names the tag that marks what Amass
+creates, `amass` unless you name another.
+
+### Reconcile with NetBox
+
+```bash
+amass export reconcile -org "Example Corp" -from netbox
+```
+
+`-from netbox` reads NetBox's addresses (with their DNS names, statuses and
+tenants), networks and autonomous systems, and compares them as it compares
+a file. The tenant is read as the owner. It only reads.
+
+### Files for NetBox's import
+
+```bash
+amass export inventory -org "Example Corp" -format netbox -o netbox-import
+```
+
+This writes up to three CSV files into the directory, in the columns
+NetBox's own import takes: `netbox-prefixes.csv`, `netbox-ip-addresses.csv`
+and, when `rir` is set, `netbox-asns.csv`. Import them in NetBox in that
+order. Each address carries the length of the smallest of the subject's
+networks that holds it and the first name that points at it. An address a
+name points at that the subject does not hold, such as a provider's, is not
+written. The files name a tag only when you set `tag`, since NetBox's import
+refuses a tag it does not have. Amass never touches NetBox this way: you
+import the files.
+
+### Put what NetBox lacks into it
+
+```bash
+amass export inventory -org "Example Corp" -to netbox
+amass export inventory -org "Example Corp" -to netbox -apply
+```
+
+Without `-apply`, Amass reads NetBox and prints what it would do, one line
+for each object, and changes nothing. With `-apply` it:
+
+- creates the addresses, networks and autonomous systems NetBox does not
+  hold, each as active, described as found by Amass and carrying the tag;
+- sets the DNS name of an address NetBox holds with none, when Amass sees a
+  name point at it.
+
+It never changes anything else, never replaces a DNS name NetBox has, and
+never deletes. An address NetBox keeps in a routing table of its own (a
+VRF) is left as it is. Run it again and it finds nothing left to do.
+
+!!! warning "NetBox is usually the record others trust"
+    Read what the run without `-apply` prints before adding it. The token
+    needs permission to add addresses, prefixes, AS numbers and tags, and
+    to change addresses; for `-from netbox` and the run without `-apply`,
+    permission to view them is enough.
 
 ## Send the records to a SIEM
 
