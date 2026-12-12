@@ -19,6 +19,11 @@ the crawled pages name in their headers, listed at the host's site
 (`https://host/`). It reads the
 data file [`vuln-update`](../vuln-update.md) writes.
 
+It also lists the vulnerabilities **stored in the database** on each service
+and on the product a service runs, as another tool or a contribution
+recorded them, with where each is and who stored it; a stored CVE gets its
+score and KEV mark from the data file when the file holds it.
+
 ## Example
 
 Run against `owasp.org` (after `amass vuln-update`):
@@ -49,6 +54,8 @@ Not checked:
   check those, you need the exact version from another source.
 - Software can **hide or fake its version**, so confirm a hit against the
   vendor's advisory before treating it as real.
+- **"Stored in the database"** is what another tool found or someone
+  contributed, not a match Amass made: read it with its source.
 
 ## See also
 

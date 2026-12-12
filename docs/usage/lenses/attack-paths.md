@@ -82,7 +82,10 @@ Show one path in full with -path <number>.
   `nginx 1.18.0 · 2 CVEs, 1 known exploited on www.example.com:443`. The
   graph explorer draws it the same way: the host, the service listening on
   it, and the product the service runs (the stored product when there is
-  one), so each can be opened.
+  one), so each can be opened. Clicking the step lists every vulnerability
+  it rests on, known exploited first, each with its score and a link to
+  NVD: those matched by version from the data file, and those stored in the
+  database by another tool or a contribution (marked as stored).
 - **The fixes come first for a defender.** Each fix removes one step, and
   the list starts with the fixes that break the most paths.
 - **A lens that could not be read, or stopped early,** is named at the top:
