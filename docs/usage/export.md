@@ -202,7 +202,7 @@ amass export reconcile -d example.com -inventory cmdb.csv \
 | Flag | Meaning |
 |---|---|
 | `-inventory <file>` | The inventory file to compare |
-| `-from netbox` | Read the inventory from NetBox in place of a file |
+| `-from <system>` | Read the inventory from `netbox` or `servicenow` in place of a file |
 | `-columns <list>` | What a column holds, `=`, and its header; separated by commas |
 | `-since <time>` | The time compared with: a date, an age such as `30d` (the default), or `all` |
 | `-retired <list>` | The statuses that mean out of use |
@@ -308,6 +308,88 @@ VRF) is left as it is. Run it again and it finds nothing left to do.
     needs permission to add addresses, prefixes, AS numbers and tags, and
     to change addresses; for `-from netbox` and the run without `-apply`,
     permission to view them is enough.
+
+## ServiceNow
+
+Amass can read a ServiceNow CMDB as the inventory to reconcile with, and
+can put what the CMDB lacks into it. It works as [NetBox](#netbox) does,
+with the same three commands, and differs where ServiceNow does.
+
+```yaml
+options:
+  export:
+    servicenow:
+      url: "https://example.service-now.com"
+```
+
+```bash
+read -rs V && printf '%s' "$V" | \
+  amass secrets set -set export ServiceNow username
+read -rs V && printf '%s' "$V" | \
+  amass secrets set -set export ServiceNow password
+```
+
+The credentials are a user's name and password, or an OAuth access token
+stored as `ServiceNow apikey` in their place.
+
+| Setting | Meaning | Default |
+|---|---|---|
+| `url` | The instance's address | none |
+| `tables` | The tables read, separated by commas | `cmdb_ci` |
+| `source` | The discovery source items are sent under | `Amass` |
+| `name_class` | The class a host name is created in | `cmdb_ci_dns_name` |
+| `address_class` | The class an address is created in | `cmdb_ci_ip_address` |
+| `network_class` | The class a network is created in | `cmdb_ci_ip_network` |
+
+Set a class to `none` to leave that kind out.
+
+### Reconcile with ServiceNow
+
+```bash
+amass export reconcile -org "Example Corp" -from servicenow
+```
+
+This reads each configuration item's name, FQDN, IP address, install
+status and company. `cmdb_ci` is the base table of every class, so one
+read covers servers and everything else; name other tables in `tables` to
+narrow or widen it. An item's name is compared when it is a host name, an
+address or a network, and is otherwise only a label. The company is read
+as the owner, and an install status of Retired, Absent or Stolen counts as
+out of use. It only reads.
+
+### Files for import sets
+
+```bash
+amass export inventory -org "Example Corp" -format servicenow -o sn-import
+```
+
+This writes one CSV file for each class, named for it, such as
+`servicenow-cmdb_ci_dns_name.csv`, with the columns `name`, `ip_address`,
+`short_description` and `discovery_source`. Load each as an import set and
+map it to its class. Amass does not touch ServiceNow this way.
+
+### Put what the CMDB lacks into it
+
+```bash
+amass export inventory -org "Example Corp" -to servicenow
+amass export inventory -org "Example Corp" -to servicenow -apply
+```
+
+Without `-apply`, Amass reads the CMDB and prints the names, addresses and
+networks no record has, and sends nothing. With `-apply` it gives those,
+and only those, to ServiceNow's Identification and Reconciliation Engine,
+which is how ServiceNow asks for configuration items to be written. What
+the CMDB was read to hold is never sent, and nothing is deleted.
+
+!!! warning "ServiceNow decides what becomes a new record"
+    The engine applies your instance's own identification and
+    reconciliation rules. An item Amass found missing can still match a
+    record the read did not show as a match, and the engine then updates
+    that record with the name and description sent. The run reports how
+    many records were created and how many were matched. Before the first
+    `-apply`, add the discovery source (`Amass`, or the one you name in
+    `source`) to the instance's list of discovery sources, and check that
+    the classes above exist in your instance and have identification rules.
 
 ## Send the records to a SIEM
 
