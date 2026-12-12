@@ -59,12 +59,12 @@ inside a wider registered block, with no narrower registration of its own,
 as that block's holder's. When the explorer was opened through the
 operator's connection, an asset with no owner has a **Look up the owner**
 button: Amass asks the registry for the missing registration right away, in
-a small run that does only that lookup, and shows the owner it names. The
-panel turns on
-the views: what the organization
-controls, where its names are hosted, the signals that tie domains,
-networks and unattributed assets to it, the proposals awaiting your
-decision, a time view of what is new, and its **attack paths**. The answer
+a small run that does only that lookup, and shows the owner it names. An
+asset's details also draw a whole view of it in place of the drawing: what
+it controls, or where its names are hosted. The panel turns on the signals
+that tie domains, networks and unattributed assets to the organization, the
+proposals awaiting your decision, a time view of what is new, and its
+**attack paths**. The answer
 also links the drawing as files for Gephi, Cytoscape, yEd, Graphviz and
 NetworkX, and the explorer exports whatever it shows in the same formats.
 
