@@ -135,6 +135,16 @@ renamed, removed or changes its meaning.
     The records say where an organization is weak. A file written with `-o`
     can be read only by you; treat what you forward the same way.
 
+### Through an assistant
+
+An assistant connected to the [MCP server](../ai/index.md) can ask for the
+same records with the `export_findings` tool, to list or count findings or
+to put them in a ticket or a report. It gives the most severe first, 100
+unless the assistant asks for more (at most 500), and says how many there
+are in all. `min_severity` leaves out the less severe. The tool only reads:
+it cannot send findings to a SIEM or anywhere else. That stays with
+`amass export findings -to`, which you run.
+
 With the Compose stack, the `export` service writes to standard output, or
 sends with `-to` once the system is in `config/config.yaml` and its secret is
 stored:

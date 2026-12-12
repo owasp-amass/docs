@@ -55,6 +55,9 @@ so an AI assistant can explore the Asset Database on your behalf:
 - `plan_attack_paths` — plan what an attacker could do with what the lenses
   found, step by step, with ATT&CK techniques and fixes (see
   [attack](../usage/lenses/attack-paths.md)).
+- `export_findings` — give the findings as records, most severe first, for
+  a ticket, a report or another tool (see
+  [exports](../usage/export.md)). It sends nothing anywhere.
 
 What these tools return was written by whoever runs the systems Amass
 observed: page text, titles, headers, banners, DNS records. The server tells

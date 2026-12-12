@@ -83,6 +83,12 @@ fixes that break the most paths. It only plans; nothing is tested or
 contacted. The same plan is on the command line as
 [`amass lens attack`](../usage/lenses/attack-paths.md).
 
+Ask for the findings as data, for a ticket or a report, and the assistant
+uses the `export_findings` tool: the records
+[`amass export findings`](../usage/export.md) writes, most severe first. The
+tool only reads. Sending findings to a SIEM stays with you, on the command
+line.
+
 ## Review what it proposes
 
 Correlations the AI suggests — such as two organizations that may be the same
