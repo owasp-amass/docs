@@ -54,8 +54,10 @@ asset by its outline. An asset's details also name who hosts or runs it,
 apart from who owns it (the holder of the address space it is on and the
 network announcing it), and, for an asset with no owner, which registration
 is missing. An address in a cloud provider's published IP ranges with no
-registration on record is shown as the provider's address space. The
-panel turns on the views: what the organization
+registration on record is shown as the provider's address space, and one
+inside a wider registered block, with no narrower registration of its own,
+as that block's holder's. The panel turns on
+the views: what the organization
 controls, where its names are hosted, the signals that tie domains,
 networks and unattributed assets to it, the proposals awaiting your
 decision, a time view of what is new, and its **attack paths**. The answer

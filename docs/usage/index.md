@@ -172,6 +172,20 @@ registration whose registrant is redacted confirms nothing. For a domain whose
 registry keeps no registrant, as `.com` and `.net` registries do, Amass also
 asks the registrar's RDAP server that the registry's answer points to.
 
+Amass also names the owners of what a run stores that is not yours. When a
+run winds down, it looks up the registrations of the third-party domains,
+network blocks and autonomous systems it stored that still have none, at most
+a few hundred per run, and skips those it looked up in the last 30 days. The
+log has a line, `owner pass: registrations looked up`, with the counts. A
+lookup that fails is logged, `registration lookup failed`, with the reason,
+and is tried again by a later run. A block stored as routed, inside a wider
+block whose registration is on record, is shown as owned by that
+registration's holder, and so are the addresses in it, but only once the
+registry has answered that it holds nothing narrower. A narrower
+registration that names no organization may be a customer's, so the wider
+block's holder is then shown only as holding the address space, and the
+same goes for a block whose own registration has not been looked up yet.
+
 A registration that hides its owner behind a privacy or proxy service ties
 the domain to nobody. Amass stores what the registration says, so a report can
 name the service, and uses nothing from that contact, whether it names the
