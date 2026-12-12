@@ -77,7 +77,7 @@ your decisions changed. An explorer opened through a read-only connection
 shows the proposals without deciding them.
 
 Ask what an attacker could do with what Amass found, and the assistant uses
-the `attack_paths` tool: paths from a way in to an outcome, most likely
+the `plan_attack_paths` tool: paths from a way in to an outcome, most likely
 first, each step with its MITRE ATT&CK techniques and its fix, then the
 fixes that break the most paths. It only plans; nothing is tested or
 contacted. The same plan is on the command line as

@@ -180,7 +180,7 @@ contact details take the vendor's standing, so identifying every organization
 doesn't spread the rest of the work to vendors.
 
 To see why a collector did or didn't run on an asset during an enumeration,
-ask your assistant to use the MCP `scope_view` tool with the run and the
+ask your assistant to use the MCP `enumeration_scope` tool with the run and the
 asset. It shows the run's scope and where the asset stands: in scope, admitted
 or not considered, whether it matches a scope entry exactly or only as a near
 spelling (which doesn't count), any admission decision about it, and whether
@@ -189,7 +189,7 @@ it's waiting for the scope to grow. The engine API serves the same answer at
 
 One kind of asset outside the footprint is still looked at: a domain that
 Amass left for review as a possible domain of the organization. Its standing
-is `examined`, and `scope_view` shows it. The registration lookups (RDAP and
+is `examined`, and `enumeration_scope` shows it. The registration lookups (RDAP and
 WHOIS) and the DNS lookups of a name's alias and addresses run on it, on the
 names under it and on its registration record, and nothing else does. These
 lookups ask a registry or a resolver, never the domain's own hosts. A

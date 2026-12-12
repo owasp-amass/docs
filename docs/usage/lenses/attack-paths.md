@@ -93,4 +93,4 @@ Show one path in full with -path <number>.
 
 The graph explorer draws the same paths (see
 [Investigate with AI](../../guides/investigating-with-ai.md)), and an
-assistant can ask for them through the MCP server's `attack_paths` tool.
+assistant can ask for them through the MCP server's `plan_attack_paths` tool.

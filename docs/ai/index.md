@@ -46,13 +46,13 @@ Amass exposes a restricted, read-only set of graph tools through an MCP server,
 so an AI assistant can explore the Asset Database on your behalf:
 
 - `get_asset` — retrieve an entity by its database ID.
-- `find_assets` — find a bounded number of assets by type.
+- `list_assets` — find a bounded number of assets by type.
 - `walk_relations` — traverse a bounded neighborhood of the graph.
 - `get_evidence` — read the evidence and source behind a fact.
-- `render_graph` — draw a bounded result as a diagram.
+- `diagram_neighbors` — draw a bounded result as a diagram.
 - `visualize` — draw an organization, a domain or any asset, with a link to
   the graph explorer (opened on the view asked for) and the drawing as files.
-- `attack_paths` — plan what an attacker could do with what the lenses
+- `plan_attack_paths` — plan what an attacker could do with what the lenses
   found, step by step, with ATT&CK techniques and fixes (see
   [attack](../usage/lenses/attack-paths.md)).
 
@@ -74,8 +74,8 @@ another engine on the same database is already enumerating that scope,
 `start_enumeration` joins its enumeration instead of starting another, and
 `enumeration_status` shows the shared job and the whole job's progress (see
 [several engines on one database](../engine/index.md#several-engines-on-one-database)).
-`data_sources` shows which data sources have keys and where each comes from,
-and `data_source_key_link` gives you a one-time local page to enter a key.
+`list_data_sources` shows which data sources have keys and where each comes from,
+and `add_data_source_key` gives you a one-time local page to enter a key.
 
 ## Configuration assistant
 
@@ -111,7 +111,7 @@ only on approval — at an interactive prompt, or ahead of time with
 Data source credentials never pass through the model: they are masked in
 what `describe_config` returns and in every diff, and a draft that sets
 any is refused. Keys are entered by the operator through a one-time local
-link (`data_source_key_link`) or `amass secrets set`, never written by the
+link (`add_data_source_key`) or `amass secrets set`, never written by the
 assistant. With a secrets key, they're stored encrypted in the Asset
 Database, where every engine on it uses them. The link can store a key in a
 named credential set, such as one client's, that a configuration then selects
@@ -203,7 +203,7 @@ domain:
 
 - is investigated as part of the organization's scope from then on;
 - is recorded in the review journal as an automatic decision, which
-  `watch_decisions` and the end-of-run summary report;
+  `wait_for_proposals` and the end-of-run summary report;
 - can be undone: `amass review applied` lists automatic decisions, rejections
   included, and
   `amass review retract <id> -reviewer <name>` retracts one. Later
