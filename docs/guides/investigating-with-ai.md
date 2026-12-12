@@ -88,8 +88,10 @@ uses the `export_findings` tool: the records
 [`amass export findings`](../usage/export.md) writes, most severe first.
 `export_changes` does the same for what appeared and what went quiet, and
 `export_inventory` for the assets a subject holds, all of them or one kind
-("list every certificate Example Corp holds"). The tools only read. Sending
-records to a SIEM stays with you, on the command line.
+("list every certificate Example Corp holds"). `export_stix` gives the
+assets and the findings together as a STIX 2.1 bundle, for a threat
+intelligence platform. The tools only read. Sending records to a SIEM, or a
+bundle to a TAXII server, stays with you, on the command line.
 
 ## Review what it proposes
 

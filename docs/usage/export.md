@@ -2,7 +2,7 @@
 
 `amass export` writes what Amass found, what changed, what the subject
 holds and how that differs from your own inventory, as records another
-system reads. It only reads the
+system reads, or all of it as one STIX bundle. It only reads the
 [Asset Database](../asset_db/index.md): nothing is collected and nothing is
 changed.
 
@@ -457,6 +457,120 @@ inventory file and maps its columns on its own screen.
 amass export inventory -org "Example Corp" -format csv -o amass-assets.csv
 ```
 
+## A STIX bundle, for a threat intelligence platform
+
+```bash
+amass export stix -org "Example Corp" -o example-corp.json
+amass export stix -d example.com -include assets -tlp green
+```
+
+`stix` writes the subject's assets and what was found about them as one
+[STIX 2.1](https://docs.oasis-open.org/cti/stix/v2.1/stix-v2.1.html) bundle,
+the form threat intelligence platforms import.
+
+| Amass | In the bundle |
+|---|---|
+| Host names, registered domains | `domain-name` |
+| Addresses and networks | `ipv4-addr`, `ipv6-addr` |
+| AS numbers | `autonomous-system` |
+| Web addresses | `url` |
+| Certificates, by serial number | `x509-certificate` |
+| Software | `software` |
+| Cloud accounts and tenants, by ID | `user-account` |
+| Services and storage buckets | `infrastructure` |
+| Organizations | `identity` |
+| A known vulnerability | `vulnerability` |
+| Every finding | `note`, about the asset it names |
+| ATT&CK techniques of an attack step | `attack-pattern` |
+
+The objects are related as Amass relates the assets:
+
+| Relationship | Meaning |
+|---|---|
+| name `resolves-to` address | Where a name points |
+| address or network `belongs-to` AS | The AS that announces it |
+| service `consists-of` host | The name or address it listens on |
+| service `consists-of` software | What a vulnerable service runs |
+| software or service `has` vulnerability | A known vulnerability |
+| technique `targets` vulnerability | How an attacker would use it |
+| asset `related-to` organization | Who the asset is attributed to |
+
+One `report`, named for the subject, gathers every object. Each object is
+made by an `identity` named OWASP Amass.
+
+| Flag | Meaning |
+|---|---|
+| `-d <domain>` or `-org <name>` | The subject the bundle is about |
+| `-include all`, `assets` or `findings` | What the bundle holds; `all` when not given |
+| `-tlp <mark>` | The sharing mark: `white` (or `clear`), `green`, `amber`, `red` or `none` |
+| `-o <file>` | Write to a file only you can read, not standard output |
+| `-to taxii` | Add the objects to a TAXII server's collection (see below) |
+| `-vuln-data <file>` | The vulnerability data the vulnerable-software findings use |
+| `-max-assets`, `-max-reads`, `-timeout` | Limits, as for a lens |
+
+What to know before you import one:
+
+- **The sharing mark.** Every object carries a
+  [Traffic Light Protocol](https://www.first.org/tlp/) mark, which a platform
+  uses to decide who may see it. It is `TLP:AMBER` unless `-tlp` names
+  another, because a bundle says where an organization is weak. `-tlp none`
+  leaves the bundle unmarked. `clear` is written as `TLP:WHITE`, the mark the
+  STIX standard defines for it. `TLP:AMBER+STRICT` is not written.
+- **No people.** Only organizations become identities. A person, a contact,
+  a phone number or a street address is never written, and a finding about
+  one is a note about the subject that does not name it.
+- **The same thing is the same object.** An object's ID is derived from
+  what it names, so a second export updates what a platform holds and does
+  not add a copy. An address or a domain has the ID every STIX producer
+  derives for it, so it joins what the platform already knows of it.
+- **What a name points at.** An address a name resolves to that the
+  subject does not hold (a provider's) is in the bundle with its AS, and
+  is not attributed to the subject.
+- **A partial bundle looks whole.** When a limit stops a lens early, the
+  command says so on standard error.
+
+A certificate is written by its serial number alone, and software by its
+name as Amass stores it. A finding's severity, the attack step that uses
+it and its fix are in the note's text.
+
+### Add the bundle to a TAXII server
+
+`-to taxii` adds the bundle's objects to a collection of a
+[TAXII 2.1](https://docs.oasis-open.org/cti/taxii/v2.1/taxii-v2.1.html)
+server, which is how platforms such as OpenCTI take STIX without a file.
+Say where the server is in the
+[configuration file](../configuration/index.md):
+
+```yaml
+options:
+  export:
+    taxii:
+      url: "https://taxii.example.com/taxii2/root/"
+      collection: "00000000-0000-0000-0000-000000000000"
+```
+
+`url` is the server's API root and `collection` the ID of the collection
+the objects go into. Store a token, or a user name and a password:
+
+```bash
+read -rs V && printf '%s' "$V" | \
+  amass secrets set -set export TAXII apikey
+```
+
+A token is sent as a bearer token. Without one, `TAXII username` and
+`TAXII password` are sent as HTTP Basic credentials. The address must be
+`https`.
+
+```bash
+amass export stix -org "Example Corp" -to taxii
+```
+
+The objects are sent in as many requests as the server's size limit asks
+for. What is printed is what the server said became of them: how many it
+stored, how many it still has pending and how many it refused, with the
+reason for the first few refusals. It only adds objects: it reads none back
+and deletes none. Add `-o <file>` to keep a copy of what was sent.
+
 ## Send the records to a SIEM
 
 `-to` sends the records to Splunk, Elastic or Microsoft Sentinel itself, with
@@ -554,14 +668,19 @@ instead, as `AMASS_SECRET_SPLUNK_APIKEY`, `AMASS_SECRET_ELASTIC_APIKEY` or
 An assistant connected to the [MCP server](../ai/index.md) can ask for the
 same records with the `export_findings`, `export_changes` and
 `export_inventory` tools, to list or count them or to put them in a ticket
-or a report. Each gives 100 records unless the assistant asks for more (at
-most 500) and says how many there are in all. `export_findings` gives the
-most severe first, and `min_severity` leaves out the less severe;
-`export_changes` takes `since_days`; `export_inventory` takes a `kind`, such
-as `certificate` or `service`, and counts what is held of every kind. The
-tools only read: they cannot send records to a SIEM or anywhere else. That
-stays with `amass export` and `-to`, which you run. There is no tool for
-`reconcile`, which compares with a file on your own disk.
+or a report, and for the bundle with `export_stix`. Each gives 100 records
+or objects unless the assistant asks for more (at most 500) and says how
+many there are in all. `export_findings` gives the most severe first, and
+`min_severity` leaves out the less severe; `export_changes` takes
+`since_days`; `export_inventory` takes a `kind`, such as `certificate` or
+`service`, and counts what is held of every kind. `export_stix` takes
+`include` and `tlp` as the command does: a bundle it had to cut short is
+not whole, and it says so.
+
+The tools only read: they cannot send records to a SIEM, add a bundle to a
+TAXII server or send anything anywhere else. That stays with `amass export`
+and `-to`, which you run. There is no tool for `reconcile`, which compares
+with a file on your own disk.
 
 With the Compose stack, the `export` service writes to standard output, or
 sends with `-to` once the system is in `config/config.yaml` and its secret is
@@ -571,6 +690,15 @@ stored:
 docker compose run --rm export findings -d example.com > findings.jsonl
 docker compose run --rm -T secrets set -set export Splunk apikey < hec.token
 docker compose run --rm export findings -d example.com -to splunk
+```
+
+A bundle is written the same way, and added to a TAXII server once `taxii`
+is in `config/config.yaml` and its token is stored:
+
+```bash
+docker compose run --rm export stix -d example.com > example.json
+docker compose run --rm -T secrets set -set export TAXII apikey < taxii.token
+docker compose run --rm export stix -d example.com -to taxii
 ```
 
 For `reconcile`, put the inventory file in the stack's `data` directory,

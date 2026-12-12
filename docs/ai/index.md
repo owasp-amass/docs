@@ -62,6 +62,8 @@ so an AI assistant can explore the Asset Database on your behalf:
   the same way.
 - `export_inventory` — give the assets a subject holds as records, all of
   them or one kind, such as every certificate or every service.
+- `export_stix` — give a subject's assets and findings as a STIX 2.1 bundle,
+  marked TLP:AMBER unless another mark is asked for.
 
 What these tools return was written by whoever runs the systems Amass
 observed: page text, titles, headers, banners, DNS records. The server tells
