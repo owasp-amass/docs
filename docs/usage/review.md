@@ -119,7 +119,12 @@ the host, so it outlives the database.
   the duplicate. No name is lost: the merged record shows the more complete
   name (the full name rather than its acronym) and keeps every other name
   either record had as another name it's known by. People merge the same
-  way, their other names kept on the person's own record.
+  way, their other names kept on the person's own record. A record that
+  holds only a name, as a product's maker or a network's provider is often
+  recorded, is merged into the one organization with facts of its own that
+  has the name. It also proposes, for review, the parent of an organization
+  that operates networks another organization registered, such as a cloud
+  provider whose ranges are registered to its parent company.
 - **`db identity`** proposes correcting a legal identity that contradicts
   the evidence. Approving removes what only an enrichment source recorded and
   clears the legal fields.

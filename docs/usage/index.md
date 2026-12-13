@@ -178,13 +178,15 @@ network blocks and autonomous systems it stored that still have none, at most
 a few hundred per run, and skips those it looked up in the last 30 days. The
 log has a line, `owner pass: registrations looked up`, with the counts. A
 lookup that fails is logged, `registration lookup failed`, with the reason,
-and is tried again by a later run. A block stored as routed, inside a wider
-block whose registration is on record, is shown as owned by that
-registration's holder, and so are the addresses in it, but only once the
-registry has answered that it holds nothing narrower. A narrower
+and is tried again by a later run. A domain whose registry has no RDAP
+service, such as `.edu` or `.de`, is asked through WHOIS instead, and the
+names of reverse lookups (`in-addr.arpa`) are not asked about. A block
+stored as routed, inside a wider block whose registration is on record, is shown
+as owned by that registration's holder, and so are the addresses in it, but only
+once the registry has answered that it holds nothing narrower. A narrower
 registration that names no organization may be a customer's, so the wider
-block's holder is then shown only as holding the address space, and the
-same goes for a block whose own registration has not been looked up yet.
+block's holder is then shown only as holding the address space, and the same
+goes for a block whose own registration has not been looked up yet.
 
 A registration that hides its owner behind a privacy or proxy service ties
 the domain to nobody. Amass stores what the registration says, so a report can
