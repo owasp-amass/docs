@@ -806,8 +806,24 @@ read -rs V && printf '%s' "$V" | \
 
 `project` is the project's key. `issue_type` is `Task` when not given. The
 credentials are the Atlassian account's email address, stored as `username`,
-and an API token of that account, stored as `apikey`. This is Jira Cloud;
-Jira Data Center is not covered.
+and an API token of that account, stored as `apikey`.
+
+For a Jira Data Center site, add `deployment: "datacenter"`:
+
+```yaml
+options:
+  export:
+    jira:
+      url: "https://jira.example.com"
+      project: "SEC"
+      deployment: "datacenter"
+```
+
+Store a personal access token as `apikey`. Or, without a token, store a
+username as `username` and its password as `password`. When a token is
+stored, it is used. The issues and comments are written in the site's
+wiki markup, with every character that markup could read as formatting,
+a link or a mention written so that it shows as it is.
 
 Each issue carries two labels: `amass`, and a key that is the ticket's
 own. Amass finds a ticket by that key, so removing the label makes it
