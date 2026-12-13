@@ -161,6 +161,12 @@ A disagreement has a reason:
 - `owner_differs`: the file's owner is not an organization Amass attributes
   the subject's assets to. Organizations are matched by name, so this one is
   marked `approximate`.
+- `version_differs`: the file gives a product's version, and it is none of
+  the versions Amass sees running. `1.24` and `1.24.0` are the same, and
+  so are `1.18.0` and `1.18.0-1ubuntu`. Software is matched by name, so
+  this one is marked `approximate`.
+- `expiry_differs`: the file gives a certificate's expiry, and it is more
+  than a day and a half from the one Amass stored.
 
 A summary goes to standard error: how many rows and assets were read, how
 many agree, and the count of each difference. Nothing in the file is ever
@@ -180,7 +186,7 @@ each line. Columns are found by their headers:
 | Networks | `network`, `cidr`, `prefix`, `subnet` |
 | Registered domains | `domain`, `domain_name`, `zone` |
 | AS numbers | `asn`, `as_number` |
-| Certificates | `serial`, `serial_number`, `public_key_sha256` |
+| Certificates | `serial`, `serial_number`, `public_key_sha256`, with `expires`, `not_after`, `valid_to` or `expiration_date` |
 | Services | `service` or `endpoint` (`host:port`), or `port` beside a host |
 | Web addresses | `url`, `uri` |
 | Buckets | `bucket`, `bucket_name` |
@@ -190,12 +196,14 @@ each line. Columns are found by their headers:
 | Status | `status`, `state`, `install_status`, `operational_status` |
 
 Capitals, spaces and punctuation in a header do not matter (`IP Address` is
-`ip_address`). A row can name several assets: a host with an address and a
-port is a name, an address and a service. An address beside a name is where
-the name points. An organization beside another asset is its owner; a row
-with only an organization lists the organization. A file can also have just
-two columns, `kind` and `asset`, which is how `amass export inventory`
-writes it.
+`ip_address`). An expiry date is read as `2027-03-01`, with a time or without,
+or as certificate tools write it (`Mar 1 23:59:59 2027 GMT`). A date written
+with slashes is not read, because it can mean two days. A row can name several
+assets: a host with an address and a port is a name, an address and a service.
+An address beside a name is where the name points. An organization beside
+another asset is its owner; a row with only an organization lists the
+organization. A file can also have just two columns, `kind` and `asset`, which
+is how `amass export inventory` writes it.
 
 When your headers are different, name the columns:
 
