@@ -36,7 +36,8 @@ lenses found:
 
 There are twenty rules. Each has its ATT&CK techniques, the lens finding
 kinds it reads, how likely each makes the step, its fix, and when it can be
-wrong.
+wrong. Techniques are cited as ATT&CK version 20.1 names and files them,
+and each belongs to the tactic of the step that cites it.
 
 ## Example
 
@@ -54,7 +55,7 @@ Lenses that stopped early (their findings are partial): exposure
 
 2. [high] Mail anyone can send → Phishing the organization's people: someone deceives
    staff, students or customers in the organization's name
-   1. Mail anyone can send (high) · T1566 Phishing; T1656 Impersonation
+   1. Mail anyone can send (high) · T1566 Phishing
       example.com sends mail without a policy that makes receivers reject forgeries: ...
       Fix: Publish SPF and DKIM for every sending service, then move DMARC to p=quarantine or p=reject.
    2. Phishing the organization's people (high) · T1566.001 Phishing: Spearphishing Attachment; ...
