@@ -257,7 +257,8 @@ the Asset Database's encrypted store. See
   one is refused. The default configuration file carries a commented
   example of each. See [Exports](../usage/export.md). One setting there is
   not a system: `scope` is the path of the engagement's scope file, which
-  holds `amass export targets` to what a test may touch. See
+  holds `amass export targets`, `nmap`, `burp` and `zap` to what a test
+  may touch. See
   [The engagement's scope file](../usage/export.md#the-engagements-scope-file).
 - `ai` (object): Optional model settings for `amass ai` and the MCP server;
   enumeration needs no model, and nothing here turns AI on by itself. See

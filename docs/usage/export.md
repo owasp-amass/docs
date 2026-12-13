@@ -3,8 +3,9 @@
 `amass export` writes what Amass found, what changed, what the subject
 holds and how that differs from your own inventory, as records another
 system reads, as one STIX bundle or as a SARIF log. It also tells a channel
-or a pager of what is new, keeps tickets, and writes the target lists other
-tools are aimed with. It only reads the
+or a pager of what is new, keeps tickets, and writes what other tools are
+aimed with: target lists, Nmap XML, a Burp scope and a ZAP context. It
+only reads the
 [Asset Database](../asset_db/index.md): nothing is collected, and nothing
 there is changed.
 
@@ -969,8 +970,72 @@ options:
 
 A path that is not absolute is beside the configuration file. This is not
 the configuration's `scope` section, which says what an enumeration may
-investigate. Only `amass export targets` reads the scope file; the other
-exports are not changed by it.
+investigate. Only `amass export targets`, `nmap`, `burp` and `zap` read
+the scope file; the other exports are not changed by it.
+
+### Nmap XML, for the tools that import it
+
+```bash
+amass export nmap -d example.com -o example.xml
+amass export nmap -d example.com -scope scope.yaml -own -since 7d
+```
+
+Tools that keep a test's hosts and services, and many reporting tools,
+import Nmap's XML output. `amass export nmap` writes the subject's TCP
+services in that format: each address as a host, the names that point at
+it, and its open ports with the kind of service and the software
+identified, when Amass knows them.
+
+- **Nothing is scanned.** A port is written as open because it was open
+  when Amass last saw it, in the past 30 days unless `-since` says
+  otherwise. Scan again before you rely on it.
+- **A service is listed under an address.** The format has no host
+  without one. A service seen through a name is listed under each
+  address the name points at, since which of them answered is not
+  stored. A service on a name with no known address is left out and
+  counted.
+- **A provider's addresses are included.** A name that points at a
+  content delivery network puts that network's address in the file.
+  `-own` keeps only the addresses the subject holds, and a scope file
+  keeps only those it covers.
+- **The file says who wrote it.** The format allows no scanner to be
+  named but `nmap`. A comment in the file's first lines, its `args` and
+  its summary say that Amass wrote it and that nothing was scanned.
+
+A sample of what the command writes validates against Nmap's own
+definition of the format. A tool that reads the file shows its hosts as
+coming from an Nmap run.
+
+### A Burp scope and a ZAP context
+
+```bash
+amass export burp -d example.com -scope scope.yaml -o burp-scope.json
+amass export zap -d example.com -scope scope.yaml -o example.context
+```
+
+`amass export burp` writes the subject's names as the target scope of a
+Burp Suite project, a settings file to load from Burp's settings.
+`amass export zap` writes them as a ZAP context file to import.
+
+- **One rule for each name.** A rule matches that host and no other, on
+  any protocol, port and path. A name Amass does not hold is not in
+  scope: a subdomain you meet while browsing stays out until you export
+  again.
+- **`-include names,addresses` adds addresses.** Each is a rule of its
+  own. `-own` leaves out a provider's.
+- **The scope file's `out` entries are exclude rules.** A name, every
+  name under one and an address are written for both tools, and an IPv4
+  network for Burp. A tool has no rule for the rest, such as an
+  autonomous system; the command says how many. What they put out is
+  not included either way, since only allowed names are written.
+- **Loading changes only the scope.** The Burp file holds a project's
+  target scope and nothing else, with advanced scope control on. The
+  ZAP context is named `OWASP Amass:` and the subject; ZAP refuses a
+  second context of the same name, so remove the old one first.
+
+These two files follow what each tool saves itself. They have not been
+loaded into Burp or ZAP by the Amass project's tests, so check the scope
+a tool shows after loading one.
 
 ## Send the records to a SIEM
 
@@ -1079,7 +1144,8 @@ many there are in all. `export_findings` gives the most severe first, and
 not whole, and it says so. There is no tool for `sarif`: `export_findings`
 gives an assistant the same findings. There is none for `alerts` or
 `tickets` either: telling people is yours to do. And there is none for
-`targets`: `export_inventory` gives an assistant the same assets.
+`targets`, `nmap`, `burp` or `zap`: `export_inventory` gives an assistant
+the same assets.
 
 The tools only read: they cannot send records to a SIEM, add a bundle to a
 TAXII server or send anything anywhere else. That stays with `amass export`
@@ -1111,11 +1177,14 @@ docker compose run --rm export alerts -d example.com -to slack -apply
 With the stack, what alerts were sent is remembered in its `data`
 directory.
 
-A target list is written to standard output. Run it with `-T`, so that the
-summary on standard error stays out of the file:
+A target list, an Nmap file, a Burp scope and a ZAP context are written to
+standard output. Run them with `-T`, so that the summary on standard error
+stays out of the file:
 
 ```bash
 docker compose run --rm -T export targets -d example.com > names.txt
+docker compose run --rm -T export nmap -d example.com > example.xml
+docker compose run --rm -T export burp -d example.com > burp-scope.json
 ```
 
 Put the scope file in the stack's `config` directory, beside
