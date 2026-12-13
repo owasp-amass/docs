@@ -4,8 +4,8 @@
 holds and how that differs from your own inventory, as records another
 system reads, as one STIX bundle or as a SARIF log. It also tells a channel
 or a pager of what is new, keeps tickets, and writes what other tools are
-aimed with: target lists, Nmap XML, a Burp scope and a ZAP context. It
-only reads the
+aimed with: target lists, Nmap XML, a Burp scope, a ZAP context and an
+ATT&CK Navigator layer. It only reads the
 [Asset Database](../asset_db/index.md): nothing is collected, and nothing
 there is changed.
 
@@ -970,8 +970,8 @@ options:
 
 A path that is not absolute is beside the configuration file. This is not
 the configuration's `scope` section, which says what an enumeration may
-investigate. Only `amass export targets`, `nmap`, `burp` and `zap` read
-the scope file; the other exports are not changed by it.
+investigate. Only `amass export targets`, `nmap`, `burp`, `zap` and
+`navigator` read the scope file; the other exports are not changed by it.
 
 ### Nmap XML, for the tools that import it
 
@@ -1036,6 +1036,40 @@ Burp Suite project, a settings file to load from Burp's settings.
 These two files follow what each tool saves itself. They have not been
 loaded into Burp or ZAP by the Amass project's tests, so check the scope
 a tool shows after loading one.
+
+## An ATT&CK Navigator layer
+
+```bash
+amass export navigator -d example.com -o example-layer.json
+amass export navigator -org "Example Corporation" -scope scope.yaml
+```
+
+Every finding carries the MITRE ATT&CK techniques of the attack step that
+uses it. `amass export navigator` writes them as a layer for the
+[ATT&CK Navigator](https://mitre-attack.github.io/attack-navigator/): open
+the Navigator, choose to open an existing layer, and upload the file.
+
+- **A technique is there because of a finding.** The layer holds the
+  techniques that what Amass found opens up, and no others. Nothing was
+  attacked: it shows what an attacker could do, not what one did.
+- **The score is the most severe finding.** 4 is high, 3 medium, 2 low
+  and 1 info, and the colours run from yellow to red. The legend says
+  so.
+- **The comment says why.** Each kind of finding has a line with its
+  severity and how many assets it is about, the first ten named. People
+  are counted and never named.
+- **Entries name no tactic.** The Navigator shows each technique under
+  every tactic it belongs to in the version of ATT&CK it has loaded.
+  ATT&CK renames tactics and moves techniques between versions, and an
+  entry under a tactic its technique has left would not be shown.
+- **A retired technique is not shown.** If ATT&CK has withdrawn a
+  technique since Amass's rules were written, the Navigator leaves its
+  entry out.
+- **A scope applies to findings.** With `-scope`, a finding about a host
+  the scope does not allow is left out and counted. A finding about no
+  host, such as a count of people, is kept.
+
+The layer is written in layer format 4.5 for the enterprise matrix.
 
 ## Send the records to a SIEM
 
@@ -1145,7 +1179,8 @@ not whole, and it says so. There is no tool for `sarif`: `export_findings`
 gives an assistant the same findings. There is none for `alerts` or
 `tickets` either: telling people is yours to do. And there is none for
 `targets`, `nmap`, `burp` or `zap`: `export_inventory` gives an assistant
-the same assets.
+the same assets. Nor is there one for `navigator`: `export_findings`
+gives the techniques of each finding.
 
 The tools only read: they cannot send records to a SIEM, add a bundle to a
 TAXII server or send anything anywhere else. That stays with `amass export`
@@ -1177,14 +1212,15 @@ docker compose run --rm export alerts -d example.com -to slack -apply
 With the stack, what alerts were sent is remembered in its `data`
 directory.
 
-A target list, an Nmap file, a Burp scope and a ZAP context are written to
-standard output. Run them with `-T`, so that the summary on standard error
-stays out of the file:
+A target list, an Nmap file, a Burp scope, a ZAP context and a Navigator
+layer are written to standard output. Run them with `-T`, so that the
+summary on standard error stays out of the file:
 
 ```bash
 docker compose run --rm -T export targets -d example.com > names.txt
 docker compose run --rm -T export nmap -d example.com > example.xml
 docker compose run --rm -T export burp -d example.com > burp-scope.json
+docker compose run --rm -T export navigator -d example.com > layer.json
 ```
 
 Put the scope file in the stack's `config` directory, beside
