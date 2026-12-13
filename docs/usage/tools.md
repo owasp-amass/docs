@@ -17,6 +17,12 @@ a series of triples (subject–predicate–object) — the
 CISA KEV data that the [`vulns`](lenses/vulnerable.md) lens matches
 against. See **[Vulnerability data](vuln-update.md)**.
 
+## :material-graph-outline: Explorer links { #explorer-links }
+
+[`amass viz`](viz.md) prints a link that opens the graph explorer at a
+domain, an organization or any stored asset, from the Amass MCP HTTP server.
+See **[Explorer links](viz.md)**.
+
 ## :material-keyboard-tab: Shell completion { #completion }
 
 [`amass completion`](completion.md) completes subcommands, commands and

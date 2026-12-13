@@ -27,6 +27,7 @@ flowchart LR
 | [`lens`](lenses.md) | Read-only views of the Asset Database |
 | [`review`](review.md) | Apply and undo the changes lenses propose |
 | [`assoc`](assoc.md) | Walk the database along a path of triples |
+| [`viz`](viz.md) | Print a link that opens the graph explorer |
 | [`vuln-update`](vuln-update.md) | Refresh vulnerability data |
 | [`ai`](../ai/index.md) | Plain-language questions, MCP tools, model review |
 | [`engine`](../engine/index.md) | Run the collection engine as a service ([how it works](../engine/index.md)) |
