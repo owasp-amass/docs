@@ -68,6 +68,15 @@ proposals awaiting your decision, a time view of what is new, and its
 also links the drawing as files for Gephi, Cytoscape, yEd, Graphviz and
 NetworkX, and the explorer exports whatever it shows in the same formats.
 
+The explorer has three colour schemes, the same in 2D and 3D: **Control
+room** (deep navy), **Graphite** (charcoal) and **Studio light**. **Auto**,
+the default, follows your computer: Control room when it is dark, Studio
+light when it is light. In 3D, assets are glossy shapes by type, the focus
+and the selection glow and are named, and a relation lights up as the
+pointer nears it, so a click near the line takes it. **⟳** (or **t**) turns
+the 3D drawing slowly while you are not moving it. The command line gives
+the same link: `amass viz -d example.com`.
+
 When your assistant is connected as the operator, the explorer's Review
 section also decides the proposals: click one, on the drawing or in its
 list, read it in full and approve or reject it, or tick several and decide
