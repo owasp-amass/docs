@@ -2,10 +2,10 @@
 
 `amass export` writes what Amass found, what changed, what the subject
 holds and how that differs from your own inventory, as records another
-system reads, as one STIX bundle or as a SARIF log, and tells a channel or
-a pager of what is new. Apart from that telling, it only reads the
-[Asset Database](../asset_db/index.md): nothing is collected and nothing is
-changed.
+system reads, as one STIX bundle or as a SARIF log. It also tells a channel
+or a pager of what is new, and keeps tickets. It only reads the
+[Asset Database](../asset_db/index.md): nothing is collected, and nothing
+there is changed.
 
 ## Findings, for a SIEM
 
@@ -342,6 +342,7 @@ stored as `ServiceNow apikey` in their place.
 | `name_class` | The class a host name is created in | `cmdb_ci_dns_name` |
 | `address_class` | The class an address is created in | `cmdb_ci_ip_address` |
 | `network_class` | The class a network is created in | `cmdb_ci_ip_network` |
+| `ticket_table` | The table [tickets](#tickets-in-servicenow) are kept in | `incident` |
 
 Set a class to `none` to leave that kind out.
 
@@ -747,6 +748,106 @@ How it avoids repeats, and what else to know:
 - **What was collected cannot write markup.** Text from the systems Amass
   observed is escaped, so it cannot mention a channel or make a link.
 
+## Tickets, in Jira or ServiceNow
+
+```bash
+amass export tickets -org "Example Corp" -to jira
+amass export tickets -org "Example Corp" -to jira -apply
+```
+
+`tickets` keeps one ticket for each kind of finding, and one for each
+known vulnerability, listing the assets it affects. The first command
+above only prints what it would do. The second does it: it creates the
+tickets that are missing, and adds a comment to a ticket whose affected
+assets changed.
+
+It never edits a ticket, moves it or closes it. What a person wrote in a
+ticket, and what state they gave it, stay theirs.
+
+| Flag | Meaning |
+|---|---|
+| `-d <domain>` or `-org <name>` | The subject whose findings get tickets |
+| `-to <system>` | `jira` or `servicenow` |
+| `-apply` | Create and comment. Without it, what would be done is printed |
+| `-min-severity <severity>` | The least severe finding ticketed: `high` (when not given), `medium`, `low` or `info` |
+| `-vuln-data <file>` | The vulnerability data the vulnerable-software findings use |
+| `-max-assets`, `-max-reads`, `-timeout` | Limits, as for a lens |
+
+A ticket says what was found and for whom, its severity, the attack step
+that uses it, the fix, and the affected assets. Software is listed with
+where it runs. A finding about a person is counted, never named.
+
+### Tickets in Jira
+
+```yaml
+options:
+  export:
+    jira:
+      url: "https://example.atlassian.net"
+      project: "SEC"
+      issue_type: "Task"
+```
+
+```bash
+read -rs V && printf '%s' "$V" | \
+  amass secrets set -set export Jira username
+read -rs V && printf '%s' "$V" | \
+  amass secrets set -set export Jira apikey
+```
+
+`project` is the project's key. `issue_type` is `Task` when not given. The
+credentials are the Atlassian account's email address, stored as `username`,
+and an API token of that account, stored as `apikey`. This is Jira Cloud;
+Jira Data Center is not covered.
+
+Each issue carries two labels: `amass`, and a key that is the ticket's
+own. Amass finds a ticket by that key, so removing the label makes it
+create the ticket again.
+
+### Tickets in ServiceNow
+
+Tickets use the instance and the credentials already set for
+[ServiceNow](#servicenow), and one more setting:
+
+```yaml
+options:
+  export:
+    servicenow:
+      url: "https://example.service-now.com"
+      ticket_table: "incident"
+```
+
+```bash
+amass export tickets -org "Example Corp" -to servicenow -apply
+```
+
+`ticket_table` is `incident` when not given. Each record carries the
+ticket's key as its correlation ID, which is how Amass finds it again, and
+changes are added as work notes. With `amass export tickets`,
+`-to servicenow` means these tickets; with `amass export inventory` it
+means the CMDB.
+
+### What to know about tickets
+
+- **One ticket for a kind of finding.** Twenty hosts with remote access
+  open are one ticket that lists twenty hosts, not twenty tickets.
+- **A change is a comment.** When the affected assets change, the ticket
+  gets a comment with the list as it is now. The description is left as
+  it was written.
+- **Gone is a comment too.** When Amass no longer reports a ticket's
+  findings, it says so once in a comment, and leaves closing to you. When
+  a limit stops a lens early, nothing is taken to be gone.
+- **A closed ticket stays closed.** If Amass still reports what a closed
+  ticket is about, the command says so and does not reopen it or make
+  another.
+- **Fifty a run.** One run creates at most 50 tickets; the rest are
+  created by the next run.
+- **It asks the system first.** A ticket is created only when the system
+  has none with its key, so a second machine does not make it again. What
+  each ticket last said is remembered in `alerts.json`, as for
+  [alerts](#alerts-for-a-channel-or-a-pager); a preview reads the system
+  too, so it needs the credentials.
+
 ## Send the records to a SIEM
 
 `-to` sends the records to Splunk, Elastic or Microsoft Sentinel itself, with
@@ -852,8 +953,8 @@ many there are in all. `export_findings` gives the most severe first, and
 `service`, and counts what is held of every kind. `export_stix` takes
 `include` and `tlp` as the command does: a bundle it had to cut short is
 not whole, and it says so. There is no tool for `sarif`: `export_findings`
-gives an assistant the same findings. There is none for `alerts` either:
-telling people is yours to do.
+gives an assistant the same findings. There is none for `alerts` or
+`tickets` either: telling people is yours to do.
 
 The tools only read: they cannot send records to a SIEM, add a bundle to a
 TAXII server or send anything anywhere else. That stays with `amass export`
