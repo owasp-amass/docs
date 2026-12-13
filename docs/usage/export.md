@@ -347,6 +347,8 @@ stored as `ServiceNow apikey` in their place.
 | `address_class` | The class an address is created in | `cmdb_ci_ip_address` |
 | `network_class` | The class a network is created in | `cmdb_ci_ip_network` |
 | `ticket_table` | The table [tickets](#tickets-in-servicenow) are kept in | `incident` |
+| `ticket_close_state` | The state a ticket whose findings are gone is closed with | none: never closed |
+| `ticket_close_code` | The resolution code it is closed with | none |
 
 Set a class to `none` to leave that kind out.
 
@@ -770,8 +772,9 @@ above only prints what it would do. The second does it: it creates the
 tickets that are missing, and adds a comment to a ticket whose affected
 assets changed.
 
-It never edits a ticket, moves it or closes it. What a person wrote in a
-ticket, and what state they gave it, stay theirs.
+It never edits a ticket or moves it, and it closes one only when you ask
+for that: see [Closing tickets](#closing-tickets). What a person wrote in
+a ticket, and what state they gave it, stay theirs.
 
 | Flag | Meaning |
 |---|---|
@@ -852,6 +855,38 @@ changes are added as work notes. With `amass export tickets`,
 `-to servicenow` means these tickets; with `amass export inventory` it
 means the CMDB.
 
+### Closing tickets
+
+By default Amass never closes a ticket. To have it close a ticket whose
+findings are gone, name how the system closes one:
+
+```yaml
+options:
+  export:
+    jira:
+      close_transition: "Done"
+    servicenow:
+      ticket_close_state: "7"
+      ticket_close_code: "Resolved"
+```
+
+- **Jira:** `close_transition` is the transition that closes an issue,
+  matched by its name or by the status it goes to. Amass looks the
+  transition up first. An issue whose workflow does not offer it is left
+  as it was, and the command names the transitions it does offer. It
+  then comments and takes the transition. A workflow that asks for a
+  field on that transition, such as a resolution, refuses it, and the
+  command says what Jira answered.
+- **ServiceNow:** `ticket_close_state` is the value of the record's
+  `state` field that closes it: `7` is Closed and `6` is Resolved for an
+  incident. `ticket_close_code` is the resolution code, when the instance
+  asks for one. The work note is also written as the resolution notes,
+  in the same change.
+
+A ticket made while closing is on says that Amass closes it when it no
+longer reports what it is about. A preview says which tickets it would
+close. A ticket that is closed already only gets the comment.
+
 ### What to know about tickets
 
 - **One ticket for a kind of finding.** Twenty hosts with remote access
@@ -860,8 +895,9 @@ means the CMDB.
   gets a comment with the list as it is now. The description is left as
   it was written.
 - **Gone is a comment too.** When Amass no longer reports a ticket's
-  findings, it says so once in a comment, and leaves closing to you. When
-  a limit stops a lens early, nothing is taken to be gone.
+  findings, it says so once in a comment, and leaves closing to you
+  unless you [asked it to close](#closing-tickets). When a limit stops a
+  lens early, nothing is taken to be gone.
 - **A closed ticket stays closed.** If Amass still reports what a closed
   ticket is about, the command says so and does not reopen it or make
   another.
