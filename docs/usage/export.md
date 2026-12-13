@@ -641,8 +641,8 @@ read -rs V && printf '%s' "$V" | \
 amass export sarif -org "Example Corp" -to defectdojo
 ```
 
-Each subject has a test of its own in the engagement, named
-`OWASP Amass: ` and the subject. The first export makes the test; each
+Each subject has a test of its own in the engagement, named for it:
+`OWASP Amass: Example Corp`. The first export makes the test; each
 later one is imported again into it, so DefectDojo updates the findings it
 has and adds the new ones. What is printed is the test and what the import
 changed.
