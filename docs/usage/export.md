@@ -4,8 +4,9 @@
 holds and how that differs from your own inventory, as records another
 system reads, as one STIX bundle or as a SARIF log. It also tells a channel
 or a pager of what is new, keeps tickets, and writes what other tools are
-aimed with: target lists, Nmap XML, a Burp scope, a ZAP context, an
-ATT&CK Navigator layer and a BloodHound graph, and the findings for a
+aimed with: target lists, Nmap XML, a Burp scope, a ZAP context,
+wordlists, an ATT&CK Navigator layer and a BloodHound graph, and the
+findings for a
 pentest report in SysReptor or Faraday. It only reads the
 [Asset Database](../asset_db/index.md): nothing is collected, and nothing
 there is changed.
@@ -1039,6 +1040,35 @@ These two files follow what each tool saves itself. They have not been
 loaded into Burp or ZAP by the Amass project's tests, so check the scope
 a tool shows after loading one.
 
+### Wordlists, for the tools that guess
+
+```bash
+amass export wordlist -d example.com -o labels.txt
+amass export wordlist -d example.com -include paths -o paths.txt
+```
+
+`amass export wordlist` writes the words a subject already uses, a word
+to a line, the most used first. Give them to a tool that guesses names
+or pages, alone or with a general wordlist of your own.
+
+| `-include` | The words                                      | For        |
+|------------|------------------------------------------------|------------|
+| `labels`   | The labels of its names before its domains: `vpn`, `dev`, `portal` | Guessing more names |
+| `paths`    | The segments of the paths of its web addresses: `admin`, `api`, `v2` | Guessing more pages |
+
+- **Labels are the default.** `-include labels,paths` writes both, the
+  labels first.
+- **Only the subject's own words are written.** Nothing is added or
+  combined: a word appears once, however often it is used.
+- **What is not a word is left out:** a number alone, a long run of
+  hexadecimal digits such as an ID, a word with a space, and a word
+  longer than 64 characters.
+- **No word that may name a person is written.** A segment after
+  `/users/`, `/people/`, `/author/`, `/profile/`, `/team/` and the like,
+  or one that begins with `~` or holds an `@`, is left out and counted.
+- **A scope applies.** With `-scope`, a name or a web address the scope
+  does not allow gives no words.
+
 ## An ATT&CK Navigator layer
 
 ```bash
@@ -1416,6 +1446,7 @@ An assistant can also ask for what aims other tools at a subject:
 | `export_navigator`  | The ATT&CK Navigator layer                      |
 | `export_bloodhound` | The BloodHound graph                            |
 | `export_report`     | The findings for a report tool; `tool` is `sysreptor` or `faraday` |
+| `export_wordlist`   | A wordlist; `include` is `labels`, `paths` or both |
 
 Each answers with a short summary and then the file, exactly as the
 command of the same name writes it. `export_targets` and
@@ -1476,6 +1507,7 @@ docker compose run --rm -T export nmap -d example.com > example.xml
 docker compose run --rm -T export burp -d example.com > burp-scope.json
 docker compose run --rm -T export navigator -d example.com > layer.json
 docker compose run --rm -T export bloodhound -d example.com > graph.json
+docker compose run --rm -T export wordlist -d example.com > labels.txt
 docker compose run --rm -T export sysreptor -d example.com > findings.json
 ```
 

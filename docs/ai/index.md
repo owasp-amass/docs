@@ -70,6 +70,8 @@ so an AI assistant can explore the Asset Database on your behalf:
 - `export_navigator` — give the findings as an ATT&CK Navigator layer.
 - `export_bloodhound` — give the assets and the findings as a graph
   BloodHound ingests.
+- `export_wordlist` — give the words a subject uses, the labels of its
+  names or the segments of its paths, as a wordlist.
 - `export_report` — give the findings as a pentest report tool takes
   them: for SysReptor, the file its command line reads; for Faraday, the
   CSV it imports.
