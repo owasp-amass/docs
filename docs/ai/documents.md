@@ -416,6 +416,18 @@ A shorter `ttl` refreshes documents more often; a longer one spends each
 enumeration on documents it hasn't collected yet. Each enumeration collects at
 most 250 documents per domain, and the next enumeration continues with the rest.
 
+An enumeration reads up to six documents at once. Set `document_reads` in
+`options:` to read from 1 to 16 at once:
+
+```yaml
+options:
+  document_reads: 10
+```
+
+Requests to one host are still spaced apart as `probe_pace_ms` sets (see
+[Enumeration](../usage/enum.md)), so a higher number makes a site with many
+documents faster to read without sending it a burst of requests.
+
 ## Who else sees the findings
 
 Findings quote the documents. By default, other models (the question model,
