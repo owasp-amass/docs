@@ -700,7 +700,7 @@ nothing twice.
 | Flag | Meaning |
 |---|---|
 | `-d <domain>` or `-org <name>` | The subject whose findings are sent |
-| `-to <destination>` | `slack`, `teams` or `pagerduty` |
+| `-to <destination>` | `slack`, `teams` or `pagerduty`, or several separated by commas |
 | `-apply` | Send. Without it, what would be sent is printed and nothing is sent |
 | `-min-severity <severity>` | The least severe finding sent: `high` (when not given), `medium`, `low` or `info` |
 | `-vuln-data <file>` | The vulnerability data the vulnerable-software findings use |
@@ -746,6 +746,11 @@ How it avoids repeats, and what else to know:
 - **What is gone is forgotten.** A finding that was sent and is no longer
   reported is dropped from the memory, so it is sent again if it comes
   back. When a limit stops a lens early, nothing is taken to be gone.
+- **Several destinations at once.** `-to slack,pagerduty` tells each of
+  them. Each is told only what it was not told before, and remembered on
+  its own, so a destination added later is sent everything once. When
+  one fails, the others are still told, and the command names the one
+  that failed.
 - **Teams needs a Workflows webhook.** The older connector webhooks, which
   Microsoft has retired, took another format.
 - **No people.** A finding about a person says how many, never who.
@@ -926,13 +931,14 @@ out:
 Every key is optional, though a file that says nothing is refused. An
 entry of `in` or `out` is one of these:
 
-| Entry           | What it covers                                        |
-|-----------------|-------------------------------------------------------|
-| `example.com`   | That one name, and no name under it                   |
-| `*.example.com` | Every name under it, and not `example.com` itself     |
-| `192.0.2.10`    | One address, IPv4 or IPv6                             |
-| `192.0.2.0/24`  | A network                                             |
-| `AS64496`       | The addresses and networks that system announces      |
+| Entry                   | What it covers                                          |
+|-------------------------|---------------------------------------------------------|
+| `example.com`           | That one name, and no name under it                     |
+| `*.example.com`         | Every name under it, and not `example.com` itself       |
+| `192.0.2.10`            | One address, IPv4 or IPv6                               |
+| `192.0.2.10-192.0.2.20` | The addresses from the first to the last, both included |
+| `192.0.2.0/24`          | A network                                               |
+| `AS64496`               | The addresses and networks that system announces        |
 
 - **Out always wins.** A name an `out` entry names is left out, and so is
   a name that points at an address an `out` entry covers, whatever `in`
