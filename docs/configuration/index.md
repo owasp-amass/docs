@@ -251,11 +251,11 @@ the Asset Database's encrypted store. See
   [Credential sets](data_sources.md#credential-sets).
 - `export` (object): the systems `amass export` sends records to and reads
   inventories from, each under its name: `splunk`, `elastic`, `sentinel`,
-  `taxii`, `defectdojo`, `netbox`, `servicenow` and `jira-assets`. A system
-  is used only when a command names it with `-to` or `-from`. No token, key
-  or password is set here; a setting named like one is refused. The default
-  configuration file carries a commented example of each. See
-  [Exports](../usage/export.md).
+  `taxii`, `defectdojo`, `pagerduty`, `netbox`, `servicenow` and
+  `jira-assets`. A system is used only when a command names it with `-to`
+  or `-from`. No token, key or password is set here; a setting named like
+  one is refused. The default configuration file carries a commented
+  example of each. See [Exports](../usage/export.md).
 - `ai` (object): Optional model settings for `amass ai` and the MCP server;
   enumeration needs no model, and nothing here turns AI on by itself. See
   [`options.ai`](#optionsai) below.

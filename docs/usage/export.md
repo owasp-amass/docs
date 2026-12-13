@@ -2,7 +2,8 @@
 
 `amass export` writes what Amass found, what changed, what the subject
 holds and how that differs from your own inventory, as records another
-system reads, as one STIX bundle or as a SARIF log. It only reads the
+system reads, as one STIX bundle or as a SARIF log, and tells a channel or
+a pager of what is new. Apart from that telling, it only reads the
 [Asset Database](../asset_db/index.md): nothing is collected and nothing is
 changed.
 
@@ -673,6 +674,79 @@ Things to know:
 - **A CVE is a vulnerability ID.** A result whose rule is a CVE gets that
   CVE as its vulnerability ID in DefectDojo.
 
+## Alerts, for a channel or a pager
+
+```bash
+amass export alerts -org "Example Corp" -to slack
+amass export alerts -org "Example Corp" -to slack -apply
+```
+
+`alerts` tells people of the findings they have not been told of before.
+The first command above only prints what it would send. The second sends
+it. Run it after each enumeration and a channel hears of what is new and
+nothing twice.
+
+| Destination | What is sent |
+|---|---|
+| `slack` | A message listing the new findings, through an incoming webhook |
+| `teams` | A card listing the new findings, through a Workflows webhook |
+| `pagerduty` | One event for each new finding, which PagerDuty turns into an alert |
+
+| Flag | Meaning |
+|---|---|
+| `-d <domain>` or `-org <name>` | The subject whose findings are sent |
+| `-to <destination>` | `slack`, `teams` or `pagerduty` |
+| `-apply` | Send. Without it, what would be sent is printed and nothing is sent |
+| `-min-severity <severity>` | The least severe finding sent: `high` (when not given), `medium`, `low` or `info` |
+| `-vuln-data <file>` | The vulnerability data the vulnerable-software findings use |
+| `-max-assets`, `-max-reads`, `-timeout` | Limits, as for a lens |
+
+Store the destination's secret before the first `-apply`:
+
+```bash
+read -rs V && printf '%s' "$V" | \
+  amass secrets set -set export Slack secret
+```
+
+| Destination | Its secret |
+|---|---|
+| `slack` | `Slack secret`: the incoming webhook's address |
+| `teams` | `Teams secret`: the Workflows webhook's address |
+| `pagerduty` | `PagerDuty apikey`: the integration's routing key (Events API v2) |
+
+A webhook's address lets anyone who has it post to the channel, so it is
+stored as a secret and never written in the configuration file. Slack and
+Teams have no settings at all. PagerDuty has two, both optional:
+
+```yaml
+options:
+  export:
+    pagerduty:
+      url: "https://events.eu.pagerduty.com/v2/enqueue"
+      resolve: "true"
+```
+
+`url` is for an account outside the US region. `resolve` lets a finding
+that is gone resolve its alert; without it nothing is ever resolved.
+
+How it avoids repeats, and what else to know:
+
+- **It remembers what it sent.** What each destination was told about
+  each subject is kept in `alerts.json`, beside the review journal in the
+  output directory. Only you can read it, and it holds fingerprints, not
+  findings. Delete it and everything is sent once more.
+- **A hundred a run.** One run sends at most 100 findings, so a first run
+  against a large subject does not flood a channel. The rest go with the
+  next run, and the command says how many wait.
+- **What is gone is forgotten.** A finding that was sent and is no longer
+  reported is dropped from the memory, so it is sent again if it comes
+  back. When a limit stops a lens early, nothing is taken to be gone.
+- **Teams needs a Workflows webhook.** The older connector webhooks, which
+  Microsoft has retired, took another format.
+- **No people.** A finding about a person says how many, never who.
+- **What was collected cannot write markup.** Text from the systems Amass
+  observed is escaped, so it cannot mention a channel or make a link.
+
 ## Send the records to a SIEM
 
 `-to` sends the records to Splunk, Elastic or Microsoft Sentinel itself, with
@@ -778,7 +852,8 @@ many there are in all. `export_findings` gives the most severe first, and
 `service`, and counts what is held of every kind. `export_stix` takes
 `include` and `tlp` as the command does: a bundle it had to cut short is
 not whole, and it says so. There is no tool for `sarif`: `export_findings`
-gives an assistant the same findings.
+gives an assistant the same findings. There is none for `alerts` either:
+telling people is yours to do.
 
 The tools only read: they cannot send records to a SIEM, add a bundle to a
 TAXII server or send anything anywhere else. That stays with `amass export`
@@ -803,7 +878,12 @@ docker compose run --rm export stix -d example.com > example.json
 docker compose run --rm -T secrets set -set export TAXII apikey < taxii.token
 docker compose run --rm export stix -d example.com -to taxii
 docker compose run --rm export sarif -d example.com > example.sarif
+docker compose run --rm -T secrets set -set export Slack secret < slack.hook
+docker compose run --rm export alerts -d example.com -to slack -apply
 ```
+
+With the stack, what alerts were sent is remembered in its `data`
+directory.
 
 For `reconcile`, put the inventory file in the stack's `data` directory,
 which the service reads as `/amass-data`:
