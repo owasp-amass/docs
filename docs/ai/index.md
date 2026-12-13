@@ -70,6 +70,9 @@ so an AI assistant can explore the Asset Database on your behalf:
 - `export_navigator` — give the findings as an ATT&CK Navigator layer.
 - `export_bloodhound` — give the assets and the findings as a graph
   BloodHound ingests.
+- `export_report` — give the findings as a pentest report tool takes
+  them, one for each kind of finding: for SysReptor, the file its command
+  line reads.
 
 What these tools return was written by whoever runs the systems Amass
 observed: page text, titles, headers, banners, DNS records. The server tells

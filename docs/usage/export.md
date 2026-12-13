@@ -5,7 +5,8 @@ holds and how that differs from your own inventory, as records another
 system reads, as one STIX bundle or as a SARIF log. It also tells a channel
 or a pager of what is new, keeps tickets, and writes what other tools are
 aimed with: target lists, Nmap XML, a Burp scope, a ZAP context, an
-ATT&CK Navigator layer and a BloodHound graph. It only reads the
+ATT&CK Navigator layer and a BloodHound graph, and the findings for a
+pentest report in SysReptor. It only reads the
 [Asset Database](../asset_db/index.md): nothing is collected, and nothing
 there is changed.
 
@@ -1136,6 +1137,90 @@ A sample of what the command writes validates against the schemas in
 BloodHound's own source. It has not been uploaded to a BloodHound by the
 Amass project's tests, so look at what arrives after your first upload.
 
+## Findings, for a pentest report
+
+```bash
+amass export sysreptor -d example.com -o findings.json
+amass export sysreptor -d example.com -min-severity medium
+amass export sysreptor -d example.com -to sysreptor
+amass export sysreptor -d example.com -to sysreptor -apply
+```
+
+`amass export sysreptor` writes the findings as
+[SysReptor](https://docs.sysreptor.com/) takes them. A report says a
+problem once, so there is one finding for each kind of finding and each
+known vulnerability, listing every asset it affects, and not one for each
+asset.
+
+| Field                 | What Amass writes                             |
+|-----------------------|-----------------------------------------------|
+| `title`               | What was found; a vulnerability's ID comes first |
+| `severity`            | `high`, `medium`, `low` or `info`             |
+| `summary`             | The subject, that it was seen from outside and not tested, and how many assets |
+| `description`         | The detail, the attack step, the ATT&CK tactic and techniques, and the finding's key |
+| `recommendation`      | The fix                                       |
+| `affected_components` | The assets, up to 200 by name                 |
+| `references`          | The CVE's record and the ATT&CK techniques    |
+
+- **Every finding is written** unless `-min-severity` leaves out the less
+  severe.
+- **No CVSS vector is written.** Amass has none and does not make one up.
+  A SysReptor design that rates findings by CVSS shows these as
+  informational until a tester scores them; a design that rates by
+  severity shows the severity above.
+- **The severity is not a measured risk.** It is how likely the attack
+  rules rate an attacker to use the finding. Nothing was tested.
+- **A scope applies.** With `-scope`, a finding about a host the scope
+  does not allow is left out and counted.
+- **People are counted, never named.**
+
+The file is the list SysReptor's own command line reads:
+
+```bash
+amass export sysreptor -d example.com | reptor finding
+```
+
+### Add the findings to a SysReptor project
+
+`-to sysreptor` adds the findings to a project itself. Say where
+SysReptor is and which project, in the
+[configuration file](../configuration/index.md). The project's ID is the
+last part of the project's address in SysReptor.
+
+```yaml
+options:
+  export:
+    sysreptor:
+      url: "https://sysreptor.example.com"
+      project: "00000000-0000-0000-0000-000000000000"
+```
+
+```bash
+read -rs V && printf '%s' "$V" | \
+  amass secrets set -set export SysReptor apikey
+amass export sysreptor -d example.com -to sysreptor
+amass export sysreptor -d example.com -to sysreptor -apply
+```
+
+The secret is an API token of a user who is a member of the project.
+
+- **Without `-apply` nothing is added.** The run reads the project and
+  prints what it would add.
+- **It only adds.** A finding the project already holds is left as it
+  is, whatever a tester made of it. Nothing is updated, moved or deleted.
+- **A finding is known by its key.** The last line of its description is
+  `Amass key: amass-...`. Keep that line: a finding without it is added
+  again by the next run.
+- **When what is affected changes, you are told.** If a finding in the
+  project lists other affected components than Amass reports now, the
+  run says so and changes nothing. Update the finding yourself.
+- **A field the design lacks is dropped.** SysReptor keeps the fields the
+  project's design has.
+
+What is written follows the fields of SysReptor's command line and API.
+It has not been loaded into a SysReptor by the Amass project's tests, so
+look at the first findings you add.
+
 ## Send the records to a SIEM
 
 `-to` sends the records to Splunk, Elastic or Microsoft Sentinel itself, with
@@ -1251,12 +1336,15 @@ An assistant can also ask for what aims other tools at a subject:
 | `export_targets`    | A target list, or with `format` an Nmap XML file, a Burp scope or a ZAP context |
 | `export_navigator`  | The ATT&CK Navigator layer                      |
 | `export_bloodhound` | The BloodHound graph                            |
+| `export_report`     | The findings for a report tool; `tool` is `sysreptor` |
 
 Each answers with a short summary and then the file, exactly as the
 command of the same name writes it. `export_targets` and
 `export_bloodhound` take `include`, `own` and `since_days` as the
 commands take `-include`, `-own` and `-since`; `any_age` keeps every
-service, as `-since all` does.
+service, as `-since all` does. `export_report` takes `min_severity`. It
+gives the file only: adding findings to a SysReptor project stays with
+you and `-to sysreptor -apply`.
 
 - **The scope file holds these tools too.** They are held to the scope
   file named in the configuration, as the commands are, and an
@@ -1309,6 +1397,15 @@ docker compose run --rm -T export nmap -d example.com > example.xml
 docker compose run --rm -T export burp -d example.com > burp-scope.json
 docker compose run --rm -T export navigator -d example.com > layer.json
 docker compose run --rm -T export bloodhound -d example.com > graph.json
+docker compose run --rm -T export sysreptor -d example.com > findings.json
+```
+
+Findings are added to a SysReptor project once `sysreptor` is in
+`config/config.yaml` and its token is stored:
+
+```bash
+docker compose run --rm -T secrets set -set export SysReptor apikey < sr.token
+docker compose run --rm export sysreptor -d example.com -to sysreptor -apply
 ```
 
 Put the scope file in the stack's `config` directory, beside

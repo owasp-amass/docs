@@ -251,11 +251,12 @@ the Asset Database's encrypted store. See
   [Credential sets](data_sources.md#credential-sets).
 - `export` (object): the systems `amass export` sends records to and reads
   inventories from, each under its name: `splunk`, `elastic`, `sentinel`,
-  `taxii`, `defectdojo`, `pagerduty`, `jira`, `netbox`, `servicenow` and
-  `jira-assets`. A system is used only when a command names it with `-to`
-  or `-from`. No token, key or password is set here; a setting named like
-  one is refused. The default configuration file carries a commented
-  example of each. See [Exports](../usage/export.md). One setting there is
+  `taxii`, `defectdojo`, `pagerduty`, `jira`, `sysreptor`, `netbox`,
+  `servicenow` and `jira-assets`. A system is used only when a command
+  names it with `-to` or `-from`. No token, key or password is set here;
+  a setting named like one is refused. The default configuration file
+  carries a commented example of each. See
+  [Exports](../usage/export.md). One setting there is
   not a system: `scope` is the path of the engagement's scope file, which
   holds the exports that aim other tools, such as `amass export targets`
   and `amass export nmap`, to what a test may touch. See
