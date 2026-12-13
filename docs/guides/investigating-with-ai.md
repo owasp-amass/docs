@@ -98,7 +98,7 @@ scope") and the assistant uses `export_targets`: a target list, an Nmap
 XML file, a Burp scope or a ZAP context. `export_navigator` gives the
 findings as an ATT&CK Navigator layer, `export_bloodhound` the assets
 and findings as a BloodHound graph, and `export_report` the findings for
-a pentest report in SysReptor. All of them are held to the
+a pentest report in SysReptor or Faraday. All of them are held to the
 [engagement's scope file](../usage/export.md#the-engagements-scope-file)
 when you have configured one, and say so when you have not.
 

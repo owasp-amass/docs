@@ -6,7 +6,7 @@ system reads, as one STIX bundle or as a SARIF log. It also tells a channel
 or a pager of what is new, keeps tickets, and writes what other tools are
 aimed with: target lists, Nmap XML, a Burp scope, a ZAP context, an
 ATT&CK Navigator layer and a BloodHound graph, and the findings for a
-pentest report in SysReptor. It only reads the
+pentest report in SysReptor or Faraday. It only reads the
 [Asset Database](../asset_db/index.md): nothing is collected, and nothing
 there is changed.
 
@@ -1221,6 +1221,85 @@ What is written follows the fields of SysReptor's command line and API.
 It has not been loaded into a SysReptor by the Amass project's tests, so
 look at the first findings you add.
 
+### A CSV for Faraday
+
+```bash
+amass export faraday -d example.com -o findings.csv
+amass export faraday -d example.com -min-severity medium
+```
+
+[Faraday](https://faradaysec.com/) keeps a vulnerability on the host or
+the service it is about. So `amass export faraday` writes a row for each
+finding, on its host, and not one for each kind of finding: Faraday
+groups vulnerabilities of the same name itself. Import the file where you
+add vulnerabilities in Faraday.
+
+| Column                            | What Amass writes                  |
+|-----------------------------------|------------------------------------|
+| `target`, `hostnames`             | The host, as the finding names it: a name or an address |
+| `port`, `protocol`, `service_name` | The service, when the finding is about one; its name is `unknown` |
+| `name`                            | What was found; a vulnerability's ID comes first |
+| `desc`                            | The detail, the attack step, the ATT&CK tactic and techniques, and that it was not tested |
+| `severity`                        | `high`, `med`, `low` or `info`     |
+| `resolution`                      | The fix                            |
+| `refs`, `cve`                     | The CVE and its record, and the ATT&CK techniques |
+| `external_id`                     | The finding's ID in Amass, the same in every export |
+| `status`, `confirmed`, `tags`     | `open`, `False` and `amass`        |
+
+- **A finding about no host is left out and counted.** Faraday has no
+  place for one, such as a count of people. The SysReptor file and
+  `amass export findings` carry those.
+- **Nothing is marked confirmed, and no CVSS score is written.** Amass
+  tests nothing and has no score.
+- **`-min-severity` and `-scope` apply**, as for SysReptor.
+- **People are counted, never named.**
+
+Faraday's own importer reads a sample of this file into exactly the
+hosts, services and vulnerabilities that `-to faraday` sends. No Faraday
+server took part in the Amass project's tests, so look at the first
+import.
+
+### Send the findings to a Faraday workspace
+
+`-to faraday` sends the same hosts, services and vulnerabilities to a
+workspace over Faraday's API, as Faraday's own command line does. Say
+where Faraday is and which workspace, in the
+[configuration file](../configuration/index.md):
+
+```yaml
+options:
+  export:
+    faraday:
+      url: "https://faraday.example.com"
+      workspace: "q1_external"
+```
+
+```bash
+read -r V && printf '%s' "$V" | \
+  amass secrets set -set export Faraday username
+read -rs V && printf '%s' "$V" | \
+  amass secrets set -set export Faraday password
+amass export faraday -d example.com -to faraday
+amass export faraday -d example.com -to faraday -apply
+```
+
+- **Without `-apply` nothing is sent.** The run signs in, checks that
+  the workspace is there, and prints what it would send.
+- **Faraday takes it as an import**, as it takes any tool's report. It
+  creates the hosts, services and vulnerabilities it does not hold.
+- **A vulnerability it already holds is kept**, with what an import
+  always does to one: its last detection is refreshed, one that was
+  closed is opened again unless it is marked a false positive, and its
+  custom fields are replaced. Nothing is closed and nothing is deleted.
+- **Faraday knows a vulnerability by its name, its description and its
+  host or service.** If you change the name or the description in
+  Faraday, the next run creates it again.
+- **The import runs in the background.** The run prints the number
+  Faraday gave it, not what it created.
+- **The account signs in with a user name and a password.** Faraday's
+  API has no long-lived key, so both are stored, encrypted, as secrets.
+  An account that needs a second factor cannot be used.
+
 ## Send the records to a SIEM
 
 `-to` sends the records to Splunk, Elastic or Microsoft Sentinel itself, with
@@ -1336,15 +1415,15 @@ An assistant can also ask for what aims other tools at a subject:
 | `export_targets`    | A target list, or with `format` an Nmap XML file, a Burp scope or a ZAP context |
 | `export_navigator`  | The ATT&CK Navigator layer                      |
 | `export_bloodhound` | The BloodHound graph                            |
-| `export_report`     | The findings for a report tool; `tool` is `sysreptor` |
+| `export_report`     | The findings for a report tool; `tool` is `sysreptor` or `faraday` |
 
 Each answers with a short summary and then the file, exactly as the
 command of the same name writes it. `export_targets` and
 `export_bloodhound` take `include`, `own` and `since_days` as the
 commands take `-include`, `-own` and `-since`; `any_age` keeps every
 service, as `-since all` does. `export_report` takes `min_severity`. It
-gives the file only: adding findings to a SysReptor project stays with
-you and `-to sysreptor -apply`.
+gives the file only: giving findings to SysReptor or Faraday stays with
+you, `-to` and `-apply`.
 
 - **The scope file holds these tools too.** They are held to the scope
   file named in the configuration, as the commands are, and an
@@ -1406,6 +1485,16 @@ Findings are added to a SysReptor project once `sysreptor` is in
 ```bash
 docker compose run --rm -T secrets set -set export SysReptor apikey < sr.token
 docker compose run --rm export sysreptor -d example.com -to sysreptor -apply
+```
+
+For Faraday, write the CSV, or send it once `faraday` is in
+`config/config.yaml` and its account is stored:
+
+```bash
+docker compose run --rm -T export faraday -d example.com > findings.csv
+docker compose run --rm -T secrets set -set export Faraday username < fd.user
+docker compose run --rm -T secrets set -set export Faraday password < fd.pass
+docker compose run --rm export faraday -d example.com -to faraday -apply
 ```
 
 Put the scope file in the stack's `config` directory, beside
