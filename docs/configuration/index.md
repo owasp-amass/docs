@@ -255,7 +255,10 @@ the Asset Database's encrypted store. See
   `jira-assets`. A system is used only when a command names it with `-to`
   or `-from`. No token, key or password is set here; a setting named like
   one is refused. The default configuration file carries a commented
-  example of each. See [Exports](../usage/export.md).
+  example of each. See [Exports](../usage/export.md). One setting there is
+  not a system: `scope` is the path of the engagement's scope file, which
+  holds `amass export targets` to what a test may touch. See
+  [The engagement's scope file](../usage/export.md#the-engagements-scope-file).
 - `ai` (object): Optional model settings for `amass ai` and the MCP server;
   enumeration needs no model, and nothing here turns AI on by itself. See
   [`options.ai`](#optionsai) below.

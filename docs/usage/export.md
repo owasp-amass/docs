@@ -3,7 +3,8 @@
 `amass export` writes what Amass found, what changed, what the subject
 holds and how that differs from your own inventory, as records another
 system reads, as one STIX bundle or as a SARIF log. It also tells a channel
-or a pager of what is new, and keeps tickets. It only reads the
+or a pager of what is new, keeps tickets, and writes the target lists other
+tools are aimed with. It only reads the
 [Asset Database](../asset_db/index.md): nothing is collected, and nothing
 there is changed.
 
@@ -848,6 +849,129 @@ means the CMDB.
   [alerts](#alerts-for-a-channel-or-a-pager); a preview reads the system
   too, so it needs the credentials.
 
+## Target lists, for other tools
+
+```bash
+amass export targets -d example.com > names.txt
+amass export targets -d example.com -include addresses,networks -o hosts.txt
+amass export targets -org "Example Corporation" -include services -since 7d
+```
+
+`amass export targets` writes what the subject holds as plain text, one
+target to a line, so that a scanner, a web testing tool or a script reads
+it as it is. It writes names unless `-include` asks for something else:
+
+| `-include`  | A line                          | What is listed                |
+|-------------|---------------------------------|-------------------------------|
+| `names`     | `www.example.com`               | The subject's host names      |
+| `addresses` | `192.0.2.10`                    | Its addresses, see below      |
+| `networks`  | `192.0.2.0/24`                  | Its networks                  |
+| `urls`      | `https://www.example.com/login` | Its web addresses             |
+| `services`  | `www.example.com:443`           | Its TCP services, `host:port` |
+
+Several kinds are separated by commas and written in the order you name
+them, each sorted. A list never holds a person, a mail address or an
+account.
+
+- **Addresses include a provider's.** A name often points at an address
+  the subject does not hold: a content delivery network's, a cloud
+  provider's, a shared host's. Those are listed with the subject's own.
+  `-own` leaves them out, so that the list holds only addresses the
+  subject holds.
+- **Services are recent ones.** A service is listed when it was last seen
+  in the past 30 days. `-since` changes that (`7d`, `72h`, a date), and
+  `-since all` lists every service stored. A service that is not TCP is
+  left out. A line says the port was open when Amass last saw it, not
+  that it is open now.
+- **What was written is said apart.** How many targets of each kind were
+  written, and how many were left out and why, go to standard error, so
+  that the list holds targets and nothing else.
+- **`-o` writes a file only you can read.** A target list says where an
+  organization can be reached.
+
+The command only reads the Asset Database and writes a list. It scans
+nothing and connects to nothing.
+
+!!! warning "A list is not permission"
+    Amass cannot know what you are allowed to test. Before you aim a tool
+    with a list, hold the list to what you were given permission for,
+    with a scope file.
+
+### The engagement's scope file
+
+A scope file says what a test may touch, what it may not, and between
+which dates. With `-scope`, a list holds only what the file allows:
+
+```bash
+amass export targets -d example.com -scope scope.yaml -include addresses
+```
+
+```yaml
+name: Q1 external test
+from: 2026-12-01
+until: 2026-12-19
+in:
+  - example.com
+  - "*.example.com"
+  - 192.0.2.0/24
+  - AS64496
+out:
+  - dev.example.com
+  - 192.0.2.128/25
+```
+
+Every key is optional, though a file that says nothing is refused. An
+entry of `in` or `out` is one of these:
+
+| Entry           | What it covers                                        |
+|-----------------|-------------------------------------------------------|
+| `example.com`   | That one name, and no name under it                   |
+| `*.example.com` | Every name under it, and not `example.com` itself     |
+| `192.0.2.10`    | One address, IPv4 or IPv6                             |
+| `192.0.2.0/24`  | A network                                             |
+| `AS64496`       | The addresses and networks that system announces      |
+
+- **Out always wins.** A name an `out` entry names is left out, and so is
+  a name that points at an address an `out` entry covers, whatever `in`
+  says. A network is left out when any part of it is out.
+- **In is exact.** When the file has `in` entries, a name is listed only
+  when one names it, and an address only when one covers it. A name that
+  is in does not bring the addresses it points at: a provider's address
+  is listed only when the file covers it, by address, network or
+  autonomous system.
+- **No `in` entries means everything else.** A file with only `out`
+  entries lists everything they do not cover.
+- **A web address and a service follow their host.** Each is listed when
+  its host name or address is.
+- **The dates are enforced.** `from` and `until` are dates, read as whole
+  days of the local time zone, or RFC 3339 times. Before `from` or after
+  `until`, the command writes nothing and says which date stopped it.
+- **A mistake is refused.** A key the file does not have, such as a
+  misspelled `out`, stops the command: it is never read as no list.
+
+With a scope, the summary on standard error names the engagement and
+counts what was left out:
+
+```text
+Targets for example.com: addresses 12
+Held to the scope of Q1 external test
+Left out: 3 out of scope, 9 not in the scope file
+```
+
+To hold every run to one file without naming it each time, name it in the
+configuration; `-scope` then names another file for one run:
+
+```yaml
+options:
+  export:
+    scope: "scope.yaml"
+```
+
+A path that is not absolute is beside the configuration file. This is not
+the configuration's `scope` section, which says what an enumeration may
+investigate. Only `amass export targets` reads the scope file; the other
+exports are not changed by it.
+
 ## Send the records to a SIEM
 
 `-to` sends the records to Splunk, Elastic or Microsoft Sentinel itself, with
@@ -954,7 +1078,8 @@ many there are in all. `export_findings` gives the most severe first, and
 `include` and `tlp` as the command does: a bundle it had to cut short is
 not whole, and it says so. There is no tool for `sarif`: `export_findings`
 gives an assistant the same findings. There is none for `alerts` or
-`tickets` either: telling people is yours to do.
+`tickets` either: telling people is yours to do. And there is none for
+`targets`: `export_inventory` gives an assistant the same assets.
 
 The tools only read: they cannot send records to a SIEM, add a bundle to a
 TAXII server or send anything anywhere else. That stays with `amass export`
@@ -985,6 +1110,17 @@ docker compose run --rm export alerts -d example.com -to slack -apply
 
 With the stack, what alerts were sent is remembered in its `data`
 directory.
+
+A target list is written to standard output. Run it with `-T`, so that the
+summary on standard error stays out of the file:
+
+```bash
+docker compose run --rm -T export targets -d example.com > names.txt
+```
+
+Put the scope file in the stack's `config` directory, beside
+`config.yaml`, and name it there as `scope: "scope.yaml"`, or for one run
+with `-scope /.config/amass/scope.yaml`.
 
 For `reconcile`, put the inventory file in the stack's `data` directory,
 which the service reads as `/amass-data`:
