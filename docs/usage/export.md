@@ -1529,6 +1529,14 @@ docker compose run --rm -T secrets set -set export Faraday password < fd.pass
 docker compose run --rm export faraday -d example.com -to faraday -apply
 ```
 
+The `export-files` service writes into the stack's `output` folder
+instead, for the tools on the same machine: `-o` names the file there.
+[Amass on Kali Linux](../guides/kali.md) shows it with Kali's tools:
+
+```bash
+docker compose run --rm export-files nmap -d example.com -o example.xml
+```
+
 Put the scope file in the stack's `config` directory, beside
 `config.yaml`, and name it there as `scope: "scope.yaml"`, or for one run
 with `-scope /.config/amass/scope.yaml`.

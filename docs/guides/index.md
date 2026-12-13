@@ -15,3 +15,6 @@ deeper. If you are looking for reference material instead, see
 - **[Organizations and corporate groups](organizations-and-groups.md)** —
   identify the company behind a domain, place it on the map, and roll up a
   corporate group's funding.
+- **[Amass on Kali Linux](kali.md)** — run Amass with Docker Compose on
+  Kali, write the exports into a folder, and hand each one to the Kali
+  tool that takes it.
