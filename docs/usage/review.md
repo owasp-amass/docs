@@ -124,7 +124,12 @@ the host, so it outlives the database.
   recorded, is merged into the one organization with facts of its own that
   has the name. It also proposes, for review, the parent of an organization
   that operates networks another organization registered, such as a cloud
-  provider whose ranges are registered to its parent company.
+  provider whose ranges are registered to its parent company. When the
+  networks are spread over several organizations that the registry's records
+  tie together by the same contacts, and none of them holds most of the
+  networks, nothing is proposed: the explorer shows that group on the
+  operator's details instead, since the records don't say which one is the
+  parent.
 - **`db identity`** proposes correcting a legal identity that contradicts
   the evidence. Approving removes what only an enrichment source recorded and
   clears the legal fields.
