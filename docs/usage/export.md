@@ -4,8 +4,8 @@
 holds and how that differs from your own inventory, as records another
 system reads, as one STIX bundle or as a SARIF log. It also tells a channel
 or a pager of what is new, keeps tickets, and writes what other tools are
-aimed with: target lists, Nmap XML, a Burp scope, a ZAP context and an
-ATT&CK Navigator layer. It only reads the
+aimed with: target lists, Nmap XML, a Burp scope, a ZAP context, an
+ATT&CK Navigator layer and a BloodHound graph. It only reads the
 [Asset Database](../asset_db/index.md): nothing is collected, and nothing
 there is changed.
 
@@ -970,8 +970,9 @@ options:
 
 A path that is not absolute is beside the configuration file. This is not
 the configuration's `scope` section, which says what an enumeration may
-investigate. Only `amass export targets`, `nmap`, `burp`, `zap` and
-`navigator` read the scope file; the other exports are not changed by it.
+investigate. Only `amass export targets`, `nmap`, `burp`, `zap`,
+`navigator` and `bloodhound` read the scope file; the other exports are
+not changed by it.
 
 ### Nmap XML, for the tools that import it
 
@@ -1070,6 +1071,70 @@ the Navigator, choose to open an existing layer, and upload the file.
   host, such as a count of people, is kept.
 
 The layer is written in layer format 4.5 for the enterprise matrix.
+
+## A BloodHound graph
+
+```bash
+amass export bloodhound -d example.com -o example-graph.json
+amass export bloodhound -d example.com -include assets -scope scope.yaml
+```
+
+BloodHound ingests graphs from sources other than Active Directory.
+`amass export bloodhound` writes the subject's outside as one: upload the
+file where you upload collected data.
+
+| Node                     | What it is                                  |
+|--------------------------|---------------------------------------------|
+| `Amass_Subject`          | The domain or organization asked about      |
+| `Amass_Name`             | A host name; `held` says whether it is its own |
+| `Amass_Address`          | An address; `held` says whether it is its own |
+| `Amass_Network`          | A network the subject holds                 |
+| `Amass_AutonomousSystem` | The system that announces a network or an address |
+| `Amass_Service`          | A TCP service, as `host:port`               |
+| `Amass_Finding`          | Something found, with its severity and fix  |
+
+| Edge                | From, to                                         |
+|---------------------|--------------------------------------------------|
+| `Amass_Holds`       | The subject, to what it holds                    |
+| `Amass_ResolvesTo`  | A name, to an address it points at               |
+| `Amass_InNetwork`   | An address, to the subject's network it is in    |
+| `Amass_AnnouncedBy` | A network or an address, to its autonomous system |
+| `Amass_Exposes`     | A name or an address, to a service on it         |
+| `Amass_Affects`     | A finding, to the service, host or subject it is about |
+
+- **It is a graph to search, not yet one to find paths in.** BloodHound
+  shows the nodes and answers Cypher queries about them, such as
+  `MATCH p=(:Amass_Finding)-[:Amass_Affects]->() RETURN p`. Its
+  pathfinding needs an extension definition installed first, which Amass
+  does not write yet.
+- **Every node carries the kind `Amass`.** BloodHound registers it as the
+  source of the data, so `MATCH (n:Amass) RETURN n` finds everything this
+  export gave it, and BloodHound's database management can remove it.
+- **`-include` narrows it.** `assets` leaves the findings out;
+  `findings` holds the findings and only the assets they are about. With
+  neither, the graph holds both.
+- **A provider's address is in the graph, marked.** An address a name
+  points at that the subject does not hold has `held` set to false and
+  no `Amass_Holds` edge. `-own` leaves such addresses out, and a finding
+  about one is then on the subject.
+- **A finding can bring another party's name.** A finding about a name
+  the subject does not hold, such as a look-alike domain, puts that name
+  in the graph with `held` set to false and no `Amass_Holds` edge. To
+  see only the subject's own, ask for `held` true:
+  `MATCH (n:Amass_Name) WHERE n.held = true RETURN n`.
+- **Services are recent ones**, as in a target list: seen in the past 30
+  days unless `-since` says otherwise.
+- **A scope applies to nodes and findings.** With `-scope`, a name, an
+  address, a network or a service the scope does not allow is no node,
+  and a finding about one is left out.
+- **Node IDs are hashes.** BloodHound allows no colon in an ID, and an
+  address or a service has them. The same asset has the same ID in
+  every export.
+- **No person is a node.** Findings about people carry a count.
+
+A sample of what the command writes validates against the schemas in
+BloodHound's own source. It has not been uploaded to a BloodHound by the
+Amass project's tests, so look at what arrives after your first upload.
 
 ## Send the records to a SIEM
 
@@ -1179,8 +1244,9 @@ not whole, and it says so. There is no tool for `sarif`: `export_findings`
 gives an assistant the same findings. There is none for `alerts` or
 `tickets` either: telling people is yours to do. And there is none for
 `targets`, `nmap`, `burp` or `zap`: `export_inventory` gives an assistant
-the same assets. Nor is there one for `navigator`: `export_findings`
-gives the techniques of each finding.
+the same assets. Nor is there one for `navigator` or `bloodhound`:
+`export_findings` gives the techniques of each finding, and
+`export_inventory` the assets.
 
 The tools only read: they cannot send records to a SIEM, add a bundle to a
 TAXII server or send anything anywhere else. That stays with `amass export`
@@ -1212,15 +1278,16 @@ docker compose run --rm export alerts -d example.com -to slack -apply
 With the stack, what alerts were sent is remembered in its `data`
 directory.
 
-A target list, an Nmap file, a Burp scope, a ZAP context and a Navigator
-layer are written to standard output. Run them with `-T`, so that the
-summary on standard error stays out of the file:
+A target list, an Nmap file, a Burp scope, a ZAP context, a Navigator
+layer and a BloodHound graph are written to standard output. Run them with
+`-T`, so that the summary on standard error stays out of the file:
 
 ```bash
 docker compose run --rm -T export targets -d example.com > names.txt
 docker compose run --rm -T export nmap -d example.com > example.xml
 docker compose run --rm -T export burp -d example.com > burp-scope.json
 docker compose run --rm -T export navigator -d example.com > layer.json
+docker compose run --rm -T export bloodhound -d example.com > graph.json
 ```
 
 Put the scope file in the stack's `config` directory, beside
