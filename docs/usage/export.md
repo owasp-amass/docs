@@ -132,7 +132,9 @@ inventory, a CMDB or an IPAM lists assets: by kind, and by what names it.
 
 Each record has `kind`, `asset`, the asset's type and ID in the Asset
 Database, the `addresses` a name points at, the `owner` the assets are
-attributed to, and when the asset was first stored and last seen. People,
+attributed to, and when the asset was first stored and last seen. A
+product has the `version`s Amass sees running, separated by commas, and
+a certificate when it `expires`. People,
 phone numbers and street addresses are never written. The schema is
 `amass.asset/1`.
 
@@ -162,9 +164,11 @@ A disagreement has a reason:
   the subject's assets to. Organizations are matched by name, so this one is
   marked `approximate`.
 - `version_differs`: the file gives a product's version, and it is none of
-  the versions Amass sees running. `1.24` and `1.24.0` are the same, and
-  so are `1.18.0` and `1.18.0-1ubuntu`. Software is matched by name, so
-  this one is marked `approximate`.
+  the versions Amass sees running: those of the releases it stored, and
+  those the services' headers and banners name. `1.24` and `1.24.0` are
+  the same, and so are `1.18.0` and `1.18.0-1ubuntu`. Several versions in
+  one cell are separated by commas. Software is matched by name, so this
+  one is marked `approximate`.
 - `expiry_differs`: the file gives a certificate's expiry, and it is more
   than a day and a half from the one Amass stored.
 
@@ -349,7 +353,7 @@ stored as `ServiceNow apikey` in their place.
 | Setting | Meaning | Default |
 |---|---|---|
 | `url` | The instance's address | none |
-| `tables` | The tables read, separated by commas | `cmdb_ci` |
+| `tables` | The tables read, separated by commas; add `cmdb_ci_spkg` and `cmdb_ci_certificate` to compare versions and expiry | `cmdb_ci` |
 | `source` | The discovery source items are sent under | `Amass` |
 | `name_class` | The class a host name is created in | `cmdb_ci_dns_name` |
 | `address_class` | The class an address is created in | `cmdb_ci_ip_address` |
@@ -426,6 +430,8 @@ options:
       address_attribute: "IP Address"
       status_attribute: "Status"
       owner_attribute: "Owner"
+      version_attribute: "Version"
+      expires_attribute: "Valid to"
       source_attribute: "Source"
 ```
 
@@ -446,6 +452,8 @@ The credentials are the Atlassian account's email address, stored as
 | `<kind>_attribute` | The attribute that names it there; `Name` when not set |
 | `status_attribute` | The attribute read as an object's status |
 | `owner_attribute` | The attribute read as its owner |
+| `version_attribute` | The attribute read as a product's version |
+| `expires_attribute` | The attribute read as when a certificate expires |
 | `source_attribute` | A text attribute set on what Amass creates |
 | `source` | What it is set to; `OWASP Amass` when not set |
 
