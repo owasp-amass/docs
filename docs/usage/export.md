@@ -1242,16 +1242,37 @@ many there are in all. `export_findings` gives the most severe first, and
 `include` and `tlp` as the command does: a bundle it had to cut short is
 not whole, and it says so. There is no tool for `sarif`: `export_findings`
 gives an assistant the same findings. There is none for `alerts` or
-`tickets` either: telling people is yours to do. And there is none for
-`targets`, `nmap`, `burp` or `zap`: `export_inventory` gives an assistant
-the same assets. Nor is there one for `navigator` or `bloodhound`:
-`export_findings` gives the techniques of each finding, and
-`export_inventory` the assets.
+`tickets` either: telling people is yours to do.
+
+An assistant can also ask for what aims other tools at a subject:
+
+| Tool                | What it gives                                   |
+|---------------------|-------------------------------------------------|
+| `export_targets`    | A target list, or with `format` an Nmap XML file, a Burp scope or a ZAP context |
+| `export_navigator`  | The ATT&CK Navigator layer                      |
+| `export_bloodhound` | The BloodHound graph                            |
+
+Each answers with a short summary and then the file, exactly as the
+command of the same name writes it. `export_targets` and
+`export_bloodhound` take `include`, `own` and `since_days` as the
+commands take `-include`, `-own` and `-since`; `any_age` keeps every
+service, as `-since all` does.
+
+- **The scope file holds these tools too.** They are held to the scope
+  file named in the configuration, as the commands are, and an
+  engagement outside its dates is refused. The scope is read again for
+  every answer, so a change to the file takes effect at once.
+- **An assistant cannot choose the scope.** The tools take no scope
+  file: only the one you configured counts.
+- **With no scope file, nothing limits the answer.** The summary says
+  so, and the assistant is told to tell you.
+- **A file too large for an answer is not given in part.** The summary
+  says how to ask for less, or to run the command yourself.
 
 The tools only read: they cannot send records to a SIEM, add a bundle to a
-TAXII server or send anything anywhere else. That stays with `amass export`
-and `-to`, which you run. There is no tool for `reconcile`, which compares
-with a file on your own disk.
+TAXII server, scan a target or send anything anywhere else. That stays
+with `amass export` and `-to`, which you run. There is no tool for
+`reconcile`, which compares with a file on your own disk.
 
 With the Compose stack, the `export` service writes to standard output, or
 sends with `-to` once the system is in `config/config.yaml` and its secret is

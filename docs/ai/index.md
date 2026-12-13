@@ -64,6 +64,12 @@ so an AI assistant can explore the Asset Database on your behalf:
   them or one kind, such as every certificate or every service.
 - `export_stix` — give a subject's assets and findings as a STIX 2.1 bundle,
   marked TLP:AMBER unless another mark is asked for.
+- `export_targets` — give a subject's targets for other tools: a list, an
+  Nmap XML file, a Burp scope or a ZAP context, held to the engagement's
+  scope file when you have configured one.
+- `export_navigator` — give the findings as an ATT&CK Navigator layer.
+- `export_bloodhound` — give the assets and the findings as a graph
+  BloodHound ingests.
 
 What these tools return was written by whoever runs the systems Amass
 observed: page text, titles, headers, banners, DNS records. The server tells
