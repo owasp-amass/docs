@@ -1132,12 +1132,12 @@ file where you upload collected data.
 | `Amass_AnnouncedBy` | A network or an address, to its autonomous system |
 | `Amass_Exposes`     | A name or an address, to a service on it         |
 | `Amass_Affects`     | A finding, to the service, host or subject it is about |
+| `Amass_HasFinding`  | The service, host or subject, to its finding     |
 
-- **It is a graph to search, not yet one to find paths in.** BloodHound
-  shows the nodes and answers Cypher queries about them, such as
-  `MATCH p=(:Amass_Finding)-[:Amass_Affects]->() RETURN p`. Its
-  pathfinding needs an extension definition installed first, which Amass
-  does not write yet.
+- **Paths need the extension definition.** Without it, BloodHound shows
+  the nodes and answers Cypher queries about them, such as
+  `MATCH p=(:Amass_Finding)-[:Amass_Affects]->() RETURN p`, but does not
+  find paths through them. See below.
 - **Every node carries the kind `Amass`.** BloodHound registers it as the
   source of the data, so `MATCH (n:Amass) RETURN n` finds everything this
   export gave it, and BloodHound's database management can remove it.
@@ -1166,6 +1166,34 @@ file where you upload collected data.
 A sample of what the command writes validates against the schemas in
 BloodHound's own source. It has not been uploaded to a BloodHound by the
 Amass project's tests, so look at what arrives after your first upload.
+
+### Find paths: the extension definition
+
+```bash
+amass export bloodhound -definition -o amass-extension.json
+```
+
+BloodHound finds paths through a graph once an extension definition for
+it is installed. `-definition` writes Amass's; it is the same for every
+subject, so it takes no `-d` or `-org` and reads no database. An
+administrator installs it once, on BloodHound's OpenGraph Management
+page, before or after the graphs are uploaded. A BloodHound that manages
+extensions is needed: BloodHound Community Edition 9 or later.
+
+- **A path follows four edges:** `Amass_Holds`, `Amass_ResolvesTo`,
+  `Amass_Exposes` and `Amass_HasFinding`. So a path runs from the
+  subject to a name, to an address, to a service on it, and to a finding
+  there. `Amass_InNetwork`, `Amass_AnnouncedBy` and `Amass_Affects` say
+  where something is or what a finding is about, and a path does not
+  follow them.
+- **Each kind of node has a panel** showing its severity and fix, or
+  whether the subject holds it and when Amass last saw it.
+- **It adds saved queries** under OWASP Amass: high-severity findings,
+  the paths from the subject to them, known exploited vulnerabilities,
+  exposed services, and the names and addresses the subject does not
+  hold.
+- **`Amass_HasFinding` is written into the graph file only.** Nothing is
+  added to the Asset Database.
 
 ## Findings, for a pentest report
 

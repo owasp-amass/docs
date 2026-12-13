@@ -62,7 +62,7 @@ These write `output/names.txt`, `output/example.xml` and
 | `burp`        | `burpsuite`     | A project scope to load                    |
 | `zap`         | `zaproxy`       | A context to import                        |
 | `wordlist`    | `dnsx`, `ffuf`, `feroxbuster` | A wordlist                   |
-| `bloodhound`  | `bloodhound`    | A graph to upload                          |
+| `bloodhound`  | `bloodhound`    | A graph to upload, and for paths the extension definition (`-definition`) |
 | `faraday`     | `faraday-cli`   | A CSV its Faraday CSV importer reads       |
 | `navigator`   | none            | Load it in MITRE's ATT&CK Navigator        |
 | `sysreptor`   | none            | Kali does not package SysReptor            |
@@ -114,6 +114,9 @@ each tool's own window. [Exports](../usage/export.md) says where:
     An older Kali has BloodHound Legacy, which cannot load the graph
     Amass writes: update Kali, or run BloodHound Community Edition
     another way.
+    Paths through the graph need Amass's extension definition, which
+    BloodHound Community Edition 9 or later installs: check the version
+    your Kali has before relying on them.
 
 ## What the exports do not do
 
