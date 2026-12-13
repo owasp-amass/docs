@@ -36,8 +36,11 @@ lenses found:
 
 There are twenty rules. Each has its ATT&CK techniques, the lens finding
 kinds it reads, how likely each makes the step, its fix, and when it can be
-wrong. Techniques are cited as ATT&CK version 20.1 names and files them,
-and each belongs to the tactic of the step that cites it.
+wrong. Techniques are cited as ATT&CK version 20.1 names them. A step has
+one tactic, and can use techniques of other tactics: forged mail is a step
+of Initial Access that uses Phishing and, from the Stealth tactic, Email
+Spoofing. An export that says which tactics a technique belongs to, such
+as a STIX bundle, gives the technique's own.
 
 ## Example
 
@@ -55,7 +58,7 @@ Lenses that stopped early (their findings are partial): exposure
 
 2. [high] Mail anyone can send → Phishing the organization's people: someone deceives
    staff, students or customers in the organization's name
-   1. Mail anyone can send (high) · T1566 Phishing
+   1. Mail anyone can send (high) · T1566 Phishing; T1684.002 Social Engineering: Email Spoofing; ...
       example.com sends mail without a policy that makes receivers reject forgeries: ...
       Fix: Publish SPF and DKIM for every sending service, then move DMARC to p=quarantine or p=reject.
    2. Phishing the organization's people (high) · T1566.001 Phishing: Spearphishing Attachment; ...
