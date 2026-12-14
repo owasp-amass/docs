@@ -6,10 +6,9 @@ system reads, as one STIX bundle or as a SARIF log. It also tells a channel
 or a pager of what is new, keeps tickets, and writes what other tools are
 aimed with: target lists, Nmap XML, a Burp scope, a ZAP context,
 wordlists, an ATT&CK Navigator layer and a BloodHound graph, and the
-findings for a
-pentest report in SysReptor or Faraday. It only reads the
-[Asset Database](../asset_db/index.md): nothing is collected, and nothing
-there is changed.
+findings for a pentest report in SysReptor or Faraday, and draws charts of
+it. It only reads the [Asset Database](../asset_db/index.md): nothing is
+collected, and nothing there is changed.
 
 ## Findings, for a SIEM
 
@@ -1431,6 +1430,33 @@ amass export faraday -d example.com -to faraday -apply
 - **The account signs in with a user name and a password.** Faraday's
   API has no long-lived key, so both are stored, encrypted, as secrets.
   An account that needs a second factor cannot be used.
+
+## Charts, for a report or a ticket { #charts }
+
+```bash
+amass export chart -d example.com -kind ports -o ports.svg
+amass export chart -org "Acme Holdings" -kind concentration -o reliance.png -scheme light
+```
+
+`amass export chart` draws what the lenses find as a picture to keep, attach
+to a ticket or put in a report: PNG, SVG or PDF, by the file's extension, in
+the explorer's colour schemes (`-scheme dark`, the control room and the
+default, `graphite` or `light`). Without `-o` it writes a PNG to standard
+output. Your assistant draws the same charts with the `chart` tool and shows
+the picture, and the explorer draws them too, in its Charts section.
+
+| `-kind` | What it draws |
+| :--- | :--- |
+| `types` | The assets it controls, by type, in the explorer's type colours |
+| `ports` | Its services by port |
+| `products` | The software its services run |
+| `certs` | Certificate findings: expired, expiring, weak and the rest |
+| `issuers` | The certificate authorities its certificates come from |
+| `concentration` | Its largest provider's share for DNS, registration, certificates, hosting and mail |
+| `changes` | Assets first stored, and not seen, in the changes window, by type |
+
+A chart of counts shows the 15 largest. A chart drawn from part of what the
+lens would read says so under its title.
 
 ## Send the records to a SIEM
 

@@ -55,6 +55,10 @@ so an AI assistant can explore the Asset Database on your behalf:
 - `plan_attack_paths` — plan what an attacker could do with what the lenses
   found, step by step, with ATT&CK techniques and fixes (see
   [attack](../usage/lenses/attack-paths.md)).
+- `chart` — draw a domain's or an organization's numbers as a picture: its
+  assets by type, services by port or software, certificate findings,
+  reliance on one provider, or changes (see
+  [charts](../usage/export.md#charts)).
 - `export_findings` — give the findings as records, most severe first, for
   a ticket, a report or another tool (see
   [exports](../usage/export.md)). It sends nothing anywhere.
