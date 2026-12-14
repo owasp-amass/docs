@@ -228,6 +228,12 @@ the Asset Database's encrypted store. See
   limits, and the engine's probe gate bounds how many probes reach one
   domain, name or address at a time. `positions` runs them one after another,
   as earlier versions of Amass did.
+- `probe_printer_ports` (bool, default `false`): let the active probes that
+  send data reach TCP ports 9100 to 9107 when `scope.ports` lists them. These
+  probes send HTTP requests, TLS handshakes and protocol hellos. A printer on
+  one of those ports may print whatever arrives, so they are sent nothing by
+  default. A probe that only listens for a greeting still reaches them. Set
+  `true` only where nothing on those ports prints.
 - `sweep_probes` (`likely`, `named` or `all`, default `likely`): in active
   mode, how Amass probes the neighboring addresses it stores around each host
   it locates in address space the scope holds. It applies only to such an
