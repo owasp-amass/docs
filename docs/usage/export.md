@@ -720,6 +720,7 @@ nothing twice.
 | `-to <destination>` | `slack`, `teams` or `pagerduty`, or several separated by commas |
 | `-apply` | Send. Without it, what would be sent is printed and nothing is sent |
 | `-min-severity <severity>` | The least severe finding sent: `high` (when not given), `medium`, `low` or `info` |
+| `-proposals` | Send the proposals newly awaiting review in place of a subject's findings |
 | `-vuln-data <file>` | The vulnerability data the vulnerable-software findings use |
 | `-max-assets`, `-max-reads`, `-timeout` | Limits, as for a lens |
 
@@ -773,6 +774,29 @@ How it avoids repeats, and what else to know:
 - **No people.** A finding about a person says how many, never who.
 - **What was collected cannot write markup.** Text from the systems Amass
   observed is escaped, so it cannot mention a channel or make a link.
+
+### New proposals
+
+```bash
+amass export alerts -proposals -to slack -apply
+```
+
+With `-proposals`, alerts tell of the proposals newly awaiting a person's
+decision, most pressing first, as `amass review proposals -pending` ranks
+them. No `-d` or `-org` is needed. Each proposal's severity says how pressing
+it is:
+
+| Severity | Proposals |
+|---|---|
+| `high` | Merges and identity corrections, which settle which organization is which |
+| `medium` | Proposals that bring assets in, and proposals with a score of 0.8 or more |
+| `low` | The other proposals |
+| `info` | Merges the enumeration applies itself when it ends |
+
+`-min-severity` defaults to `low` here, so the merges an enumeration applies
+itself aren't sent. With PagerDuty and `resolve` on, a proposal decided
+since it was sent resolves its alert. What each destination was told of
+proposals is remembered apart from any subject's findings.
 
 ## Tickets, in Jira or ServiceNow
 
