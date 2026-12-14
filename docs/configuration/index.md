@@ -228,6 +228,18 @@ the Asset Database's encrypted store. See
   limits, and the engine's probe gate bounds how many probes reach one
   domain, name or address at a time. `positions` runs them one after another,
   as earlier versions of Amass did.
+- `probe_intensity` (whole number from `0` to `9`, default `2`): which hellos
+  active enumeration sends to an open port that says nothing first, not even
+  inside a TLS handshake. A hello is the first message a client of a
+  protocol sends: an RDP connection request, an SMB negotiate, an MS-SQL
+  prelogin, an LDAP read of the root entry, or blank lines. A server that
+  waits for its client answers one and names its protocol. A port gets the
+  hellos it is known for (3389, 445, 1433 and 389), plus every other hello
+  whose rarity is at most this number. Rarity runs from `1`, which draws an
+  answer from most servers, to `9`. `0` sends no hello. Each hello is a paced
+  connection of its own and waits up to 3 seconds, so a higher number makes
+  silent ports slower. No hello carries a credential or a command that
+  changes anything.
 - `probe_printer_ports` (bool, default `false`): let the active probes that
   send data reach TCP ports 9100 to 9107 when `scope.ports` lists them. These
   probes send HTTP requests, TLS handshakes and protocol hellos. A printer on

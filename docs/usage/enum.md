@@ -34,16 +34,19 @@ amass enum -active -d example.com
 `-active` adds collection that contacts the target directly: zone transfer
 attempts, certificate name grabs, and service probes on in-scope addresses.
 Amass probes every port of a service by default (`-p` narrows the list) and
-covers SSH, the mail and file greetings, HTTP, and JARM.
+covers SSH, the mail, file, news, Telnet, MySQL and VNC greetings, HTTP, and
+JARM.
 
 A port that takes the connection but doesn't answer as a web server is
 identified next. Amass listens for what the server says first, such as an
 SSH, MySQL, VNC or Telnet greeting, on whatever port it runs. If the server
-says nothing, Amass tries a TLS handshake and listens inside it. A TLS
-service is recorded with its certificate even when its greeting isn't
-recognized. This sends no command and no credential, and nothing is sent to
-the printer ports (see `probe_printer_ports` in
-[Configuration](../configuration/index.md)).
+says nothing, Amass tries a TLS handshake and listens inside it. If it's
+still silent, Amass sends hellos, the first message a client of a protocol
+sends (RDP, SMB, MS-SQL, LDAP, or blank lines), as `probe_intensity`
+allows. A TLS service is recorded with its certificate even when its
+greeting isn't recognized. No credential and no command that changes
+anything is sent, and nothing is sent to the printer ports (see
+`probe_printer_ports` in [Configuration](../configuration/index.md)).
 
 To keep Amass from looking like a port scan to a firewall — and to avoid
 being auto-blocked, which would collect nothing — active collection spaces
