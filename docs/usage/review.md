@@ -10,7 +10,7 @@ and every decision records who made it.
 
 ```bash
 amass db dup-orgs                                    # record proposals
-amass review proposals                                 # see them
+amass review proposals -pending                        # what to decide next
 amass review approve dup-1a2b -reviewer jeff # apply one
 amass review retract dup-1a2b -reviewer jeff # undo it
 ```
@@ -20,6 +20,7 @@ amass review retract dup-1a2b -reviewer jeff # undo it
 | Command | What it does |
 | :--- | :--- |
 | `amass review proposals` | List every proposal in the journal and its status |
+| `amass review proposals -pending` | List only what awaits a decision, most pressing first |
 | `amass review applied` | List what the AI applied or rejected on its own, with each ID |
 | `amass review approve <id> -reviewer <name>` | Apply a proposal |
 | `amass review approve <id> -as <kind> -reviewer <name>` | Say whether a name is a `person` or an `organization` |
@@ -30,6 +31,26 @@ amass review retract dup-1a2b -reviewer jeff # undo it
 | `amass review precision` | How your decisions have judged each signal, beside its weight |
 | `amass review import-journal -journal <file>` | Move a journal file into the Asset Database, once |
 | `amass review export-journal -output <file>` | Write the Asset Database's journal to a file |
+
+### What to decide next
+
+`amass review proposals -pending` lists only the proposals that still
+await a decision. They are numbered, the most pressing first, and each says
+why it is placed there and the command that decides it:
+
+1. Merges and identity corrections. They settle which organization is
+   which, so the proposals about either organization are decided once.
+2. Proposals that bring assets in, the most assets first.
+3. The rest, the surest first. A proposal with no score comes after those
+   with one.
+4. Merges the enumeration applies itself when it ends, unless you decide
+   them sooner.
+
+Proposals with the same place are listed oldest first. A proposal whose
+assets are no longer in the Asset Database is left out and counted. With
+`-format json`, each proposal has its `rank`, `id`, `kind`, `reason` and
+`text`. The assistant's `list_proposals` tool and the explorer's review list
+use the same order.
 
 Review shares `-format`, `-dir` and `-config` with the other subcommands,
 and takes `-journal <file>` to choose the journal (by default the one

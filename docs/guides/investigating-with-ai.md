@@ -120,8 +120,8 @@ company, or an affiliation — are written as **proposals**, never applied
 automatically. Work through them with the review workflow:
 
 ```bash
-amass review proposals       # list what is pending
-amass review approve <id>   # accept one (reject to decline)
+amass review proposals -pending  # what is pending, most pressing first
+amass review approve <id>        # accept one (reject to decline)
 ```
 
 Approving a proposal records the decision, and only your decisions change
