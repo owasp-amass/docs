@@ -21,6 +21,7 @@ amass review retract dup-1a2b -reviewer jeff # undo it
 | :--- | :--- |
 | `amass review proposals` | List every proposal in the journal and its status |
 | `amass review proposals -pending` | List only what awaits a decision, most pressing first |
+| `amass review next -reviewer <name>` | Step through what awaits a decision, most pressing first |
 | `amass review applied` | List what the AI applied or rejected on its own, with each ID |
 | `amass review approve <id> -reviewer <name>` | Apply a proposal |
 | `amass review approve <id> -as <kind> -reviewer <name>` | Say whether a name is a `person` or an `organization` |
@@ -51,6 +52,23 @@ assets are no longer in the Asset Database is left out and counted. With
 `-format json`, each proposal has its `rank`, `id`, `kind`, `reason` and
 `text`. The assistant's `list_proposals` tool and the explorer's review list
 use the same order.
+
+`amass review next -reviewer <name>` takes you through the same list one
+proposal at a time. It shows each proposal in full, with what approving and
+declining do, and asks whether to approve, reject or skip it:
+
+```text
+6 left · merge · settles which organization is which, so the proposals about either are decided once; score 0.60
+...
+Approve, reject, skip or quit? [a/r/s/q]
+```
+
+Approving a name asks whether it's a person's or an organization's, and how
+a person's name is written when it can't be split. Approving a merge asks
+whether the institution's other pending merges go with it. The list is
+ranked again after each decision, since a merge changes what the others are
+about. A skipped proposal isn't offered again in the same session. `q`, or
+the end of the input, ends the session with a count of what was decided.
 
 Review shares `-format`, `-dir` and `-config` with the other subcommands,
 and takes `-journal <file>` to choose the journal (by default the one
