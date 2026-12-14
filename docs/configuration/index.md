@@ -208,12 +208,12 @@ the Asset Database's encrypted store. See
   `/.env`, `/server-status`, `/actuator`, `/metrics`, OpenAPI documents, error
   logs and similar). A path is reported only when its answer is what the check
   looks for. It also starts an NTLM login with no name and no password on the
-  RDP, SMB, SMTP, IMAP and POP3 services Amass finds, and on web services that
-  offer NTLM. The server's challenge gives the DNS names of its host, its
-  domain and its forest, which are stored as names the service gives
-  (`hostname` and `domain`). The login is cancelled, never finished, but
-  a target may log it as a failed login. Off by default, since the requests
-  look like a scanner's to the target.
+  RDP, SMB, MS-SQL, SMTP, IMAP and POP3 services Amass finds, and on web
+  services that offer NTLM. The server's challenge gives the DNS names of its
+  host, its domain and its forest, which are stored as names the service
+  gives (`hostname` and `domain`). The login is cancelled, never finished,
+  but a target may log it as a failed login. Off by default, since the
+  requests look like a scanner's to the target.
 - `join_running_jobs` (bool, default `true`): when engines share a
   PostgreSQL or SQLite Asset Database and another engine is already
   enumerating the same scope, join that enumeration and share its work.
