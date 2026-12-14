@@ -25,9 +25,12 @@ The command finds the server at `-server`, else at `AMASS_MCP_URL`, else at
 authenticates with the server's token from `AMASS_MCP_TOKEN`. With
 `-operator` it uses `AMASS_MCP_OPERATOR_TOKEN` instead, and the explorer can
 then decide the proposals awaiting review. Tokens are read only from the
-environment, never from a flag.
+environment, never from a flag: from the variable, or from the file that
+`AMASS_MCP_TOKEN_FILE` (or `AMASS_MCP_OPERATOR_TOKEN_FILE`) names.
 
-With Compose, the `viz` service has all of this set:
+With Compose, the `viz` service has all of this set, and reads the tokens
+from the files `scripts/up` keeps. Start the MCP server first with
+`scripts/up --llm`; `viz` asks the running server and never starts it:
 
 ```bash
 docker compose run --rm viz -d owasp.org
