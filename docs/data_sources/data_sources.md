@@ -77,6 +77,30 @@ parts of them that cover the address, and keeps each file's index on disk
 until the next monthly release. Overture's places are under the Open Database
 License (ODbL); credit Overture Maps Foundation when you share them.
 
+## :material-domain: Organizations registered at a street address
+
+Two registers name the organizations whose registered address is a street
+address Amass finds. An organization is kept only when its address has the
+same house number, street and unit. One registered at a nearby address isn't
+kept.
+
+- **IRS-EO-BMF** reads the IRS's monthly file of US tax-exempt
+  organizations. It downloads the file of the address's state once a month
+  and keeps it on disk. Each organization is stored with its EIN. It's
+  keyless; there's nothing to set up.
+- **Companies-House** searches the UK's register of companies for the
+  active companies at the address's postcode. Each company is stored with
+  its company number. It needs a free API key from Companies House's
+  developer hub:
+
+```bash
+read -rs KEY && printf '%s' "$KEY" | amass secrets set Companies-House apikey
+```
+
+An address that more than ten organizations use, such as an accountant's or
+a registered agent's, is reported as shared. Neither source stores any
+organization for it.
+
 ## :material-tune: How long results are reused
 
 Each data source's TTL is set in its transformation, in
@@ -108,6 +132,7 @@ a suggested transformation `ttl` in minutes.
 | CertCentral | User + API Key | 1440 |
 | Chaos | API Key | 4320 |
 | CIRCL | User + Password | 1440 |
+| Companies-House | API Key | 1440 |
 | DNSDB | API Key | 4320 |
 | DNSRepo | API Key | 1440 |
 | Detectify | API Key | 1440 |
