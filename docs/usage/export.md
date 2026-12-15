@@ -560,6 +560,57 @@ options:
       project: "example-dns"
 ```
 
+## Cloud accounts' public addresses
+
+Amass can read the public IP addresses of an AWS, Azure or Google Cloud
+account, and compare them with what it found. It only reads the account.
+
+```bash
+amass reconcile -org "Example Corp" -from aws-ips
+amass reconcile -org "Example Corp" -from azure-ips
+amass reconcile -org "Example Corp" -from google-ips
+```
+
+| Account | What is read |
+|---|---|
+| `aws-ips` | Elastic IPs, and the public addresses of network interfaces (instances, load balancers, NAT gateways), in every enabled region |
+| `azure-ips` | Public IP addresses and public IP prefixes |
+| `google-ips` | Reserved external addresses, and those of instances and external load balancers, in every region |
+
+Every address an account lists is the subject's, wherever it is: one
+Amass never found is `not_seen`, never outside the subject. The account
+lists only its own addresses, so `unknown_to_inventory` also names the
+subject's addresses elsewhere, such as in its own networks or another
+provider's. The summary says how many addresses are held and attached to
+nothing, which cost money and could be released.
+
+Each signs in as the same provider's zones do, with the same secrets:
+`Route53` for AWS, `AzureDNS` for Azure and `GoogleDNS` for Google Cloud
+(see [DNS provider accounts](#dns-provider-accounts)). The credentials
+need a little more to read addresses:
+
+| Account | Also allowed |
+|---|---|
+| `aws-ips` | `ec2:DescribeRegions`, `ec2:DescribeAddresses` and `ec2:DescribeNetworkInterfaces` |
+| `azure-ips` | The Reader role on the subscription |
+| `google-ips` | The Compute Viewer role |
+
+```yaml
+options:
+  export:
+    aws-ips:
+      regions: "us-east-1, eu-west-1"
+    azure-ips:
+      tenant: "00000000-0000-0000-0000-000000000000"
+      subscription: "00000000-0000-0000-0000-000000000000"
+    google-ips:
+      project: "example-dns"
+```
+
+`regions` is optional, and AWS reads every enabled region without it.
+Azure needs its `tenant` and `subscription`, and Google Cloud reads the
+key's own project unless you name another.
+
 ## A STIX bundle, for a threat intelligence platform
 
 ```bash
