@@ -345,7 +345,7 @@ like an organization's name.
 Names that were left for you before the classifier was trained (say, a run
 with no main model) are not asked again by the engine. Once it is trained,
 it answers them too: its answer is shown on each waiting name proposal, in
-the graph explorer's Review section and its list. You can tick its answers
+the graph explorer's review window and its list. You can tick its answers
 there and approve them yourself, or, with `classifier_applies` on, let it
 decide the ones it is sure of, from the explorer or with:
 
@@ -356,7 +356,7 @@ amass ai decide-names
 Each such decision is recorded as the classifier's, never as one of yours
 to learn from, and `amass review retract <id>` undoes it. Without
 `classifier_applies`, the command lists its answers as advice. The
-explorer's Review section also shows how many decisions it still needs,
+explorer's review window also shows how many decisions it still needs,
 and trains it once it has them.
 
 The questions are asked one at a time beside the run, and count as the run's

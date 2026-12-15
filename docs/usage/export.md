@@ -1467,7 +1467,7 @@ to a ticket or put in a report: PNG, SVG or PDF, by the file's extension, in
 the explorer's colour schemes (`-scheme dark`, the control room and the
 default, `graphite` or `light`). Without `-o` it writes a PNG to standard
 output. Your assistant draws the same charts with the `chart` tool and shows
-the picture, and the explorer draws them too, in its Charts section. The
+the picture, and the explorer draws them too, from its Chart menu. The
 explorer also draws two charts only it shows: the ports each host offers
 services on (`hosts`), and when each certificate expires (`expiry`).
 

@@ -61,12 +61,20 @@ operator's connection, an asset with no owner has a **Look up the owner**
 button: Amass asks the registry for the missing registration right away, in
 a small run that does only that lookup, and shows the owner it names. An
 asset's details also draw a whole view of it in place of the drawing: what
-it controls, or where its names are hosted. The panel turns on the signals
-that tie domains, networks and unattributed assets to the organization, the
-proposals awaiting your decision, a time view of what is new, and its
-**attack paths**. The answer
-also links the drawing as files for Gephi, Cytoscape, yEd, Graphviz and
-NetworkX, and the explorer exports whatever it shows in the same formats.
+it controls, or where its names are hosted. The panel on the left turns on
+the signals that tie domains, networks and unattributed assets to the
+organization, a time view of what is new, and its **attack paths**. The
+answer also links the drawing as files for Gephi, Cytoscape, yEd, Graphviz
+and NetworkX, and the explorer's **File** menu exports whatever it shows in
+the same formats.
+
+The rest is in the explorer's menu bar. **View** switches 2D and 3D, the
+colour scheme and the layout, and whether the names of what is around the
+selection pop up whatever the zoom. **Chart** draws a chart under the
+drawing, **Go** goes back to the last focus, draws a whole view and lists
+where you have been, and **Window** opens the review window and shows or
+hides the panes. Press Alt and a menu's first letter to open it; **Help**
+lists the single keys, such as **d** for 2D or 3D.
 
 The explorer has three colour schemes, the same in 2D and 3D: **Control
 room** (deep navy), **Graphite** (charcoal) and **Studio light**. **Auto**,
@@ -77,13 +85,15 @@ pointer nears it, so a click near the line takes it. **⟳** (or **t**) turns
 the 3D drawing slowly while you are not moving it. The command line gives
 the same link: `amass viz -d example.com`.
 
-When your assistant is connected as the operator, the explorer's Review
-section also decides the proposals: click one, on the drawing or in its
-list, read it in full and approve or reject it, or tick several and decide
-them together. The explorer asks the same question an approval page asks,
-nothing is decided until you press Confirm, and the drawing then shows what
-your decisions changed. An explorer opened through a read-only connection
-shows the proposals without deciding them.
+The explorer's review window (**Window** › **Review**, or **r**) draws
+the proposals awaiting your decision and lists them, the most pressing
+first. When your assistant is connected as the operator, it also decides
+them: click one, on the drawing or in the list, or move to it with **j**
+and **k**, read it in full and approve (**a**) or reject (**x**) it, or
+tick several and decide them together. The explorer asks the same
+question an approval page asks, nothing is decided until you press Confirm,
+and the drawing then shows what your decisions changed. An explorer opened
+through a read-only connection shows the proposals without deciding them.
 
 Ask what an attacker could do with what Amass found, and the assistant uses
 the `plan_attack_paths` tool: paths from a way in to an outcome, most likely
