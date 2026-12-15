@@ -1480,6 +1480,8 @@ dot, a tile of the treemap or a node of the hosting flow, or a row's label:
   listed on the right. Each one in the list opens its details.
 - Assets that aren't drawn yet are brought in with their relations to what
   is drawn, at most 50 for one click. The list says how many were left out.
+  A service linked to nothing drawn comes with the address or name it runs
+  on, so it's never drawn on its own.
 
 Selecting an asset in the drawing also lights the marks that count it in
 the open chart. A bar of reliance on one provider stands for no assets, so
