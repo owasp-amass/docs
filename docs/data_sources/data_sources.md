@@ -38,6 +38,24 @@ each reads. See
 [Data Sources Configuration](../configuration/data_sources.md)
 for the secrets key and the rest of `amass secrets`.
 
+## :material-map-marker-outline: Where a street address is
+
+Two keyless data sources give each street address Amass finds its position
+on the map, stored as a GeoLocation the address links to. They run on their
+own; there's nothing to set up.
+
+- **Census-Geocoder** asks the US Census Bureau's geocoder about addresses
+  in the United States, Puerto Rico and the US island areas.
+- **Nominatim** asks OpenStreetMap's geocoder about addresses elsewhere. Its
+  server is shared by everyone, so the engine asks it at most once a second
+  and about each address only once. To ask your own Nominatim server instead,
+  set `nominatim_url` under `options` (see
+  [Configuration](../configuration/index.md)).
+
+An address is given a position only when the geocoder finds it at its own
+house number, in one place. An address it finds more than once, or only at
+another number, is left without one.
+
 ## :material-tune: How long results are reused
 
 Each data source's TTL is set in its transformation, in

@@ -245,6 +245,13 @@ the Asset Database's encrypted store. See
   connection of its own and waits up to 3 seconds, so a higher number makes
   silent ports slower. No hello carries a credential or a command that
   changes anything.
+- `nominatim_url` (URL, default `https://nominatim.openstreetmap.org`): the
+  Nominatim server that gives street addresses outside the United States
+  their position. US addresses go to the US Census Bureau's geocoder.
+  OpenStreetMap's own server, the default, is a shared community service, so
+  the engine asks it at most once a second, however many enumerations run,
+  and asks about each address only once. A server of your own is asked up to
+  ten times a second.
 - `probe_printer_ports` (bool, default `false`): let the active probes that
   send data reach TCP ports 9100 to 9107 when `scope.ports` lists them. These
   probes send HTTP requests, TLS handshakes and protocol hellos. A printer on
