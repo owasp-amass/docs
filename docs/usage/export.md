@@ -1471,6 +1471,20 @@ the picture, and the explorer draws them too, in its Charts section. The
 explorer also draws two charts only it shows: the ports each host offers
 services on (`hosts`), and when each certificate expires (`expiry`).
 
+In the explorer, a chart points into the graph. Click a bar, a cell, a
+dot, a tile of the treemap or a node of the hosting flow, or a row's label:
+
+- What stands for one asset is selected in the drawing, with its details
+  on the right.
+- What stands for several is lit in the drawing, with the rest dimmed, and
+  listed on the right. Each one in the list opens its details.
+- Assets that aren't drawn yet are brought in with their relations to what
+  is drawn, at most 50 for one click. The list says how many were left out.
+
+Selecting an asset in the drawing also lights the marks that count it in
+the open chart. A bar of reliance on one provider stands for no assets, so
+clicking it does nothing.
+
 | `-kind` | What it draws |
 | :--- | :--- |
 | `types` | The assets it controls, by type, in the explorer's type colours |
