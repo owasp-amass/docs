@@ -140,12 +140,14 @@ phone numbers and street addresses are never written. The schema is
 ## Reconcile with your inventory
 
 ```bash
-amass export reconcile -org "Example Corp" -inventory cmdb.csv
-amass export reconcile -d example.com -inventory ipam.json -format csv
+amass reconcile -org "Example Corp" -inventory cmdb.csv
+amass reconcile -d example.com -inventory ipam.json -format csv
 ```
 
-`reconcile` compares an inventory file you keep with what Amass holds for
-the subject, and writes one record for each difference:
+`amass reconcile` compares an inventory file you keep, or a system or an
+account it reads with `-from`, with what Amass holds for the subject, and
+writes one record for each difference. `amass export reconcile` is the
+same command, with every flag `amass export` takes.
 
 | Difference | Meaning |
 |---|---|
@@ -211,7 +213,7 @@ is how `amass export inventory` writes it.
 When your headers are different, name the columns:
 
 ```bash
-amass export reconcile -d example.com -inventory cmdb.csv \
+amass reconcile -d example.com -inventory cmdb.csv \
   -columns "name=CI Name,owner=Dept,status=Lifecycle"
 ```
 
@@ -278,7 +280,7 @@ creates, `amass` unless you name another.
 ### Reconcile with NetBox
 
 ```bash
-amass export reconcile -org "Example Corp" -from netbox
+amass reconcile -org "Example Corp" -from netbox
 ```
 
 `-from netbox` reads NetBox's addresses (with their DNS names, statuses and
@@ -366,7 +368,7 @@ Set a class to `none` to leave that kind out.
 ### Reconcile with ServiceNow
 
 ```bash
-amass export reconcile -org "Example Corp" -from servicenow
+amass reconcile -org "Example Corp" -from servicenow
 ```
 
 This reads each configuration item's name, FQDN, IP address, install
@@ -462,7 +464,7 @@ neither read nor created, and the run names the kinds left out. An object
 type's number is in its address in Assets, and in its configuration.
 
 ```bash
-amass export reconcile -org "Example Corp" -from jira-assets
+amass reconcile -org "Example Corp" -from jira-assets
 amass export inventory -org "Example Corp" -to jira-assets
 amass export inventory -org "Example Corp" -to jira-assets -apply
 ```
@@ -478,6 +480,64 @@ inventory file and maps its columns on its own screen.
 
 ```bash
 amass export inventory -org "Example Corp" -format csv -o amass-assets.csv
+```
+
+## Route 53 and Cloudflare
+
+Amass can read the DNS zones of an Amazon Route 53 or a Cloudflare
+account, and compare the names published there with what it found. It
+only reads the account: nothing in it is created or changed.
+
+```bash
+amass reconcile -d example.com -from route53
+amass reconcile -d example.com -from cloudflare
+```
+
+Each zone is compared as a domain, and every name a record is published
+under as a name, with the addresses its A and AAAA records give it. So
+`not_seen` names a name your account publishes that Amass never found,
+and `unknown_to_inventory` a name Amass found under the subject that no
+zone publishes: a name at another provider, or one left behind. What a
+record points at by name, such as a CNAME's target or an MX host, is
+another party's name and is not compared.
+
+Some records are compared by name alone:
+
+- a Route 53 alias, since its addresses are the AWS resource's;
+- a Cloudflare record that is proxied, since Cloudflare answers for it
+  with its own addresses and its origin is not published.
+
+Private hosted zones in Route 53 answer only inside a network, so they are
+left out, and the summary says how many.
+
+### Set up the accounts
+
+Give Amass a key that can only read. For Route 53, that is an IAM user or
+role allowed `route53:ListHostedZones` and `route53:ListResourceRecordSets`.
+For Cloudflare, an API token with the Zone Read and DNS Read permissions.
+
+```bash
+amass secrets set -set export Route53 apikey
+amass secrets set -set export Route53 secret
+amass secrets set -set export Cloudflare apikey
+```
+
+Each reads the value from standard input: the access key ID, the secret
+access key and the API token.
+
+When no Route 53 key is stored, Amass reads `AWS_ACCESS_KEY_ID`,
+`AWS_SECRET_ACCESS_KEY` and `AWS_SESSION_TOKEN`, as the AWS tools do, so
+the temporary credentials of a signed-in session work too.
+
+Both read every zone they can see. To read only some, name them:
+
+```yaml
+options:
+  export:
+    route53:
+      zones: "example.com, example.org"
+    cloudflare:
+      zones: "example.com"
 ```
 
 ## A STIX bundle, for a threat intelligence platform
@@ -1640,7 +1700,8 @@ you, `-to` and `-apply`.
 The tools only read: they cannot send records to a SIEM, add a bundle to a
 TAXII server, scan a target or send anything anywhere else. That stays
 with `amass export` and `-to`, which you run. There is no tool for
-`reconcile`, which compares with a file on your own disk.
+`amass reconcile`, which compares with a file on your own disk, or a
+system or an account read with your own credentials.
 
 With the Compose stack, the `export` service writes to standard output, or
 sends with `-to` once the system is in `config/config.yaml` and its secret is

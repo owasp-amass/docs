@@ -26,6 +26,8 @@ flowchart LR
 | [`enum`](enum.md) | Run an enumeration through the engine |
 | [`lens`](lenses.md) | Read-only views of the Asset Database |
 | [`review`](review.md) | Apply and undo the changes lenses propose |
+| [`export`](export.md) | Write what was found as records other systems read |
+| [`reconcile`](export.md#reconcile-with-your-inventory) | Compare what was found with an inventory, a CMDB or a DNS account |
 | [`assoc`](assoc.md) | Walk the database along a path of triples |
 | [`viz`](viz.md) | Print a link that opens the graph explorer |
 | [`vuln-update`](vuln-update.md) | Refresh vulnerability data |
