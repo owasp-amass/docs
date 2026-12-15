@@ -56,6 +56,27 @@ An address is given a position only when the geocoder finds it at its own
 house number, in one place. An address it finds more than once, or only at
 another number, is left without one.
 
+## :material-storefront-outline: What is at a street address
+
+Once an address has a position, **Overture-Places** looks for the places
+Overture Maps lists at it: businesses and other places, from Overture's open
+map of places. It's keyless and there's nothing to set up.
+
+- A place is matched by the address it lists: its country, house number,
+  street and unit. A place nearby at another address isn't matched. An
+  address without a unit matches only places without one, so the tenants of
+  a large building aren't each taken for the building.
+- Only places that are named, not closed for good, and that list a website
+  are kept. Each is stored as an organization at the address.
+- The websites a place lists are weighed only as supporting evidence. Their
+  domains are left as candidates for you to review. They're never brought
+  into scope by this alone.
+
+Overture publishes its places as large files. Amass reads only the small
+parts of them that cover the address, and keeps each file's index on disk
+until the next monthly release. Overture's places are under the Open Database
+License (ODbL); credit Overture Maps Foundation when you share them.
+
 ## :material-tune: How long results are reused
 
 Each data source's TTL is set in its transformation, in
