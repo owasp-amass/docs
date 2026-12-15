@@ -401,6 +401,13 @@ the target's own hosts. The engine paces itself:
   (`AMASS_ACTIVE_UDP_ROUTE`) when it is set and isn't sent otherwise. Active
   traffic never falls back to a direct connection, and a refusal by the proxy or
   a Tor exit isn't taken as evidence about the target.
+- **A data source pacer** spaces out the requests to an outside data source
+  that answers 429, 502, 503 or 504, or times out, and pauses a source that
+  keeps refusing for ten minutes, longer each time, up to an hour. A request
+  never gives up while it waits its turn: its own time starts once its turn
+  comes. A request whose turn is more than five minutes away, or whose source
+  is paused, is put off instead, and the plugin that asked is called again for
+  the same asset once the source can be asked, up to three times.
 - **A probe pacer** spaces out active probes (certificate and service probes,
   zone transfers) against the target's hosts.
 - **A probe gate** bounds how many active probes are in flight at once from the
@@ -508,6 +515,27 @@ A source whose line shows only `not_served`, `no_answer` or `no_list` was
 reached for and gave nothing: it refused, rate limited or was down. A
 reputation list that cannot be downloaded is also logged when it happens
 (`reputation list download failed`), and is tried again ten minutes later.
+
+Each session also logs what became of its events at each plugin (`event
+outcomes`, in the engine's log every ten minutes, and when the session ends):
+
+| Count | What happened to the event at the plugin |
+|:--|:--|
+| `ran` | the plugin did its work |
+| `failed` | the plugin returned an error |
+| `skipped` | the configuration's transformations don't call for the plugin |
+| `held` | the asset is outside the plugin's reach; it's queued again if the scope grows to take it in |
+| `parked` | the plugin is waiting for an admission decision, and runs again when it's made |
+| `put_off` | a data source put the plugin's request off; the plugin is called again later |
+| `retried` | calls made again after a data source put them off |
+| `gave_up` | still put off after the last of three retries |
+| `ended` | the session ended before the plugin saw the event |
+
+An event can leave the engine in a moment without any work being done: every
+plugin skipped it or held it back, or the session ended. These lines tell that
+apart from work done. A plugin with anything but `ran` and `skipped` gets
+its own line (`event outcomes: by plugin`), and each data source that put
+requests off is listed with how many (`event outcomes: requests put off`).
 
 A write to the Asset Database that fails is logged too: the first failure of
 each kind as a warning (`database write failed`), and each kind's count when
