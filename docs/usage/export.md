@@ -482,15 +482,17 @@ inventory file and maps its columns on its own screen.
 amass export inventory -org "Example Corp" -format csv -o amass-assets.csv
 ```
 
-## Route 53 and Cloudflare
+## DNS provider accounts
 
-Amass can read the DNS zones of an Amazon Route 53 or a Cloudflare
-account, and compare the names published there with what it found. It
-only reads the account: nothing in it is created or changed.
+Amass can read the DNS zones of an Amazon Route 53, Cloudflare, Azure or
+Google Cloud account, and compare the names published there with what it
+found. It only reads the account: nothing in it is created or changed.
 
 ```bash
 amass reconcile -d example.com -from route53
 amass reconcile -d example.com -from cloudflare
+amass reconcile -d example.com -from azure-dns
+amass reconcile -d example.com -from google-dns
 ```
 
 Each zone is compared as a domain, and every name a record is published
@@ -503,33 +505,46 @@ another party's name and is not compared.
 
 Some records are compared by name alone:
 
-- a Route 53 alias, since its addresses are the AWS resource's;
+- a Route 53 or Azure alias, since its addresses are the resource's;
 - a Cloudflare record that is proxied, since Cloudflare answers for it
   with its own addresses and its origin is not published.
 
-Private hosted zones in Route 53 answer only inside a network, so they are
-left out, and the summary says how many.
+Private zones in Route 53, Azure and Google Cloud answer only inside a
+network, so they are left out, and the summary says how many.
 
 ### Set up the accounts
 
-Give Amass a key that can only read. For Route 53, that is an IAM user or
-role allowed `route53:ListHostedZones` and `route53:ListResourceRecordSets`.
-For Cloudflare, an API token with the Zone Read and DNS Read permissions.
+Give Amass credentials that can only read:
+
+| Account | Credentials |
+|---|---|
+| `route53` | An IAM user or role allowed `route53:ListHostedZones` and `route53:ListResourceRecordSets` |
+| `cloudflare` | An API token with Zone Read and DNS Read |
+| `azure-dns` | An application (service principal) with the DNS Zone Reader role |
+| `google-dns` | A service account with the DNS Reader role, and its JSON key |
 
 ```bash
 amass secrets set -set export Route53 apikey
 amass secrets set -set export Route53 secret
 amass secrets set -set export Cloudflare apikey
+amass secrets set -set export AzureDNS username
+amass secrets set -set export AzureDNS secret
+amass secrets set -set export GoogleDNS secret < reader-key.json
 ```
 
-Each reads the value from standard input: the access key ID, the secret
-access key and the API token.
+Each reads the value from standard input: the access key ID and the
+secret access key, the API token, the application's client ID and client
+secret, and the service account's JSON key.
 
 When no Route 53 key is stored, Amass reads `AWS_ACCESS_KEY_ID`,
 `AWS_SECRET_ACCESS_KEY` and `AWS_SESSION_TOKEN`, as the AWS tools do, so
-the temporary credentials of a signed-in session work too.
+the temporary credentials of a signed-in session work too. When no
+Google key is stored, Amass reads the key file
+`GOOGLE_APPLICATION_CREDENTIALS` names; it must be a service account's.
 
-Both read every zone they can see. To read only some, name them:
+Azure needs the directory and the subscription the zones are in, and
+Google Cloud reads the key's own project unless you name another. Each
+reads every zone it can see; to read only some, name them in `zones`:
 
 ```yaml
 options:
@@ -538,6 +553,11 @@ options:
       zones: "example.com, example.org"
     cloudflare:
       zones: "example.com"
+    azure-dns:
+      tenant: "00000000-0000-0000-0000-000000000000"
+      subscription: "00000000-0000-0000-0000-000000000000"
+    google-dns:
+      project: "example-dns"
 ```
 
 ## A STIX bundle, for a threat intelligence platform

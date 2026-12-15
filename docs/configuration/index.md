@@ -283,12 +283,12 @@ the Asset Database's encrypted store. See
   `amass reconcile` reads inventories from, each under its name: `splunk`,
   `elastic`, `sentinel`, `taxii`, `defectdojo`, `pagerduty`, `jira`,
   `sysreptor`, `faraday`, `netbox`, `servicenow`, `jira-assets`, and the
-  DNS accounts `route53` and `cloudflare`. A system is used only when a
-  command names it with `-to` or `-from`. No token, key or password is
-  set here; a setting named like one is refused. The default
-  configuration file carries a commented example of each. See
-  [Exports](../usage/export.md). One setting there is
-  not a system: `scope` is the path of the engagement's scope file, which
+  DNS accounts `route53`, `cloudflare`, `azure-dns` and `google-dns`. A
+  system is used only when a command names it with `-to` or `-from`. No
+  token, key or password is set here; a setting named like one is
+  refused. The default configuration file carries a commented example of
+  each. See [Exports](../usage/export.md). One setting there is not a
+  system: `scope` is the path of the engagement's scope file, which
   holds the exports that aim other tools, such as `amass export targets`
   and `amass export nmap`, to what a test may touch. See
   [The engagement's scope file](../usage/export.md#the-engagements-scope-file).
