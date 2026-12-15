@@ -52,6 +52,9 @@ so an AI assistant can explore the Asset Database on your behalf:
 - `diagram_neighbors` — draw a bounded result as a diagram.
 - `visualize` — draw an organization, a domain or any asset, with a link to
   the graph explorer (opened on the view asked for) and the drawing as files.
+- `describe_address` — tell what is at a street address: its place on the
+  map, the organizations listed at it and by whom, and their identifiers and
+  websites (see [address](../usage/lenses/address.md)).
 - `plan_attack_paths` — plan what an attacker could do with what the lenses
   found, step by step, with ATT&CK techniques and fixes (see
   [attack](../usage/lenses/attack-paths.md)).

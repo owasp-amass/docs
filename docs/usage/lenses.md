@@ -199,6 +199,12 @@ of its domains can be spoofed because the records are missing or weak.
 The subject's contact details — phone numbers, email addresses, contact people
 and postal addresses — from its stored contact records.
 
+### [address](lenses/address.md)
+
+What is at a street address: its place on the map, the organizations listed
+at it and which data sources listed each, and their identifiers and websites.
+It starts from an address (`-address`), not a domain or an organization.
+
 ### [identifiers](lenses/identifiers.md)
 
 The registered identifiers attached to what the subject controls — LEI, tax,

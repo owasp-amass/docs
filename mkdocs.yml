@@ -156,6 +156,7 @@ nav:
       - domains: usage/lenses/domains.md
       - email: usage/lenses/email.md
       - contacts: usage/lenses/contacts.md
+      - address: usage/lenses/address.md
       - ids: usage/lenses/identifiers.md
       - exposure: usage/lenses/exposure.md
       - headers: usage/lenses/headers.md
