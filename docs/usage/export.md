@@ -251,6 +251,31 @@ The schema is `amass.difference/1`. Each record has `difference`, `reason`,
 `kind`, `asset`, the `row` of your file that lists it, what the `inventory`
 and `amass` each say for a disagreement, and when Amass last saw the asset.
 
+## What a scan covered
+
+```bash
+amass reconcile -org "Example Corp" -scan nuclei-results.jsonl
+amass reconcile -d example.com -scan weekly.nessus
+amass reconcile -d example.com -scan openvas-report.xml
+```
+
+`-scan` compares what a vulnerability scan reached with what Amass holds,
+from the scan's own results: Nuclei's JSON Lines (or its JSON export), a
+Greenbone or OpenVAS XML report, or a Nessus file. Amass tells which from
+the file. It reads the names, addresses and services the scan reached, and
+not what it found on them:
+
+| Difference | Meaning |
+|---|---|
+| `unknown_to_inventory` | Amass holds it for the subject, and the scan never reached it: a gap in what was scanned |
+| `not_seen` | The scan reached it, and Amass never stored it |
+| `disagreement` | The scan reached a name at an address Amass never saw it point at |
+
+The scan reaches a name or an address only if it was given it, so a gap is
+usually a name or an address left out of the scan's targets. Amass never
+starts a scan. To aim the next one, see
+[Target lists, for other tools](#target-lists-for-other-tools).
+
 ## NetBox
 
 Amass can read a NetBox instance as the inventory to reconcile with, and
