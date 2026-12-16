@@ -720,7 +720,8 @@ it and its fix are in the note's text.
 
 `-to taxii` adds the bundle's objects to a collection of a
 [TAXII 2.1](https://docs.oasis-open.org/cti/taxii/v2.1/taxii-v2.1.html)
-server, which is how platforms such as OpenCTI take STIX without a file.
+server, which is how many threat intelligence platforms take STIX without
+a file.
 Say where the server is in the
 [configuration file](../configuration/index.md):
 
@@ -753,6 +754,41 @@ for. What is printed is what the server said became of them: how many it
 stored, how many it still has pending and how many it refused, with the
 reason for the first few refusals. It only adds objects: it reads none back
 and deletes none. Add `-o <file>` to keep a copy of what was sent.
+
+### Push the bundle into OpenCTI
+
+`-to opencti` gives the bundle to an
+[OpenCTI](https://github.com/OpenCTI-Platform/opencti) platform the way
+its own connectors do: Amass registers as an external
+import connector named OWASP Amass, then pushes the objects to the
+platform's queue, a thousand at a time, and OpenCTI's workers ingest them.
+Say where the platform is:
+
+```yaml
+options:
+  export:
+    opencti:
+      url: "https://opencti.example.com"
+```
+
+Store the API token of a user allowed to use connectors, such as one with
+the Connector role:
+
+```bash
+read -rs V && printf '%s' "$V" | \
+  amass secrets set -set export OpenCTI apikey
+```
+
+```bash
+amass export stix -org "Example Corp" -to opencti
+```
+
+Every object's ID is the same from one run to the next, so running it
+again updates what OpenCTI holds rather than adding it twice. The objects
+are ingested after the command returns, so it prints them as pending;
+follow them in OpenCTI under the OWASP Amass connector. Amass registers
+with one ID shared by every Amass; name another in `connector_id` to tell
+several apart. It only adds: it reads nothing back and deletes nothing.
 
 ## A SARIF log, for vulnerability management
 
