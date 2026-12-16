@@ -173,6 +173,10 @@ A disagreement has a reason:
 - `expiry_differs`: the file gives a certificate's expiry, and it is more
   than a day and a half from the one Amass stored.
 
+One more difference comes only from a cloud account's addresses:
+`unknown_to_inventory` with the reason `dangling_address` (see
+[Cloud accounts' public addresses](#cloud-accounts-public-addresses)).
+
 A summary goes to standard error: how many rows and assets were read, how
 many agree, and the count of each difference. Nothing in the file is ever
 added to an enumeration's scope, and neither the file nor the database is
@@ -610,6 +614,28 @@ options:
 `regions` is optional, and AWS reads every enabled region without it.
 Azure needs its `tenant` and `subscription`, and Google Cloud reads the
 key's own project unless you name another.
+
+### Names left pointing at released addresses
+
+A DNS record that still points at an address the account has released is
+dangerous: the provider gives the address to its next customer, who then
+receives the name's traffic and can get certificates for it. With any of
+the three accounts, `amass reconcile` also reports each address that:
+
+- one of the subject's names points at with its own A or AAAA record,
+- is in the provider's published ranges for its customers' addresses,
+- and is not held by the account.
+
+Each comes out as `unknown_to_inventory` with the reason
+`dangling_address`, the names in `amass` and the provider, region and
+service in `inventory`. Amass downloads the provider's published list for
+the run; if it cannot, the summary says the check was not made and the
+rest of the comparison stands. Addresses a CDN or another shared front
+answers from are never held by an account, so they are left out.
+
+If the subject has more than one account at the provider, an address
+another account holds is reported too: read each account, and treat a
+`dangling_address` as one to confirm.
 
 ## A STIX bundle, for a threat intelligence platform
 
