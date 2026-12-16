@@ -71,6 +71,49 @@ writes one JSON object a system.
     The records say where an organization is weak. A file written with `-o`
     can be read only by you; treat what you forward the same way.
 
+## Deliver everything after a run
+
+`amass export run` does every delivery you list in the configuration, one
+after another, so that one line after an enumeration, in a cron job or a
+CI step, sends everything where it goes:
+
+```yaml
+options:
+  export:
+    run:
+      findings: [splunk]
+      changes: [splunk]
+      tickets: [jira]
+      alerts: [slack, soar]
+```
+
+```bash
+amass export run -d example.com
+amass export run -d example.com -apply
+```
+
+The first command is a preview: nothing is sent anywhere, and it shows
+what each delivery would do. The second delivers. Each system is set up as
+it is for the export alone, with its settings under `options.export` and
+its secret stored; [`amass export check`](#check-what-is-set-up) says
+which are ready.
+
+- **The order is fixed.** Findings, changes and the inventory go first,
+  then STIX bundles, MISP events and SARIF logs, then the findings for
+  SysReptor or Faraday, then tickets, and alerts last.
+- **A failure stops nothing else.** A delivery that fails is named, the
+  others are done, and the run ends with an error that lists each one
+  that failed, so a scheduler sees it.
+- **The run's flags are the exports' own.** `-since` is for the changes,
+  `-min-severity` for the tickets, the alerts and the report tools, and
+  the limits for every export. `-to`, `-o` and the reconcile flags are for
+  the exports run alone.
+
+The exports it runs are `findings`, `changes`, `inventory`, `stix`, `misp`,
+`sarif`, `sysreptor`, `faraday`, `tickets` and `alerts`. Each goes to a
+system or a list of them; alerts go to every destination listed at once,
+each remembering what it was told.
+
 ## Through an assistant
 
 An assistant connected to the [MCP server](../ai/index.md) can ask for the
