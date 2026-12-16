@@ -1,10 +1,10 @@
 # :material-export: Exports
 
-`amass export` writes what Amass found, what changed, what the subject
-holds and how that differs from your own inventory, as records another
-system reads, as one STIX bundle or as a SARIF log. It also tells a channel
-or a pager of what is new, keeps tickets, and writes what other tools are
-aimed with: target lists, Nmap XML, a Burp scope, a ZAP context,
+`amass export` writes what Amass found, what changed, what the subject holds
+and how that differs from your own inventory, as records another system
+reads, as one STIX bundle, a MISP event or a SARIF log. It also tells a
+channel or a pager of what is new, keeps tickets, and writes what other
+tools are aimed with: target lists, Nmap XML, a Burp scope, a ZAP context,
 wordlists, an ATT&CK Navigator layer and a BloodHound graph, and the
 findings for a pentest report in SysReptor or Faraday, and draws charts of
 it. It only reads the [Asset Database](../asset_db/index.md): nothing is
@@ -789,6 +789,69 @@ are ingested after the command returns, so it prints them as pending;
 follow them in OpenCTI under the OWASP Amass connector. Amass registers
 with one ID shared by every Amass; name another in `connector_id` to tell
 several apart. It only adds: it reads nothing back and deletes nothing.
+
+## A MISP event, for threat intelligence sharing
+
+```bash
+amass export misp -org "Example Corp" -o event.json
+amass export misp -org "Example Corp" -to misp
+```
+
+`misp` writes the subject's assets and findings as one
+[MISP](https://www.misp-project.org/) event. What it carries is the
+organization's own attack surface, not indicators of compromise, so no
+attribute is ever marked for detection (`to_ids` is off on every one) and
+Amass never publishes the event.
+
+| Asset | MISP attribute |
+|---|---|
+| A name | `hostname` |
+| A domain | `domain` |
+| An address or a network | `ip-dst` |
+| An autonomous system | `AS` |
+| A web address | `url` |
+| Software, a certificate, a bucket | `text` |
+
+A service is a `hostname|port` attribute, or an `ip-dst|port` one when its
+host is an address. A finding is a `text` attribute, and a vulnerability it
+rests on a `vulnerability` attribute with its CVE. People, accounts and
+organizations are not written. `-include assets` or `-include findings`
+writes one part alone, and `-tlp` tags the event `tlp:amber` unless you name
+another mark (`none` for no tag).
+
+### Put the event into MISP
+
+Say where MISP is, and who the event reaches:
+
+```yaml
+options:
+  export:
+    misp:
+      url: "https://misp.example.com"
+      distribution: "0"
+```
+
+| `distribution` | Who the event reaches |
+|---|---|
+| `0` | Your organisation only (when not set) |
+| `1` | This community |
+| `2` | Connected communities |
+| `3` | All communities |
+| `4` | The sharing group whose ID `sharing_group` gives |
+
+Store the API key of a user allowed to add and edit events:
+
+```bash
+read -rs V && printf '%s' "$V" | \
+  amass secrets set -set export MISP apikey
+```
+
+The first run creates the subject's event and every run after updates
+it: the event and each attribute keep the same ID, so what is new is
+added and what MISP holds is kept. Nothing is removed. The command prints
+the event's ID and how many attributes it carries; publish it from MISP
+when you choose to share it. Add `-o <file>` to keep a copy of what was
+sent.
 
 ## A SARIF log, for vulnerability management
 
