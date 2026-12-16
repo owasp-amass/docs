@@ -292,7 +292,7 @@ the Asset Database's encrypted store. See
   system: `scope` is the path of the engagement's scope file, which
   holds the exports that aim other tools, such as `amass export targets`
   and `amass export nmap`, to what a test may touch. See
-  [The engagement's scope file](../usage/export.md#the-engagements-scope-file).
+  [The engagement's scope file](../usage/export/tools.md#the-engagements-scope-file).
 - `ai` (object): Optional model settings for `amass ai` and the MCP server;
   enumeration needs no model, and nothing here turns AI on by itself. See
   [`options.ai`](#optionsai) below.

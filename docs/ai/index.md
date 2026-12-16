@@ -61,7 +61,7 @@ so an AI assistant can explore the Asset Database on your behalf:
 - `chart` — draw a domain's or an organization's numbers as a picture: its
   assets by type, services by port or software, certificate findings,
   reliance on one provider, or changes (see
-  [charts](../usage/export.md#charts)).
+  [charts](../usage/export/reports.md#charts)).
 - `export_findings` — give the findings as records, most severe first, for
   a ticket, a report or another tool (see
   [exports](../usage/export.md)). It sends nothing anywhere.

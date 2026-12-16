@@ -170,7 +170,18 @@ nav:
       - attack: usage/lenses/attack-paths.md
     - Database Hygiene: usage/db.md
     - Review: usage/review.md
-    - Exports: usage/export.md
+    - Exports:
+      - Overview: usage/export.md
+      - SIEMs: usage/export/siem.md
+      - Inventory: usage/export/inventory.md
+      - CMDBs: usage/export/cmdb.md
+      - Cloud: usage/export/cloud.md
+      - Threat intelligence: usage/export/threat-intel.md
+      - Vulnerabilities: usage/export/vulnerabilities.md
+      - Alerts: usage/export/alerts.md
+      - Tickets: usage/export/tickets.md
+      - Testing tools: usage/export/tools.md
+      - Reports: usage/export/reports.md
     - Other Subcommands:
       - Overview: usage/tools.md
       - Association Walks: usage/assoc.md

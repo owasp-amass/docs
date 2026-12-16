@@ -23,7 +23,7 @@ docker compose version
 ```
 
 Then set up the stack as
-[Your first enumeration](first-enumeration.md#containerized-execution-within-docker-compose)
+[Your first enumeration](first-enumeration.md#1-install-amass)
 describes, and run an enumeration so that Amass holds something to
 export.
 
@@ -50,7 +50,7 @@ These write `output/names.txt`, `output/example.xml` and
   `AMASS_GID` in the stack's `.env` to your user's IDs (`id -u`,
   `id -g`) and build the images again.
 - **A scope file goes in the `config` folder**, beside `config.yaml`, as
-  [the engagement's scope file](../usage/export.md#the-engagements-scope-file)
+  [the engagement's scope file](../usage/export/tools.md#the-engagements-scope-file)
   explains.
 
 ## Hand each export to its tool
@@ -101,13 +101,13 @@ faraday-cli tool report -w q1_external output/example.csv
 ```
 
 Amass can also send the findings to Faraday itself, with `-to faraday`:
-see [Exports](../usage/export.md#send-the-findings-to-a-faraday-workspace).
+see [Exports](../usage/export/reports.md#send-the-findings-to-a-faraday-workspace).
 
 The Burp scope, the ZAP context and the BloodHound graph are loaded in
 each tool's own window. [Exports](../usage/export.md) says where:
 
-- [A Burp scope and a ZAP context](../usage/export.md#a-burp-scope-and-a-zap-context)
-- [A BloodHound graph](../usage/export.md#a-bloodhound-graph)
+- [A Burp scope and a ZAP context](../usage/export/tools.md#a-burp-scope-and-a-zap-context)
+- [A BloodHound graph](../usage/export/tools.md#a-bloodhound-graph)
 
 !!! note "BloodHound on Kali"
     Kali packages BloodHound Community Edition from Kali 2025.3 on.

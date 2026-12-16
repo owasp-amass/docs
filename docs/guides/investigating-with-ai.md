@@ -120,7 +120,7 @@ and findings as a BloodHound graph, and `export_report` the findings for
 a pentest report in SysReptor or Faraday. `export_wordlist` gives the
 words the subject uses, for a tool that guesses names or pages. All of
 them are held to the
-[engagement's scope file](../usage/export.md#the-engagements-scope-file)
+[engagement's scope file](../usage/export/tools.md#the-engagements-scope-file)
 when you have configured one, and say so when you have not.
 
 ## Review what it proposes
