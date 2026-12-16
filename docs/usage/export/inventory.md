@@ -154,7 +154,11 @@ and `amass` each say for a disagreement, and when Amass last saw the asset.
 Write the result to a file with `-o`, as JSON Lines or CSV, and open it in
 the graph explorer with **File** › **Open differences…**. The reconcile
 window lists the differences under their kind; click one to draw its asset
-and see its details, or a heading to light all of them. The file is read
+and see its details, or a heading to light all of them. The assets it names
+that are drawn get a dashed ring: red for an address a cloud account no
+longer holds that names still point at, orange where the inventory and
+Amass disagree, and yellow for what the inventory does not list. The 2D
+drawing shows the rings; the 3D one does not. The file is read
 in your browser: it is not sent to Amass, and it is not kept once the page
 is closed. **View** › **Overlays** › **Reconcile** (or **i**) opens the
 window again.

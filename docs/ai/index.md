@@ -103,6 +103,11 @@ another engine on the same database is already enumerating that scope,
 [several engines on one database](../engine/index.md#several-engines-on-one-database)).
 `list_data_sources` shows which data sources have keys and where each comes from,
 and `add_data_source_key` gives you a one-time local page to enter a key.
+`export_check` says which of the systems Amass exports to are set up and
+answer, as [`amass export check`](../usage/export.md#check-what-is-set-up)
+does: it asks each that can be asked with a request that only reads, using
+your stored credentials, and never repeats them. Only the operator's
+connection has it, since it contacts those systems.
 
 ## Configuration assistant
 

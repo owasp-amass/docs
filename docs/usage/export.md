@@ -122,6 +122,11 @@ with `amass export` and `-to`, which you run. There is no tool for
 `amass reconcile`, which compares with a file on your own disk, or a
 system or an account read with your own credentials.
 
+On the operator's connection, the `export_check` tool tells an assistant
+what [`amass export check`](#check-what-is-set-up) tells you: which
+systems are set up and answer. It contacts them as the command does, with
+requests that only read, and never gives the assistant a credential.
+
 ## With the Compose stack
 
 With the Compose stack, the `export` service writes to standard output, or
