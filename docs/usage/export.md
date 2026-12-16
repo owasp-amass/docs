@@ -10,6 +10,36 @@ findings for a pentest report in SysReptor or Faraday, and draws charts of
 it. It only reads the [Asset Database](../asset_db/index.md): nothing is
 collected, and nothing there is changed.
 
+## Check what is set up
+
+```bash
+amass export check
+amass export check -to misp,github
+```
+
+`check` makes each system the exports send to or read from as the export
+would, from the configuration and the stored secrets, and says what it
+found:
+
+| State | Meaning |
+|---|---|
+| `ok` | It answers, and takes the credentials |
+| `ready` | It is set up; it was not contacted, since the only way to reach it is to send to it (a chat channel, PagerDuty, a webhook, a SIEM's collector) |
+| `unreachable` | It is set up, and did not answer or refused the credentials: what it said is shown |
+| `problem` | A setting is wrong or a secret is missing |
+| `not set up` | It has no settings or secrets (shown for a system `-to` names) |
+
+To ask a system, `check` makes one read that changes nothing, such as
+asking MISP its version or GitHub for the repository. It sends nothing and
+changes nothing. A system with no settings and no secrets is only counted,
+unless `-to` names it, and then `check` says what it lacks. AWS and Google
+Cloud accounts are also set up by the credentials their own tools read
+from the environment, so `check` asks them when those are there.
+
+The command fails when a system that is set up, or named, is not usable,
+so a script or a CI job can run it before an export. `-format jsonl`
+writes one JSON object a system.
+
 ## Findings, for a SIEM
 
 ```bash
