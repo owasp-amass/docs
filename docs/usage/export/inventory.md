@@ -149,6 +149,16 @@ The schema is `amass.difference/1`. Each record has `difference`, `reason`,
 `kind`, `asset`, the `row` of your file that lists it, what the `inventory`
 and `amass` each say for a disagreement, and when Amass last saw the asset.
 
+### In the explorer
+
+Write the result to a file with `-o`, as JSON Lines or CSV, and open it in
+the graph explorer with **File** › **Open differences…**. The reconcile
+window lists the differences under their kind; click one to draw its asset
+and see its details, or a heading to light all of them. The file is read
+in your browser: it is not sent to Amass, and it is not kept once the page
+is closed. **View** › **Overlays** › **Reconcile** (or **i**) opens the
+window again.
+
 ## What a scan covered
 
 ```bash

@@ -61,9 +61,12 @@ operator's connection, an asset with no owner has a **Look up the owner**
 button: Amass asks the registry for the missing registration right away, in
 a small run that does only that lookup, and shows the owner it names. An
 asset's details also draw a whole view of it in place of the drawing: what
-it controls, or where its names are hosted. The panel on the left turns on
-the signals that tie domains, networks and unattributed assets to the
-organization, a time view of what is new, and its **attack paths**. The
+it controls, or where its names are hosted. The panel on the left shows and
+hides asset types and relations, colours by owner, and holds a time view of
+what is new. **View** › **Overlays** opens a window for each overlay: the
+signals that tie domains, networks and unattributed assets to the
+organization (**g**), its **attack paths** (**p**), the review (**r**) and
+the differences from your inventory (**i**). The
 answer also links the drawing as files for Gephi, Cytoscape, yEd, Graphviz
 and NetworkX, and the explorer's **File** menu exports whatever it shows in
 the same formats.
@@ -72,8 +75,11 @@ The rest is in the explorer's menu bar. **View** switches 2D and 3D, the
 colour scheme and the layout, and whether the names of what is around the
 selection pop up whatever the zoom. **Chart** draws a chart under the
 drawing, **Go** goes back to the last focus, draws a whole view and lists
-where you have been, and **Window** opens the review window and shows or
-hides the panes. Press Alt and a menu's first letter to open it; **Help**
+where you have been, and **Window** lists the overlays' windows and shows
+or hides the panes. **File** also opens a file of differences that
+`amass reconcile -o` wrote
+([in the explorer](../usage/export/inventory.md#in-the-explorer)), read in
+your browser and kept nowhere. Press Alt and a menu's first letter to open it; **Help**
 lists the single keys, such as **d** for 2D or 3D.
 
 The explorer has three colour schemes, the same in 2D and 3D: **Control
