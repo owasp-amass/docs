@@ -114,6 +114,40 @@ The exports it runs are `findings`, `changes`, `inventory`, `stix`, `misp`,
 system or a list of them; alerts go to every destination listed at once,
 each remembering what it was told.
 
+### After every enumeration
+
+```bash
+amass export run -watch -apply
+```
+
+`-watch` keeps the command running. Each time an enumeration finishes, it
+does the deliveries for each domain the enumeration was asked about, as
+`amass export run -d <domain> -apply` would. It finds enumerations in the
+[collection runs](../asset_db/collection_runs.md) Amass records in the
+database, so it sees those started from the command line and those started
+by an assistant alike.
+
+- **Only finished enumerations count.** One that was stopped with work
+  left is passed over.
+- **It starts from now.** The first time it runs, it delivers only for
+  enumerations that finish after that. It keeps its place in
+  `export-run.json` beside the review journal, so a restart neither
+  repeats a delivery nor misses one.
+- **A failure is said, not retried.** A delivery that fails is named in
+  its output, and the watcher goes on; trying again would send twice what
+  went.
+- **Without `-apply` it previews**, as `amass export run` does.
+- **Each domain's deliveries have `-timeout`**, eight minutes unless you
+  give another.
+
+With the Compose stack, the `deliver` service runs it with `-apply`. It is
+in its own profile, so nothing starts it until you do:
+
+```bash
+docker compose --profile deliver up -d deliver
+docker compose logs -f deliver
+```
+
 ## Through an assistant
 
 An assistant connected to the [MCP server](../ai/index.md) can ask for the
