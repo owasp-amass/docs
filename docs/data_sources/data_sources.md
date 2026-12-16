@@ -56,6 +56,29 @@ An address is given a position only when the geocoder finds it at its own
 house number, in one place. An address it finds more than once, or only at
 another number, is left without one.
 
+## :material-ip-network-outline: Where an IP address is
+
+Two keyless data sources place each IP address of the run's footprint in a
+city, stored as a GeoLocation the address links to, with an uncertainty of
+25 km. Each source's position is kept, so where they disagree you see both.
+They run on their own; there's nothing to set up.
+
+- **DB-IP** looks the address up in DB-IP's free IP to City Lite database.
+  The engine downloads the database (about 130 MB) into the Amass output
+  directory the first time it needs it and the next month's once it's out.
+  Addresses are looked up in the file, so none is sent anywhere.
+  [IP Geolocation by DB-IP](https://db-ip.com), under the Creative Commons
+  Attribution 4.0 licence.
+- **RIPE-IPmap** asks the RIPE NCC's IPmap service, at most once a second.
+  On every run it asks only the engines that read what is already known.
+  On an active run (`-active`) it also asks the engines that have RIPE
+  Atlas probes ping the address, and only about an address your scope
+  names itself.
+
+An address placed only in a country, without a city, is left without a
+position. A position from an IP address is never taken for a street
+address's.
+
 ## :material-storefront-outline: What is at a street address
 
 Once an address has a position, **Overture-Places** looks for the places
