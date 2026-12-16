@@ -994,11 +994,12 @@ nothing twice.
 | `slack` | A message listing the new findings, through an incoming webhook |
 | `teams` | A card listing the new findings, through a Workflows webhook |
 | `pagerduty` | One event for each new finding, which PagerDuty turns into an alert |
+| `webhook` | Signed JSON for an automation platform (a SOAR such as Tines, Torq or Shuffle) to act on |
 
 | Flag | Meaning |
 |---|---|
 | `-d <domain>` or `-org <name>` | The subject whose findings are sent |
-| `-to <destination>` | `slack`, `teams` or `pagerduty`, or several separated by commas |
+| `-to <destination>` | `slack`, `teams`, `pagerduty` or `webhook`, or several separated by commas |
 | `-apply` | Send. Without it, what would be sent is printed and nothing is sent |
 | `-min-severity <severity>` | The least severe finding sent: `high` (when not given), `medium`, `low` or `info` |
 | `-proposals` | Send the proposals newly awaiting review in place of a subject's findings |
@@ -1017,6 +1018,7 @@ read -rs V && printf '%s' "$V" | \
 | `slack` | `Slack secret`: the incoming webhook's address |
 | `teams` | `Teams secret`: the Workflows webhook's address |
 | `pagerduty` | `PagerDuty apikey`: the integration's routing key (Events API v2) |
+| `webhook` | `Webhook secret`: the webhook's address; and `Webhook apikey`: the key requests are signed with, at least 16 characters |
 
 A webhook's address lets anyone who has it post to the channel, so it is
 stored as a secret and never written in the configuration file. Slack and
@@ -1032,6 +1034,39 @@ options:
 
 `url` is for an account outside the US region. `resolve` lets a finding
 that is gone resolve its alert; without it nothing is ever resolved.
+
+### A signed webhook, for automation
+
+`-to webhook` posts JSON to a webhook of your own, such as a Tines, Torq or
+Shuffle workflow's, fifty findings a request:
+
+```json
+{
+  "schema": "amass.alert/1",
+  "event": "findings",
+  "subject": "example.com",
+  "sent_at": "2026-12-15T12:00:00Z",
+  "findings": [
+    {"fingerprint": "…", "severity": "high", "headline": "…",
+     "title": "…", "asset": "…", "rule": "…", "fix": "…"}
+  ]
+}
+```
+
+A finding that is gone is told as an event `resolved`, with the
+fingerprints of what went in `resolved`, so that a workflow can close what
+it opened. Each request is signed, so that the workflow can tell it came
+from Amass and was not replayed:
+
+| Header | What it holds |
+|---|---|
+| `X-Amass-Timestamp` | When the request was made, in Unix seconds |
+| `X-Amass-Signature` | `sha256=` and the hex of HMAC-SHA256, keyed with `Webhook apikey`, of the timestamp, a dot and the body |
+| `X-Amass-Event` | `findings` or `resolved` |
+| `X-Amass-Delivery` | The same for the same findings of the same subject, to drop a repeat |
+
+Compute the signature over the body exactly as it arrived, compare it in
+constant time, and refuse a timestamp more than a few minutes old.
 
 How it avoids repeats, and what else to know:
 
@@ -1079,7 +1114,7 @@ itself aren't sent. With PagerDuty and `resolve` on, a proposal decided
 since it was sent resolves its alert. What each destination was told of
 proposals is remembered apart from any subject's findings.
 
-## Tickets, in Jira or ServiceNow
+## Tickets, in Jira, ServiceNow, GitHub or GitLab
 
 ```bash
 amass export tickets -org "Example Corp" -to jira
@@ -1099,7 +1134,7 @@ a ticket, and what state they gave it, stay theirs.
 | Flag | Meaning |
 |---|---|
 | `-d <domain>` or `-org <name>` | The subject whose findings get tickets |
-| `-to <system>` | `jira` or `servicenow` |
+| `-to <system>` | `jira`, `servicenow`, `github` or `gitlab` |
 | `-apply` | Create and comment. Without it, what would be done is printed |
 | `-min-severity <severity>` | The least severe finding ticketed: `high` (when not given), `medium`, `low` or `info` |
 | `-vuln-data <file>` | The vulnerability data the vulnerable-software findings use |
@@ -1175,6 +1210,33 @@ changes are added as work notes. With `amass export tickets`,
 `-to servicenow` means these tickets; with `amass export inventory` it
 means the CMDB.
 
+### Issues in GitHub or GitLab
+
+```yaml
+options:
+  export:
+    github:
+      repository: "acme/security"
+    gitlab:
+      project: "acme/security"
+```
+
+```bash
+amass export tickets -org "Example Corp" -to github -apply
+amass export tickets -org "Example Corp" -to gitlab -apply
+```
+
+`repository` is the GitHub repository's owner and name, and `project` the
+GitLab project's path or its number. Name `url` for GitHub Enterprise
+Server (`https://<host>/api/v3`) or a GitLab instance of your own. Store a
+token that can write issues: `GitHub apikey`, or `GitLab apikey` with the
+`api` scope.
+
+Each issue is labeled `amass` and with the ticket's key, which is how
+Amass finds it again, open or closed; changes are added as comments. What
+an issue says is escaped, so a name or a banner from the systems Amass
+observed cannot mention someone, link anywhere or refer to another issue.
+
 ### Closing tickets
 
 By default Amass never closes a ticket. To have it close a ticket whose
@@ -1188,6 +1250,10 @@ options:
     servicenow:
       ticket_close_state: "7"
       ticket_close_code: "Resolved"
+    github:
+      close: "true"
+    gitlab:
+      close: "true"
 ```
 
 - **Jira:** `close_transition` is the transition that closes an issue,
@@ -1202,6 +1268,8 @@ options:
   incident. `ticket_close_code` is the resolution code, when the instance
   asks for one. The work note is also written as the resolution notes,
   in the same change.
+- **GitHub and GitLab:** `close: "true"` has Amass comment and close the
+  issue, on GitHub as completed.
 
 A ticket made while closing is on says that Amass closes it when it no
 longer reports what it is about. A preview says which tickets it would
