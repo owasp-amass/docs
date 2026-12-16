@@ -19,12 +19,13 @@ nothing twice.
 | `slack` | A message listing the new findings, through an incoming webhook |
 | `teams` | A card listing the new findings, through a Workflows webhook |
 | `pagerduty` | One event for each new finding, which PagerDuty turns into an alert |
+| `soar` | One container for each new finding in Splunk SOAR, holding an artifact for its asset |
 | `webhook` | Signed JSON for an automation platform (a SOAR such as Tines, Torq or Shuffle) to act on |
 
 | Flag | Meaning |
 |---|---|
 | `-d <domain>` or `-org <name>` | The subject whose findings are sent |
-| `-to <destination>` | `slack`, `teams`, `pagerduty` or `webhook`, or several separated by commas |
+| `-to <destination>` | `slack`, `teams`, `pagerduty`, `soar` or `webhook`, or several separated by commas |
 | `-apply` | Send. Without it, what would be sent is printed and nothing is sent |
 | `-min-severity <severity>` | The least severe finding sent: `high` (when not given), `medium`, `low` or `info` |
 | `-proposals` | Send the proposals newly awaiting review in place of a subject's findings |
@@ -43,6 +44,7 @@ read -rs V && printf '%s' "$V" | \
 | `slack` | `Slack secret`: the incoming webhook's address |
 | `teams` | `Teams secret`: the Workflows webhook's address |
 | `pagerduty` | `PagerDuty apikey`: the integration's routing key (Events API v2) |
+| `soar` | `SOAR apikey`: an automation user's token |
 | `webhook` | `Webhook secret`: the webhook's address; and `Webhook apikey`: the key requests are signed with, at least 16 characters |
 
 A webhook's address lets anyone who has it post to the channel, so it is
@@ -59,6 +61,53 @@ options:
 
 `url` is for an account outside the US region. `resolve` lets a finding
 that is gone resolve its alert; without it nothing is ever resolved.
+
+### Splunk SOAR
+
+`-to soar` gives each new finding to Splunk SOAR through its REST API, as
+a container holding one artifact for the asset the finding is about:
+
+```bash
+amass export alerts -org "Example Corp" -to soar -apply
+```
+
+```yaml
+options:
+  export:
+    soar:
+      url: "https://soar.example.com"
+      label: "events"
+      resolve: "true"
+```
+
+`url` is the SOAR instance. `label` is the label the containers are
+given, `events` when it is not set; give one your playbooks run on.
+`tenant` is the tenant's number, where tenants are on. `resolve` closes
+the container of a finding that is gone; without it nothing is closed.
+
+The secret is the token of an automation user (**Administration** ›
+**User Management** › **Users**), which needs to create and edit
+containers:
+
+```bash
+read -rs V && printf '%s' "$V" | \
+  amass secrets set -set export SOAR apikey
+```
+
+- **A finding is one container.** Its source data identifier is the
+  finding's fingerprint, so SOAR refuses a second container for it, and a
+  run never makes two, even with the memory of what was sent gone.
+- **The artifact names the asset as playbooks look for it.** An address is
+  `destinationAddress`, a URL `requestURL` and a host name
+  `destinationDnsDomain`, with the port of the service it was found on as
+  `destinationPort`. The rule, the vulnerability and the subject are the
+  custom strings `cs1`, `cs2` and `cs3`, and the whole finding is in the
+  artifact's `data`.
+- **Severity** is SOAR's `high`, `medium` or `low`; Amass's `info` is
+  `low`.
+- [`amass export check -to soar`](../export.md#check-what-is-set-up) asks
+  the instance for one container, which shows the token works without
+  making one.
 
 ### A signed webhook, for automation
 

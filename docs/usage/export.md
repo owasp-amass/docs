@@ -24,7 +24,8 @@ collected, and nothing there is changed.
 | MISP | Puts in an event | `amass export misp -to misp` | [Threat intelligence](export/threat-intel.md#a-misp-event-for-threat-intelligence-sharing) |
 | DefectDojo | Imports the findings as a SARIF log | `amass export sarif -to defectdojo` | [Vulnerabilities](export/vulnerabilities.md) |
 | Slack, Microsoft Teams, PagerDuty | Tells people of new findings | `amass export alerts -to slack` | [Alerts](export/alerts.md) |
-| A SOAR or other automation platform | Sends new findings as signed JSON | `amass export alerts -to webhook` | [Alerts](export/alerts.md#a-signed-webhook-for-automation) |
+| Splunk SOAR | Opens a container for each new finding, and closes it when the finding is gone | `amass export alerts -to soar` | [Alerts](export/alerts.md#splunk-soar) |
+| Another SOAR or automation platform | Sends new findings as signed JSON | `amass export alerts -to webhook` | [Alerts](export/alerts.md#a-signed-webhook-for-automation) |
 | Jira, ServiceNow, GitHub, GitLab | Opens, updates and closes a ticket for each finding | `amass export tickets -to jira` | [Tickets](export/tickets.md) |
 | Scanners, Burp Suite, ZAP | Writes target lists, a scan file, a scope or a context | `amass export targets` | [Testing tools](export/tools.md) |
 | ATT&CK Navigator, BloodHound | Writes a layer, or a graph | `amass export navigator` | [Testing tools](export/tools.md#an-attck-navigator-layer) |
