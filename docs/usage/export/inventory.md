@@ -157,8 +157,8 @@ window lists the differences under their kind; click one to draw its asset
 and see its details, or a heading to light all of them. The assets it names
 that are drawn get a dashed ring: red for an address a cloud account no
 longer holds that names still point at, orange where the inventory and
-Amass disagree, and yellow for what the inventory does not list. The 2D
-drawing shows the rings; the 3D one does not. The file is read
+Amass disagree, and yellow for what the inventory does not list, in 2D
+and in 3D alike. The file is read
 in your browser: it is not sent to Amass, and it is not kept once the page
 is closed. **View** › **Overlays** › **Reconcile** (or **i**) opens the
 window again.
