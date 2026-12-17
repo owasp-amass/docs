@@ -252,6 +252,11 @@ the Asset Database's encrypted store. See
   the engine asks it at most once a second, however many enumerations run,
   and asks about each address only once. A server of your own is asked up to
   ten times a second.
+- `photon_url` (URL, no default): a Photon geocoding server of your own. It
+  gives a precise position, such as a photo's GPS position, its street
+  address when Nominatim gives none: one with a house number within 50 m.
+  Photon's public demonstration server isn't for an application's use, so
+  nothing is asked unless this is set.
 - `probe_printer_ports` (bool, default `false`): let the active probes that
   send data reach TCP ports 9100 to 9107 when `scope.ports` lists them. These
   probes send HTTP requests, TLS handshakes and protocol hellos. A printer on

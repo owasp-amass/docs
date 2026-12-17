@@ -60,7 +60,9 @@ It works the other way too: a precise position is given the street address
 Nominatim finds there. A precise position is one a photo records (the GPS
 position in a picture inside a PDF or Office file) with an uncertainty of
 50 m or less. The address is kept only when it has a house number within
-50 m of the position. A position from an IP address is never used.
+50 m of the position. A position from an IP address is never used. When
+Nominatim finds no address, a **Photon** server of your own is asked, if
+you set `photon_url` under `options`.
 
 !!! note
     A photo's position can be a private home, such as a staff member's photo
