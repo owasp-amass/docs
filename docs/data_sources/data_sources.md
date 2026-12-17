@@ -60,7 +60,10 @@ It works the other way too: a precise position is given the street address
 Nominatim finds there. A precise position is one a photo records (the GPS
 position in a picture inside a PDF or Office file) with an uncertainty of
 50 m or less. The address is kept only when it has a house number within
-50 m of the position. A position from an IP address is never used. When
+50 m of the position. An organization's headquarters position from
+Wikidata counts too, when Wikidata gives its precision as 50 m or better;
+without a precision it may be a city's, and isn't used. A position from an
+IP address is never used. When
 Nominatim finds no address, a **Photon** server of your own is asked, if
 you set `photon_url` under `options`. When neither finds one, **OpenCage**
 is asked, if you give it a key (`amass secrets set OpenCage apikey`).
@@ -115,6 +118,21 @@ Each source's country is kept with the address. When they name different
 countries, the address's details in the explorer and the `get_asset` tool
 say so: "The sources disagree: DB-IP and RIPE-IPmap say US; the network's
 own geofeed says DE."
+
+## :material-office-building-marker-outline: Facilities and headquarters
+
+Two data sources give positions straight from the record, with no
+geocoder involved:
+
+- **PeeringDB** lists the facilities (data centres and colocation sites)
+  each network is present at. For an autonomous system the run reaches,
+  Amass stores up to 50 of them, each with its street address, the
+  position PeeringDB gives it, and the organization operating it. A
+  facility's operator is a provider the network uses, not its owner.
+- **Wikidata** gives an organization's headquarters: the street address at
+  the position Wikidata records, or the position alone when Wikidata names
+  no street address. Wikidata's precision becomes the position's
+  uncertainty.
 
 ## :material-storefront-outline: What is at a street address
 

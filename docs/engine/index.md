@@ -507,7 +507,7 @@ writes no line.
 |:--|:--|:--|
 | `searches scraped` | Bing, DNSHistory, DuckDuckGo, RapidDNS, SiteDossier | searches that gave names in scope (`with_names`), gave none (`no_names`) or were refused or failed (`not_served`), with the `pages` served and the `names` found |
 | `autonomous system prefixes fetched` | GitHub-IPVerse | autonomous systems `answered` and `not_served`, and the `netblocks` read |
-| `autonomous systems looked up` | PeeringDB | `operators` stored, autonomous systems PeeringDB does not list (`not_listed`), lookups with `no_answer`, and the operators' `other_networks` |
+| `autonomous systems looked up` | PeeringDB | `operators` stored, autonomous systems PeeringDB does not list (`not_listed`), lookups with `no_answer`, the operators' `other_networks`, and the `facilities` the networks are present at |
 | `reputation lists checked` | Spamhaus-DROP, Tor-Exit-List, FireHOL | `addresses` and `netblocks` checked, how many were `listed`, and checks made when the lists could not be downloaded (`no_list`) |
 | `names altered` | FQDN-Alterations | `names` that guesses were made from, the `guesses` DNS was asked about, and how many of them exist (`resolved`) |
 

@@ -78,6 +78,11 @@ street_address" }
 org --o locrel
 locrel --> loc
 
+geo["GeoLocation"]
+georel@{ shape: braces, label: "hq_location" }
+org --o georel
+georel --> geo
+
 org2["Organization"]
 orgrel@{ shape: braces, label: "subsidiary
 org_unit" }
@@ -113,6 +118,7 @@ funding --> person
 | [`SimpleRelation`](../relations/simple_relation.md) | `id` | [`Identifier`](./identifier.md) | Links the organization to alternative identifiers |
 | [`SimpleRelation`](../relations/simple_relation.md) | `legal_address` | [`StreetAddress`](./street_address.md) | Links the organization to its legal street address |
 | [`SimpleRelation`](../relations/simple_relation.md) | `hq_address` | [`StreetAddress`](./street_address.md) | Links the organization to the street address of its headquarters |
+| [`SimpleRelation`](../relations/simple_relation.md) | `hq_location` | [`GeoLocation`](./geo_location.md) | Links the organization to the position of its headquarters, when a source gives the position without a street address |
 | [`SimpleRelation`](../relations/simple_relation.md) | `street_address` | [`StreetAddress`](./street_address.md) | Links the organization to a street address it is at, other than its legal or headquarters address |
 | [`SimpleRelation`](../relations/simple_relation.md) | `subsidiary` | `Organization` | Links the organization to one of its child organizations |
 | [`SimpleRelation`](../relations/simple_relation.md) | `org_unit` | `Organization` | Links the organization to one of its sectors or departments that is externally visible |

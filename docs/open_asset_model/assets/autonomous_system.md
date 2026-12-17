@@ -62,6 +62,11 @@ cr["ContactRecord (e.g. a PeeringDB organization page)"]
 contactrel@{ shape: braces, label: "contact"}
 asn --o contactrel
 contactrel --> cr
+
+fac["ContactRecord (e.g. a PeeringDB facility page)"]
+facrel@{ shape: braces, label: "facility"}
+asn --o facrel
+facrel --> fac
 ```
 
 ---
@@ -71,6 +76,7 @@ contactrel --> cr
 | [`SimpleRelation`](../relations/simple_relation.md) | `announces` | [`Netblock`](./netblock.md) | Links an IPAddress to its DNS name used in PTR records |
 | [`SimpleRelation`](../relations/simple_relation.md) | `registration` | [`AutnumRecord`](./autnum_record.md) | Links a ASN to its associated registration data |
 | [`SimpleRelation`](../relations/simple_relation.md) | `contact` | [`ContactRecord`](./contact_record.md) | The operator record the network keeps about itself in PeeringDB: the organization running it, its website and address |
+| [`SimpleRelation`](../relations/simple_relation.md) | `facility` | [`ContactRecord`](./contact_record.md) | A facility (a data centre or colocation site) the network is present at, as PeeringDB lists it: its address and position and the organization operating it |
 
 ---
 

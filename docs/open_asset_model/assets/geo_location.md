@@ -54,6 +54,7 @@ relations. It is reached through:
 | [`IPAddress`](./ip_address.md) | `geolocation` | Where a geolocation source places the address |
 | [`StreetAddress`](./street_address.md) | `geolocation` | The position of a street address |
 | [`File`](./file.md) | `contains` | A position the file records, such as the GPS position in an embedded photo's EXIF |
+| [`Organization`](./organization.md) | `hq_location` | Where the organization's headquarters are, when a source gives the position without a street address |
 
 ---
 

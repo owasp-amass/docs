@@ -17,7 +17,9 @@ When a site is hosted in the cloud, those records name the hosting provider, not
 the company, so Amass also looks the company up from the domain itself:
 
 - **Wikidata** — the entity whose official website is the domain, with its name,
-  country and Legal Entity Identifier (LEI). Works in any enumeration mode.
+  country, Legal Entity Identifier (LEI) and headquarters: their street
+  address at the position Wikidata gives, or the position alone when it names
+  no street address. Works in any enumeration mode.
 - **GLEIF** — the authoritative Legal Entity Identifier record (legal name,
   jurisdiction, registration ID, addresses, related entities), looked up by the
   LEI the other sources supply. Works in any mode.
