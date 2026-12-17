@@ -40,7 +40,7 @@ for the secrets key and the rest of `amass secrets`.
 
 ## :material-map-marker-outline: Where a street address is
 
-Two keyless data sources give each street address Amass finds its position
+Keyless data sources give each street address Amass finds its position
 on the map, stored as a GeoLocation the address links to. They run on their
 own; there's nothing to set up.
 
@@ -51,6 +51,11 @@ own; there's nothing to set up.
   and about each address only once. To ask your own Nominatim server instead,
   set `nominatim_url` under `options` (see
   [Configuration](../configuration/index.md)).
+- **Overture-Addresses** places an address neither of them placed, at the
+  one Overture address point with its house number and street. It asks
+  Nominatim once where the address's postal code (or else its city) is, to
+  know which part of Overture's address files to read. That area is never
+  stored, and an area too wide to read at once is skipped.
 
 An address is given a position only when the geocoder finds it at its own
 house number, in one place. An address it finds more than once, or only at
