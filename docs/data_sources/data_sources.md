@@ -66,7 +66,11 @@ you set `photon_url` under `options`. When neither finds one, **OpenCage**
 is asked, if you give it a key (`amass secrets set OpenCage apikey`).
 OpenCage takes its key only in the request's URL, so Amass never logs that
 URL, and asks OpenCage not to record the request. OpenCage's free trial is
-for testing only.
+for testing only. Last, **Overture-Addresses** takes the nearest of Overture
+Maps' address points with a house number within 50 m. It reads only the
+parts of Overture's address files near the position, as it does for
+places, and needs nothing set up. Overture's addresses come from many open
+address datasets and cover some countries fully, others in part or not yet.
 
 !!! note
     A photo's position can be a private home, such as a staff member's photo
