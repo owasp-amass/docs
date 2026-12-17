@@ -73,9 +73,11 @@ the same formats.
 
 The rest is in the explorer's menu bar. **View** switches 2D and 3D, the
 colour scheme and the layout, and whether the names of what is around the
-selection pop up whatever the zoom. **Chart** draws a chart under the
-drawing, **Go** goes back to the last focus, draws a whole view and lists
-where you have been, and **Window** lists the overlays' windows and shows
+selection pop up whatever the zoom. **Chart** draws a chart of the focus
+under the drawing, and draws it again when the focus changes; selecting an
+asset, from the drawing or from a chart, leaves it as it is. **Go** goes
+back to the last focus, draws a whole view and lists where you have been,
+and **Window** lists the overlays' windows and shows
 or hides the panes. **File** also opens a file of differences that
 `amass reconcile -o` wrote
 ([in the explorer](../usage/export/inventory.md#in-the-explorer)), read in
