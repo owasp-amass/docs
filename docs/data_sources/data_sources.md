@@ -56,6 +56,17 @@ An address is given a position only when the geocoder finds it at its own
 house number, in one place. An address it finds more than once, or only at
 another number, is left without one.
 
+It works the other way too: a precise position is given the street address
+Nominatim finds there. A precise position is one a photo records (the GPS
+position in a picture inside a PDF or Office file) with an uncertainty of
+50 m or less. The address is kept only when it has a house number within
+50 m of the position. A position from an IP address is never used.
+
+!!! note
+    A photo's position can be a private home, such as a staff member's photo
+    in a published document. Its address is stored like any other, so treat
+    those addresses with care when you share what Amass found.
+
 ## :material-ip-network-outline: Where an IP address is
 
 Two keyless data sources place each IP address of the run's footprint in a
