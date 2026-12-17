@@ -62,7 +62,11 @@ position in a picture inside a PDF or Office file) with an uncertainty of
 50 m or less. The address is kept only when it has a house number within
 50 m of the position. A position from an IP address is never used. When
 Nominatim finds no address, a **Photon** server of your own is asked, if
-you set `photon_url` under `options`.
+you set `photon_url` under `options`. When neither finds one, **OpenCage**
+is asked, if you give it a key (`amass secrets set OpenCage apikey`).
+OpenCage takes its key only in the request's URL, so Amass never logs that
+URL, and asks OpenCage not to record the request. OpenCage's free trial is
+for testing only.
 
 !!! note
     A photo's position can be a private home, such as a staff member's photo
