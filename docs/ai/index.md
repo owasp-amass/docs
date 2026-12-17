@@ -45,7 +45,9 @@ Amass can also run inference over an evidence-backed candidate file with
 Amass exposes a restricted, read-only set of graph tools through an MCP server,
 so an AI assistant can explore the Asset Database on your behalf:
 
-- `get_asset` — retrieve an entity by its database ID.
+- `get_asset` — retrieve an entity by its database ID. For an IP address it
+  also says where the sources place it, and whether the countries they name
+  disagree.
 - `list_assets` — find a bounded number of assets by type.
 - `walk_relations` — traverse a bounded neighborhood of the graph.
 - `get_evidence` — read the evidence and source behind a fact.

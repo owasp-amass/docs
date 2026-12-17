@@ -79,6 +79,22 @@ An address placed only in a country, without a city, is left without a
 position. A position from an IP address is never taken for a street
 address's.
 
+Two more sources state only a country, as a check on the others:
+
+- **Geofeed** reads the geofeed (RFC 8805) a network's registration names,
+  the owner's own statement of where its addresses are. The RDAP data source
+  keeps the feed's address with the registration. A feed's line counts only
+  for the network whose registration names the feed. Each feed is fetched at
+  most once a day. It's keyless.
+- **IPinfo** asks IPinfo Lite, IPinfo's free API, for the country. It needs a
+  free token, stored as its `apikey` as shown above
+  (`amass secrets set IPinfo apikey`).
+
+Each source's country is kept with the address. When they name different
+countries, the address's details in the explorer and the `get_asset` tool
+say so: "The sources disagree: DB-IP and RIPE-IPmap say US; the network's
+own geofeed says DE."
+
 ## :material-storefront-outline: What is at a street address
 
 Once an address has a position, **Overture-Places** looks for the places
