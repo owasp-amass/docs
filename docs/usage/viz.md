@@ -14,6 +14,31 @@ amass viz "+1 555 0100"               # any text a stored asset holds
 The link is printed on its own line, so a script can read it, and works for
 eight hours.
 
+## How the views draw relations
+
+A line between two stored assets is a stored relation: it carries the Open
+Asset Model's label and points the way the relation is stored. In the
+infrastructure view a name has a `dns_record` to its alias or its address, a
+network `contains` an address, and an autonomous system `announces` a
+network. In the address view an organization's own address relation, or a
+contact record's relations, tie it to the address.
+
+A line that stands for several stored relations, or for none, belongs to the
+view. It's dashed, and its details name the stored relations it stands for:
+
+| Line | View | What it stands for |
+| :--- | :--- | :--- |
+| `held_by` | infrastructure | The network's registration, read to the organization holding it |
+| `owns` | infrastructure | An organization's domains, to a name under one of them |
+| `announces`, dashed | infrastructure | An autonomous system announcing an address whose network isn't stored |
+| `registrant` | correlation | The domain's registration names the organization |
+| `website` | correlation | The domain is the organization's official website's |
+| in scope | correlation | The domain was named as in scope: nothing is stored |
+| listed at, its address | address | A tie whose stored relations couldn't be drawn |
+
+The signals, the proposals and the attack paths are drawn with lines of
+their own too: they describe a finding, not a stored relation.
+
 ## Where the link comes from
 
 The Amass MCP HTTP server (`amass-mcp-http`) serves the explorer, so
