@@ -360,6 +360,71 @@ a crawled page and a probed web service alike. A `Service->Crawler`
 transformation with `active: false` turns the crawler off (see
 [Transformations](../configuration/transformations.md)).
 
+### The CROWler
+
+The built-in crawler reads a page's HTML and nothing more, so it misses what
+a site builds with JavaScript.
+[The CROWler](https://github.com/pzaino/thecrowler) is a separate crawler
+that reads each page in a real browser. When your
+configuration names one (`options.crowler`), Amass uses it as the heavier
+crawler in active mode:
+
+- The built-in crawler still reads every site's home page itself. That keeps
+  an answer no browser shaped, and the check for a host that only repeats
+  another host's site.
+- The rest of the site goes to the CROWler as a source that stays on that
+  host and keeps to its robots.txt. Amass asks after the crawl in the
+  background, so the enumeration carries on meanwhile.
+- The pages the CROWler read are stored as the built-in crawler's are. Amass
+  reads each page from the HTML the browser built, just as it reads a page it
+  fetched itself: the page's links, scripts, forms, contact details,
+  generator and canonical URL.
+- Amass then removes the source again. It never touches a source it didn't
+  add: a site your CROWler already holds is left to the built-in crawler.
+
+What Amass stores of a page depends on what the CROWler keeps of it. Two
+settings in the CROWler's own configuration matter:
+
+| CROWler setting | What it keeps | Without it |
+| --- | --- | --- |
+| `crawler.collect_html` | Each page as the browser built it | Pages are stored with their titles and links only |
+| `crawler.collect_events` | The browser's network log, which names the page each stored HTML belongs to and holds the answer's headers | Pages are stored with their titles and links only |
+
+Turn both on. The engine's log says once in an enumeration what the CROWler
+doesn't give. A page's answer (its status and headers) is stored only when
+the CROWler gives the answer's status, and the log says so when it doesn't.
+Set `crawler.collect_content` to `false` as well unless you need it. With it
+on, the CROWler keeps one copy of pages whose text is the same, whatever
+their HTML.
+
+The built-in crawler is always the fallback. It crawls a site whenever the
+section can't be used, the account isn't stored, the CROWler isn't ready or
+doesn't take the site, the crawl ends in an error or reads no page, or the
+crawl isn't finished within `wait`. The engine's log says which.
+
+Two things differ from the built-in crawler. The CROWler paces its own
+browser, so Amass's pacing of probes doesn't apply to it. And its requests
+come from the CROWler's address, which is another machine's when you run the
+CROWler elsewhere.
+
+```yaml
+options:
+  crowler:
+    url: "https://crowler.example.com:8080"
+    wait: 30m
+    sites: 2
+```
+
+```bash
+read -rs NAME && printf '%s' "$NAME" | amass secrets set CROWler username
+read -rs PASS && printf '%s' "$PASS" | amass secrets set CROWler password
+```
+
+The account is one of the CROWler's own users, which its operator creates;
+the CROWler's
+[integration notes](https://github.com/pzaino/thecrowler-amass-integration)
+describe how.
+
 ### When a domain is added without you
 
 Amass adds a domain to the scope by itself only when who says so is enough,

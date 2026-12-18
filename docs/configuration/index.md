@@ -252,6 +252,29 @@ the Asset Database's encrypted store. See
   the engine asks it at most once a second, however many enumerations run,
   and asks about each address only once. A server of your own is asked up to
   ten times a second.
+- `crowler` (object, not set by default): a
+  [CROWler](https://github.com/pzaino/thecrowler), the heavier web crawler,
+  which reads a site in a browser and so finds the pages and links that only
+  JavaScript makes. The built-in crawler stays the default. It hands a site
+  to the CROWler only in active mode, and only when this section can be
+  used, the CROWler's account is stored and the CROWler answers as ready.
+  Otherwise it crawls the site itself, and the engine's log says why the
+  CROWler isn't used, so a mistake here never stops an enumeration. What is
+  stored of a page depends on two settings of the CROWler's own,
+  `crawler.collect_html` and `crawler.collect_events` (see
+  [The CROWler](../usage/index.md#the-crowler)).
+  - `url` (URL): the address of the CROWler's General API.
+  - `allow_http` (bool, default `false`): let `url` be plain HTTP, for a
+    CROWler on a trusted private network. Without it a plain HTTP address is
+    refused, since the account's password would travel in the clear.
+  - `enabled` (bool, default `true`): `false` leaves the CROWler alone.
+  - `wait` (duration from `1m` to `6h`, default `30m`): how long one site's
+    crawl may take before the built-in crawler takes the site back.
+  - `sites` (whole number from `1` to `16`, default `2`): how many sites the
+    CROWler is given at once.
+  - The account is never written here. Store it once with
+    `amass secrets set CROWler username` and
+    `amass secrets set CROWler password`.
 - `photon_url` (URL, no default): a Photon geocoding server of your own. It
   gives a precise position, such as a photo's GPS position, its street
   address when Nominatim gives none: one with a house number within 50 m.
