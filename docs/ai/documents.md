@@ -286,10 +286,22 @@ options:
       max_chunks: 20            # bounds what one reading of a document costs
 ```
 
-The key needs to be exported in the shell that starts Amass, and passed into
-the container: `docker compose run --rm -e ANTHROPIC_API_KEY ...`. It's a
-Messages API key from the Anthropic Console, which is billed separately from a
-Claude subscription.
+It's a Messages API key from the Anthropic Console, which is billed separately
+from a Claude subscription. Amass reads it from the variable `api_key_env`
+names. So you needn't export it in every shell, store it once, encrypted in
+the Asset Database with the data source keys:
+
+```bash
+read -rs KEY && printf '%s' "$KEY" | amass secrets model-key ANTHROPIC_API_KEY
+```
+
+Whenever the variable isn't set, Amass reads the stored key: the engine, the
+MCP server, the provider health checker and `amass ai` all do, given the
+secrets key. A variable that's set always wins. With Docker Compose,
+`./scripts/model-key ANTHROPIC_API_KEY` does the same.
+`amass secrets list -set models` shows which variables have a key stored,
+never the keys, and `amass secrets delete -set models ANTHROPIC_API_KEY`
+removes one.
 
 Any OpenAI-compatible API works too, hosted (such as OpenAI) or local (vLLM,
 LM Studio, llama.cpp or Ollama's `/v1` API), with `provider: compatible` and
@@ -383,7 +395,7 @@ right.
 | `provider` | | `ollama`, `compatible` or `anthropic` |
 | `endpoint` | provider default | The model's address |
 | `model` | | The model's name; required when enabled |
-| `api_key_env` | | Environment variable holding a hosted provider's key |
+| `api_key_env` | | Variable holding a hosted provider's key; a key stored with `amass secrets model-key` stands in for it when it isn't set |
 | `allow_http` | `false` | Allows plain HTTP, for a trusted private network only |
 | `model_timeout` | | Time allowed for one request, 5s to 15m |
 | `context_tokens` | `16384` | An Ollama model's context window |
