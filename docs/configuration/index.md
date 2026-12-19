@@ -269,9 +269,12 @@ the Asset Database's encrypted store. See
     refused, since the account's password would travel in the clear.
   - `enabled` (bool, default `true`): `false` leaves the CROWler alone.
   - `wait` (duration from `1m` to `6h`, default `30m`): how long one site's
-    crawl may take before the built-in crawler takes the site back.
-  - `sites` (whole number from `1` to `16`, default `2`): how many sites the
-    CROWler is given at once.
+    crawl may take once the CROWler has begun it. The time a site waits its
+    turn in the CROWler's queue doesn't count. The pages read by then are
+    kept.
+  - `sites` (whole number from `1` to `16`, not set by default): a cap on
+    how many sites a run keeps with the CROWler at once. Without it, every
+    site is handed over as soon as it is found, and the CROWler queues them.
   - The account is never written here. Store it once with
     `amass secrets set CROWler username` and
     `amass secrets set CROWler password`.

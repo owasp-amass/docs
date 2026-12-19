@@ -375,6 +375,8 @@ crawler in active mode:
 - The rest of the site goes to the CROWler as a source that stays on that
   host and keeps to its robots.txt. Amass asks after the crawl in the
   background, so the enumeration carries on meanwhile.
+- Every site is handed over as soon as Amass finds it. The CROWler queues
+  them and crawls as many at once as it has browsers.
 - A site whose home page isn't there (it answered 404 or 410) isn't handed
   over: a browser would find the same missing page. A site that answered
   another error is, because a site may turn a plain client away and still
@@ -424,11 +426,19 @@ browser, so Amass's pacing of probes doesn't apply to it. And its requests
 come from the CROWler's address, which is another machine's when you run the
 CROWler elsewhere.
 
-Match `sites` to what your CROWler crawls at once (its `crawler.max_sources`
-setting). A site handed over beyond that number only waits its turn there,
-and the time it waits counts against `wait`. The same goes for the CROWler's
-`crawler.processing_timeout`, its time for one site: keep `wait` a little
-longer than it.
+`wait` bounds one site's crawl from when the CROWler begins it. The time a
+site waits its turn in the CROWler's queue doesn't count. Keep `wait` a
+little longer than the CROWler's own time for one site, its
+`crawler.processing_timeout` setting.
+
+A run doesn't wait for the CROWler's queue forever. Once the run has had
+nothing left but background work for `options.background_hold`, a site the
+CROWler hasn't begun goes back to the built-in crawler. A crawl that has
+begun is waited for.
+
+How many sites the CROWler crawls at once is its own matter: one for each
+browser it has, up to its `crawler.max_sources` setting. Set `sites` only to
+cap how many sites a run keeps with the CROWler at once.
 
 The CROWler's `crawler.max_depth` setting decides how deep it reads a site.
 Its `crawler.max_links` setting caps a site's pages, but a cap also stops
@@ -442,7 +452,6 @@ options:
   crowler:
     url: "https://crowler.example.com:8080"
     wait: 30m
-    sites: 2
 ```
 
 ```bash
