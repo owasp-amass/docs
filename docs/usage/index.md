@@ -391,6 +391,10 @@ crawler in active mode:
 - Amass also stores what a page asked for while the browser ran it, which no
   HTML holds: the addresses the page's scripts called for data, stored as the
   page's links without their queries, and the scripts the browser loaded.
+- When the CROWler has Amass's detection rules, Amass stores the client-side
+  libraries each page was running, with the version each reported of itself
+  in the browser. See
+  [library versions](#library-versions-from-the-running-page).
 - A site's protection may send the browser a challenge in place of a page.
   Amass knows such an answer by its headers and stores nothing of it. The
   site then goes back to the built-in crawler, which asks as a plain client
@@ -463,6 +467,47 @@ The account is one of the CROWler's own users, which its operator creates;
 the CROWler's
 [integration notes](https://github.com/pzaino/thecrowler-amass-integration)
 describe how.
+
+#### Library versions from the running page
+
+A page's HTML often loads a library from a file whose name says nothing of
+its version. The running page knows: most libraries report their version in
+a property of the page, as jQuery does in `jQuery.fn.jquery`. The CROWler
+runs detection rules on every page it reads, and a rule can call a plugin in
+the page's browser. Amass's rules do that for these libraries:
+
+| Library | Read from |
+| --- | --- |
+| jQuery | `jQuery.fn.jquery` |
+| Bootstrap | `jQuery.fn.tooltip.Constructor.VERSION`, or `bootstrap.Tooltip.VERSION` |
+| AngularJS | `angular.version.full` |
+| CKEditor 4 | `CKEDITOR.version` |
+
+The plugin reads the one property a rule names and returns the version when
+there is one. It calls no function and changes nothing in the page.
+
+Amass stores each version on the page's URL as a `library` property, such as
+`jquery 3.6.0`. The services lens then lists the library with the software
+the host's crawled pages name, the vulnerable software lens checks its
+version against the CVEs that name it, and a release line its maker no
+longer supports is said to be so. Two limits apply:
+
+- AngularJS is identified and reported as unsupported, but its version isn't
+  checked for CVEs. The vulnerability data writes releases of the later
+  Angular framework under the same product name, so a version range can't
+  tell the two apart.
+- A page can report a version that isn't true, and a site can bundle a
+  library under another name. The stored property is the evidence, not proof.
+
+The Compose deployment installs the rules and the plugin when it builds the
+CROWler. For a CROWler of your own, copy two files from the
+[Compose repository](https://github.com/owasp-amass/amass-docker-compose):
+`crowler/rules/amass-libraries-ruleset.json` into a directory your CROWler's
+`rulesets` setting loads, and `crowler/plugins/amass_library_version.js`
+into one its `plugins` setting loads. Give the plugins path as a file
+pattern, such as `./plugins/*.js`: the CROWler loads nothing from a path
+that names a directory. The engine's log line for each site counts the
+libraries stored (`libraries=`).
 
 ### When a domain is added without you
 
