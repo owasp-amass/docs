@@ -389,6 +389,13 @@ crawler in active mode:
 - Amass also stores what a page asked for while the browser ran it, which no
   HTML holds: the addresses the page's scripts called for data, stored as the
   page's links without their queries, and the scripts the browser loaded.
+- A site's protection may send the browser a challenge in place of a page.
+  Amass knows such an answer by its headers and stores nothing of it. The
+  site then goes back to the built-in crawler, which asks as a plain client
+  and may be answered with the site.
+- A crawl that a time limit stops, the CROWler's own or `wait`, keeps the
+  pages it read until then. The engine's log line for the site then says why
+  the crawl stopped.
 - Amass then removes the source again. It never touches a source it didn't
   add: a site your CROWler already holds is left to the built-in crawler.
 
@@ -410,7 +417,7 @@ their HTML.
 The built-in crawler is always the fallback. It crawls a site whenever the
 section can't be used, the account isn't stored, the CROWler isn't ready or
 doesn't take the site, the crawl ends in an error or reads no page, or the
-crawl isn't finished within `wait`. The engine's log says which.
+site sent the browser a challenge. The engine's log says which.
 
 Two things differ from the built-in crawler. The CROWler paces its own
 browser, so Amass's pacing of probes doesn't apply to it. And its requests
@@ -420,10 +427,15 @@ CROWler elsewhere.
 Match `sites` to what your CROWler crawls at once (its `crawler.max_sources`
 setting). A site handed over beyond that number only waits its turn there,
 and the time it waits counts against `wait`. The same goes for the CROWler's
-`crawler.processing_timeout`: keep `wait` a little longer than it. The
-CROWler's `crawler.max_depth` and `crawler.max_links` settings decide how
-deep it reads a site and how many pages of it; the built-in crawler reads
-5 links deep and 200 pages a site.
+`crawler.processing_timeout`, its time for one site: keep `wait` a little
+longer than it.
+
+The CROWler's `crawler.max_depth` setting decides how deep it reads a site.
+Its `crawler.max_links` setting caps a site's pages, but a cap also stops
+the crawl of a site with a large menu at the first level of links. Set it to
+`0` and let `crawler.processing_timeout` bound a site instead. The CROWler
+waits 3 seconds at least for a page and between pages, whatever its `delay`
+and `interval` settings say.
 
 ```yaml
 options:
