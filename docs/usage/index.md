@@ -375,10 +375,20 @@ crawler in active mode:
 - The rest of the site goes to the CROWler as a source that stays on that
   host and keeps to its robots.txt. Amass asks after the crawl in the
   background, so the enumeration carries on meanwhile.
+- A site whose home page isn't there (it answered 404 or 410) isn't handed
+  over: a browser would find the same missing page. A site that answered
+  another error is, because a site may turn a plain client away and still
+  answer a browser.
+- When Amass found that a site has no robots.txt, it says so, and the CROWler
+  doesn't fetch the file again. The CROWler ends a crawl whose robots.txt it
+  can't read, so this keeps such sites with it.
 - The pages the CROWler read are stored as the built-in crawler's are. Amass
   reads each page from the HTML the browser built, just as it reads a page it
   fetched itself: the page's links, scripts, forms, contact details,
   generator and canonical URL.
+- Amass also stores what a page asked for while the browser ran it, which no
+  HTML holds: the addresses the page's scripts called for data, stored as the
+  page's links without their queries, and the scripts the browser loaded.
 - Amass then removes the source again. It never touches a source it didn't
   add: a site your CROWler already holds is left to the built-in crawler.
 
@@ -388,7 +398,7 @@ settings in the CROWler's own configuration matter:
 | CROWler setting | What it keeps | Without it |
 | --- | --- | --- |
 | `crawler.collect_html` | Each page as the browser built it | Pages are stored with their titles and links only |
-| `crawler.collect_events` | The browser's network log, which names the page each stored HTML belongs to and holds the answer's headers | Pages are stored with their titles and links only |
+| `crawler.collect_events` | The browser's network log, which names the page each stored HTML belongs to and holds the answer's headers and what the page asked for | Pages are stored with their titles and links only |
 
 Turn both on. The engine's log says once in an enumeration what the CROWler
 doesn't give. A page's answer (its status and headers) is stored only when
@@ -406,6 +416,14 @@ Two things differ from the built-in crawler. The CROWler paces its own
 browser, so Amass's pacing of probes doesn't apply to it. And its requests
 come from the CROWler's address, which is another machine's when you run the
 CROWler elsewhere.
+
+Match `sites` to what your CROWler crawls at once (its `crawler.max_sources`
+setting). A site handed over beyond that number only waits its turn there,
+and the time it waits counts against `wait`. The same goes for the CROWler's
+`crawler.processing_timeout`: keep `wait` a little longer than it. The
+CROWler's `crawler.max_depth` and `crawler.max_links` settings decide how
+deep it reads a site and how many pages of it; the built-in crawler reads
+5 links deep and 200 pages a site.
 
 ```yaml
 options:
