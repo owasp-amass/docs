@@ -372,6 +372,16 @@ a crawled page and a probed web service alike. A `Service->Crawler`
 transformation with `active: false` turns the crawler off (see
 [Transformations](../configuration/transformations.md)).
 
+A crawled page that lists the organization's subprocessors, the third parties
+that process personal data on its behalf, is read for them. Amass treats a page
+as such a list when its title or its address says "subprocessor" (or
+"sub-processor"), and reads the tables on it. In each table, the column whose
+heading names subprocessors, or else vendors, entities, companies, providers or
+names, gives one third party a row. Each is stored as an Organization the page's
+URL names (`URL --subprocessor--> Organization`), at most 100 from a page. A
+list written as anything but a table, such as cards on a trust-center page, is
+not read. Both crawlers do this, the built-in crawler and the CROWler.
+
 ### The CROWler
 
 The built-in crawler reads a page's HTML and nothing more, so it misses what

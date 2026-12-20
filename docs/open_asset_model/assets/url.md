@@ -119,6 +119,11 @@ target["URL (redirect target)"]
 rdRel@{ shape: braces, label: "redirects_to" }
 url --o rdRel
 rdRel --> target
+
+vendor["Organization (subprocessor)"]
+spRel@{ shape: braces, label: "subprocessor" }
+url --o spRel
+spRel --> vendor
 ```
 
 ---
@@ -139,6 +144,7 @@ rdRel --> target
 | [`SimpleRelation`](../relations/simple_relation.md) | `shares_credentials` | [`FQDN`](./fqdn.md) | A site the Digital Asset Links file at this URL (`/.well-known/assetlinks.json`) lets use the host's saved sign-in credentials |
 | [`SimpleRelation`](../relations/simple_relation.md) | `redirects_to` | [`URL`](./url.md) | Where the page at this URL sends clients instead of answering: the target of its 3xx redirect (`Location` header) |
 | [`SimpleRelation`](../relations/simple_relation.md) | `discloses` | [`Identifier`](./identifier.md) | A credential or cloud identifier found in what it published: an exposed secret (its kind and a hash, never the value) or an AWS access key ID or account ID |
+| [`SimpleRelation`](../relations/simple_relation.md) | `subprocessor` | [`Organization`](./organization.md) | A third party the page at this URL names as processing data on its publisher's behalf: a vendor its subprocessor list names, or a service its status page shows as a third-party component |
 
 ---
 
