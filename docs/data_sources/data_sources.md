@@ -235,7 +235,6 @@ a suggested transformation `ttl` in minutes.
 | PublicWWW | API Key | 10080 |
 | SecurityTrails | API Key | 1440 |
 | Shodan | API Key | 10080 |
-| URLScan | API Key | 1440 |
 | VirusTotal | API Key | 10080 |
 | WhoisXMLAPI | API Key | 1440 |
 | Yandex | User + API Key | 1440 |

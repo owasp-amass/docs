@@ -110,7 +110,8 @@ such as `Shodan (acme), Censys (environment)`, and the database's journal
 records the same for each session. Neither ever shows a value.
 
 When an enumeration finds a credential exposed by the target, such as a key
-in a web page, a document or a TXT record, Amass never uses or tests it. Reports show its
+in a web page, a document or a TXT record, Amass never uses or tests it.
+Reports show its
 kind, a masked preview and a reference, and models only ever see the masked
 form. With the secrets key, the value itself is kept encrypted in the same
 store. To read it, pass the reference from the report:
@@ -135,6 +136,12 @@ certificate-transparency and passive-DNS sources such as:
 - **Anubis** — subdomains from the Anubis-DB index (`anubisdb.com`).
 - **ThreatMiner** — subdomains from ThreatMiner's domain intelligence
   API (`api.threatminer.org`).
+- **urlscan.io** — names under a domain in scope, from the public scans
+  of its pages in urlscan.io's Search API. Amass sends no key: the service
+  answers under a quota for your address, and Amass stops asking once the
+  service says the quota is used up. Without a key the service searched the
+  last 30 days of scans when this was written (December 2026); the engine's
+  log line for each search says how many days it covered (`days_searched`).
 
 Every data source is its own plugin, named as in the table below, so each has
 its own `ttl`, its own transformations (such as `FQDN->Keybase` or
@@ -147,7 +154,7 @@ sources include:
 | Published packages | `Maven-Central`, `npm-Registry`, `NuGet`, `crates.io`, `RubyGems`, `Packagist` |
 | Platform profiles for footprint handles | `GitHub-Users`, `GitLab-Users`, `Docker-Hub-Users`, `Codeberg-Users`, `Keybase`, `DEV-Community`, `Mastodon-Social`, `Bluesky`, `Telegram`, `Linktree` |
 | Reputation listings of addresses and netblocks | `Spamhaus-DROP`, `Tor-Exit-List`, `FireHOL` |
-| Routing records of netblocks | `RIPEstat` (route objects and RPKI), `RADb` (a maintainer's other routes) |
+| Routing records of netblocks | `RIPEstat` (route objects, RPKI, and the prefixes an autonomous system in scope announces), `RADb` (a maintainer's other routes) |
 | Identity tenants and sign-in hosts | `Microsoft-Identity`, `Okta`, and `Identity`, which asks the organization's own hosts |
 
 They query public endpoints that are rate-limited rather than
