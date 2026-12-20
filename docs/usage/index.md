@@ -333,6 +333,15 @@ listed with the service; and humans.txt, whose credited names become people
 when they read as people's names, and whose email addresses and links are kept
 as the site's contacts.
 
+A host whose DNS name is an alias of an Atlassian Statuspage page (a CNAME to
+the page's code at `stspg-customer.com`) is read for the page's components:
+each name the page reports the status of is kept on the host's home page URL
+as a `status_component` property. The list is kept only when the page it
+describes is the one the CNAME names. It doesn't say which components are
+other companies' services, so no vendor is drawn from it. The page code itself
+is kept as the domain's Statuspage account, so another domain that serves the
+same page is evidence of the same owner.
+
 In active mode, Amass also crawls each live web host in scope with its built-in
 crawler. It reads the site's robots.txt first and never visits a page the file
 asks crawlers to skip. It follows a robots.txt redirect to another host in
