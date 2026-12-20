@@ -402,6 +402,10 @@ crawler in active mode:
   libraries each page was running, with the version each reported of itself
   in the browser. See
   [library versions](#library-versions-from-the-running-page).
+- When the CROWler takes a screenshot of a site's start page, and Amass is
+  told where the CROWler writes its images, Amass marks the page with the
+  image and the Explorer shows it. See
+  [screenshots](#screenshots-of-a-sites-start-page).
 - A site's protection may send the browser a challenge in place of a page.
   Amass knows such an answer by its headers and stores nothing of it. The
   site then goes back to the built-in crawler, which asks as a plain client
@@ -517,6 +521,42 @@ into one its `plugins` setting loads. Give the plugins path as a file
 pattern, such as `./plugins/*.js`: the CROWler loads nothing from a path
 that names a directory. The engine's log line for each site counts the
 libraries stored (`libraries=`).
+
+#### Screenshots of a site's start page
+
+The CROWler can save an image of a site's start page, the whole page as its
+browser drew it. Amass uses that image when two things are set:
+
+- In the CROWler's own configuration, `crawler.source_screenshot: true`, and
+  an `image_storage` of type `local`. Leave `full_site_screenshot` off:
+  Amass reads the start page's image only.
+- In Amass's configuration, `images` in the `crowler` section: the path, as
+  Amass sees it, of the folder the CROWler writes its images to.
+
+The CROWler's API gives no image, so Amass reads the folder itself. Both the
+engine and the server that draws the Explorer need to read it, and neither
+writes to it. The Compose deployment sets all of this up: the CROWler's
+images are on a Docker volume that both mount read-only. For a CROWler on
+another machine, share its images folder with the machine Amass runs on,
+read-only.
+
+When a site's crawl ends, the engine looks in the folder for the image the
+CROWler took of the site. If the image is there, the start page's URL gets a
+`screenshot` property naming the file. The engine's log line for the site
+says whether it did (`screenshot=true`).
+
+In the Explorer, select the URL: its details show the top of the image, when
+it was taken, and a link that opens the whole image in a new tab. A URL
+whose image is no longer in the folder is shown without one.
+
+Three things to know:
+
+- The CROWler never deletes an image, and each enumeration takes a new one
+  of every site, so the folder grows with use. Removing old images is safe.
+- The image is of the page as the CROWler's browser was served it. A site
+  that shows a browser a consent banner or a sign-in page shows that.
+- The Explorer's server reads `images` when it starts. Restart it after you
+  change the setting.
 
 ### Software as assets
 

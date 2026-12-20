@@ -277,6 +277,12 @@ the Asset Database's encrypted store. See
   - `sites` (whole number from `1` to `16`, not set by default): a cap on
     how many sites a run keeps with the CROWler at once. Without it, every
     site is handed over as soon as it is found, and the CROWler queues them.
+  - `images` (path, not set by default): the folder, as Amass sees it,
+    where the CROWler writes its screenshots. With it, and with the
+    CROWler's own `crawler.source_screenshot` on, a site's start page is
+    marked with the screenshot taken of it, and the Explorer shows it. The
+    engine and the server that draws the Explorer only read the folder
+    (see [screenshots](../usage/index.md#screenshots-of-a-sites-start-page)).
   - The account is never written here. Store it once with
     `amass secrets set CROWler username` and
     `amass secrets set CROWler password`.
