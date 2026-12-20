@@ -549,7 +549,7 @@ In the Explorer, select the URL: its details show the top of the image, when
 it was taken, and a link that opens the whole image in a new tab. A URL
 whose image is no longer in the folder is shown without one.
 
-Three things to know:
+Two things to know:
 
 - The CROWler never deletes an image, and each enumeration takes a new one
   of every site, so the folder grows with use. Removing old images is safe.
@@ -557,8 +557,6 @@ Three things to know:
   starts the CROWler (`CROWLER_IMAGE_DAYS` in its `.env`).
 - The image is of the page as the CROWler's browser was served it. A site
   that shows a browser a consent banner or a sign-in page shows that.
-- The Explorer's server reads `images` when it starts. Restart it after you
-  change the setting.
 
 ### Software as assets
 
@@ -574,7 +572,7 @@ known. The Product is linked to its releases and to its maker.
 | A crawled page's generator tag | The page is crawled |
 | A library running in a page | The CROWler reads the page |
 
-Two things to know:
+Things to know:
 
 - A ProductRelease never stands alone. Its Product is stored with it, or
   found if another service already runs the same software, so every service
@@ -583,15 +581,38 @@ Two things to know:
   Amass's vulnerability catalog has a CPE name for it. That covers the
   server software Amass checks for CVEs, the libraries above, and most of
   the consoles it knows by their page title, such as Jenkins, Grafana and
-  GitLab. Ten products have no CPE name of their own yet (ASP.NET, the
-  RabbitMQ management UI, Nagios, FortiGate, GlobalProtect, SonicWall,
-  UniFi, BIG-IP, Outlook on the web and Plesk). They are still listed by the
-  services lens and not stored.
+  GitLab.
+- Some of what Amass identifies is part of a larger product, and the
+  vulnerability data names only the larger one. Amass then stores the
+  larger product, without a version, and the services lens still lists what
+  it saw. The table below has them.
 - The Explorer shows a Product by its name, and its "Software its services
   run" chart counts the stored software of each service, the libraries its
   pages ran included.
 - A page keeps what it said: its `generator` and `library` properties stay
   on the page's URL, so you can see which pages named the software.
+
+What is stored as a larger product:
+
+| Amass identifies | Stored as | When |
+| --- | --- | --- |
+| A GlobalProtect portal | PAN-OS | Its page title names it |
+| Outlook on the web | Microsoft Exchange Server | Its page title names it |
+| The RabbitMQ management UI | RabbitMQ | Its page title names it |
+| A FortiGate | FortiOS | Its page title names it |
+| ASP.NET | .NET Framework | An `X-AspNet-Version` header or an `ASP.NET_SessionId` cookie |
+| BIG-IP | BIG-IP Local Traffic Manager | It sets a `BIGipServer` cookie |
+| Nagios | Nagios XI or Nagios Core | Its page title says which |
+| Plesk | Plesk Obsidian | Its page title says so |
+| UniFi | UniFi Network Application | Its page title says UniFi Network |
+
+What the evidence doesn't settle isn't stored:
+
+- `X-Powered-By: ASP.NET` alone stores nothing. The web server sends that
+  header by default, whatever the site runs.
+- A title that says only Nagios, Plesk, UniFi or BIG-IP names several
+  products in the vulnerability data, and so does every SonicWall title.
+  These are still listed by the services lens.
 
 ### When a domain is added without you
 
