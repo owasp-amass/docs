@@ -7,7 +7,12 @@ serve. Part of [`amass lens`](../lenses.md).
 
 ```bash
 amass lens family -d owasp.org
+amass lens family -org "Example Corp"
 ```
+
+With `-org`, the lens starts from the registered domain of the
+organization's stored website. When it has websites on more than one domain,
+it lists them; run it again with `-d` and the one you mean.
 
 ## What you get
 

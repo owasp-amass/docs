@@ -28,6 +28,7 @@ nothing twice.
 | `-to <destination>` | `slack`, `teams`, `pagerduty`, `soar` or `webhook`, or several separated by commas |
 | `-apply` | Send. Without it, what would be sent is printed and nothing is sent |
 | `-min-severity <severity>` | The least severe finding sent: `high` (when not given), `medium`, `low` or `info` |
+| `-kinds <kind,kind>` | Send only the findings of these kinds, whatever their severity unless `-min-severity` is given too |
 | `-proposals` | Send the proposals newly awaiting review in place of a subject's findings |
 | `-vuln-data <file>` | The vulnerability data the vulnerable-software findings use |
 | `-max-assets`, `-max-reads`, `-timeout` | Limits, as for a lens |
@@ -61,6 +62,20 @@ options:
 
 `url` is for an account outside the US region. `resolve` lets a finding
 that is gone resolve its alert; without it nothing is ever resolved.
+
+### Only some kinds of finding
+
+```bash
+amass export alerts -org "Example Corp" -to slack \
+  -kinds declared_subprocessor -apply
+```
+
+`-kinds` sends only the findings of the kinds it names, the `kind` of a
+[finding record](siem.md#the-record). The example tells a channel when a
+third party appears on one of the organization's own subprocessor lists, and
+resolves the alert when it leaves the list. Those findings are rated `low`,
+below the default floor, so without `-kinds` they would need
+`-min-severity low`, which also sends every other low finding.
 
 ### Splunk SOAR
 

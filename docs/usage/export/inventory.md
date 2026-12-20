@@ -25,6 +25,7 @@ inventory, a CMDB or an IPAM lists assets: by kind, and by what names it.
 | `bucket` | A cloud storage bucket | its name |
 | `account` | A cloud account or tenant | its ID |
 | `software` | A product a service runs | its name |
+| `app` | A mobile app its sites declare, or a store lists it as making | its app ID or package name |
 | `organization` | The organization and those it controls | its name |
 
 Each record has `kind`, `asset`, the asset's type and ID in the Asset
@@ -99,6 +100,7 @@ each line. Columns are found by their headers:
 | Buckets | `bucket`, `bucket_name` |
 | Accounts | `account`, `account_id`, `tenant_id`, `subscription_id`, `project_id` |
 | Software | `software`, `product`, `application`, with `version` |
+| Apps | `app`, `app_id`, `mobile_app`, `bundle_id`, `package_name` |
 | Owner | `owner`, `organization`, `company`, `tenant`, `legal_entity` |
 | Status | `status`, `state`, `install_status`, `operational_status` |
 

@@ -32,9 +32,10 @@ lenses found:
   ([certificates](certificates.md)).
 - **Outcomes:** phishing the organization's people ([contacts](contacts.md)),
   data in open buckets or exposed databases, losing control of its domains,
-  and a foothold inside its own network ([network](network.md)).
+  a foothold inside its own network ([network](network.md)), and the data
+  its declared subprocessors hold ([vendors](vendors.md)).
 
-There are twenty rules. Each has its ATT&CK techniques, the lens finding
+There are twenty-one rules. Each has its ATT&CK techniques, the lens finding
 kinds it reads, how likely each makes the step, its fix, and when it can be
 wrong. Techniques are cited as ATT&CK version 20.1 names them. A step has
 one tactic, and can use techniques of other tactics: forged mail is a step

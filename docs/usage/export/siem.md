@@ -16,6 +16,12 @@ vulnerability, a mail domain anyone can spoof. These are the findings the
 [lenses](../lenses.md) report and the [attack paths](../lenses/attack-paths.md)
 are planned from.
 
+They also hold what the organization declares of itself. Each third party one
+of its own subprocessor lists names is a `declared_subprocessor` finding,
+which the trusted-subprocessor rule rates `low`. Each of its mobile apps is a
+`mobile_app` finding, and each status page is a `status_page` finding, both
+`info`.
+
 | Flag | Meaning |
 |---|---|
 | `-d <domain>` or `-org <name>` | The subject whose findings are written |

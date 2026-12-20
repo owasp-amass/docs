@@ -9,7 +9,7 @@ Amass can read a NetBox instance as the inventory to reconcile with, and
 can put what it holds into NetBox. NetBox has a place for addresses,
 networks and autonomous systems. It keeps a host name only as the DNS name
 of an address, so a name goes in with the address it points at; the other
-kinds are not written.
+kinds, apps among them, are not written.
 
 Say where NetBox is in the [configuration file](../../configuration/index.md),
 and store its API token as you store a SIEM's. The default configuration
@@ -119,7 +119,8 @@ stored as `ServiceNow apikey` in their place.
 | `ticket_close_state` | The state a ticket whose findings are gone is closed with | none: never closed |
 | `ticket_close_code` | The resolution code it is closed with | none |
 
-Set a class to `none` to leave that kind out.
+Set a class to `none` to leave that kind out. The other kinds, apps among
+them, are compared but never created.
 
 ### Reconcile with ServiceNow
 
