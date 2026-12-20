@@ -570,6 +570,89 @@ Two things to know:
 - The image is of the page as the CROWler's browser was served it. A site
   that shows a browser a consent banner or a sign-in page shows that.
 
+##### How a screenshot travels from the CROWler to the Explorer
+
+This is the whole path, for anyone running the CROWler or Amass on other
+machines or changing how they share storage. What is said of the CROWler
+was read in its code (version 2.3.2) and seen in a live run.
+
+1. **The CROWler takes it.** With `crawler.source_screenshot: true`, the
+   CROWler's engine takes one image of each Source's start page: it scrolls
+   the page a screen at a time and joins the parts into one PNG of the
+   whole page. `crawler.screenshot_section_wait` is the wait for each screen
+   (2 seconds by default) and `crawler.screenshot_max_height` the tallest
+   image it takes (0, the default, is no limit). In one live run this
+   added 12 to 42 seconds to each small site's crawl.
+2. **The CROWler writes it.** Its engine writes the file to its
+   `image_storage` path (`./data/images`, which is `/app/data/images` in
+   its container), readable by everyone (mode 0644). The name is
+   `s<Source number>-<hash>.png`, where the hash is the SHA-256, in hex, of
+   the start page's address followed by `-desktop`. The CROWler also keeps
+   a row about the image in its database, and its API's
+   `/v1/search/screenshot` route returns that row, but no route returns the
+   image itself.
+3. **Amass finds it.** Amass hands each site to the CROWler as a new
+   Source, so every crawl has a new Source number and a new file. When the
+   crawl ends, the Amass engine works out the file's name from the Source
+   number and the address it handed over (trying it with and without a last
+   `/`), and looks for it in the folder `options.crowler.images` names. It
+   takes the file only when it is a regular PNG file in that folder (a link
+   that leads out of the folder is not followed), no larger than 64 MiB,
+   and written no more than a minute before the site was handed over. An
+   older file of the same name is another crawl's.
+4. **Amass records it.** The start page's URL asset gets a `screenshot`
+   property whose value is the file's name, and nothing else. Amass never
+   copies, moves, writes or deletes an image.
+5. **The Explorer shows it.** The server that draws the Explorer (the
+   `mcp` service in Compose) reads `options.crowler.images` from its
+   configuration file each time it shows a URL that has the property, so a
+   change to the setting needs no restart. A URL's details name the image
+   it was most recently marked with that the folder still holds, and the
+   page asks the server for it with
+   `api/screenshot?id=<asset ID>`: the request names the asset, never a
+   file, and the server answers with the file that asset's own property
+   names, as `image/png`.
+6. **Old images are removed.** The CROWler never removes an image. In
+   Compose, each `./scripts/up --crowler` runs `find` in the CROWler's
+   engine container to delete the files named `s*-*.png` in its images
+   folder (not below it) that are older than `CROWLER_IMAGE_DAYS` days. A
+   URL whose image is gone is shown without one.
+
+In the Compose deployment the folder is the Docker volume
+`amass_crowler-images`:
+
+| Container | Mounts the volume at | Access |
+| --- | --- | --- |
+| `crowler-engine` | `/app/data/images` | Read and write |
+| `engine` (Amass) | `/crowler-images` | Read only |
+| `mcp` (the Explorer's server) | `/crowler-images` | Read only |
+
+The `crowler` section that `./scripts/up --crowler` writes says
+`images: /crowler-images`.
+
+To lay this out another way, keep four things true:
+
+- **Every Amass engine that hands sites to the CROWler can read the
+  folder**, at the path its configuration names. An engine that can't
+  stores no screenshot; its log line for the site says `screenshot=false`.
+  This includes every engine that shares the Asset Database and has the
+  CROWler configured.
+- **The Explorer's server can read the folder** at the path its own
+  configuration names. Without it, the property is stored but no image is
+  shown.
+- **The clocks agree to within a minute.** The file's time comes from the
+  machine that writes it, and Amass compares it with its own clock when it
+  decides whether the file is this crawl's.
+- **The CROWler keeps `image_storage` of type `local`.** Amass reads only a
+  folder. The CROWler can also send images to a web server or to S3, but
+  Amass doesn't read them from there; to use either, share the place they
+  land as a folder, read-only, with the names unchanged.
+
+For a CROWler on another machine, share its images folder over the network
+(for example NFS or SMB), read-only, with the machines that run the Amass
+engine and the Explorer's server, and set `options.crowler.images` to where
+it is mounted there.
+
 ### Software as assets
 
 Amass stores the software it identifies as assets of the service that runs
