@@ -553,6 +553,8 @@ Three things to know:
 
 - The CROWler never deletes an image, and each enumeration takes a new one
   of every site, so the folder grows with use. Removing old images is safe.
+  The Compose deployment removes those older than 30 days each time it
+  starts the CROWler (`CROWLER_IMAGE_DAYS` in its `.env`).
 - The image is of the page as the CROWler's browser was served it. A site
   that shows a browser a consent banner or a sign-in page shows that.
 - The Explorer's server reads `images` when it starts. Restart it after you
