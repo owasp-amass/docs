@@ -233,6 +233,18 @@ organization's routes, can join the scope. A maintainer that also files
 routes for other networks, such as an upstream ISP or a hosting provider,
 only sends its netblocks for review.
 
+For an autonomous system in scope, `RIPEstat` also reads the prefixes the
+system announces now, and stores each as a netblock the system announces.
+An autonomous system is in scope when you name it as a target or when it is
+admitted as the organization's own. Each of those netblocks then has its
+route objects and ROAs read, as above, which is what lets it join the scope.
+Two limits apply:
+
+- The autonomous system of a hosting provider or an ISP that one of your
+  names merely resolves into is not in scope, and is not asked about.
+- A system that announces more than 100 prefixes has only their number
+  stored (`announced_prefixes` on the autonomous system).
+
 An ISP that reassigns a network to a customer often names it after the customer
 (EXISP-UTICA-01 for utica.edu), even when the registration hides the customer as
 "Private Customer". When one of the organization's own names resolves into such
