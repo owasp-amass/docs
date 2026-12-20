@@ -169,17 +169,19 @@ the Asset Database's encrypted store. See
 - `active` (bool): Enable active enumeration (e.g., zone transfers, certificate
   checks).
 - `background_hold` (duration, default `20m`): how long an enumeration keeps
-  working on background collection once its other work is done. The web archives
-  (the Wayback Machine and Common Crawl) can take an hour to answer for a big
-  domain, so they're read beside the rest of the enumeration, one domain at a
-  time (enumerations running at once take turns), and never hold it up. Each
+  working on background collection once its other work is done. The web
+  archives' lists of a domain's URLs (the Wayback Machine and Common Crawl)
+  are such work, when the policy switches them on; see
+  [transformations](transformations.md). A list can take an hour to answer for
+  a big domain, so it's read beside the rest of the enumeration, one domain at
+  a time (enumerations running at once take turns), and never holds it up. Each
   archive is asked first for the domain's documents (PDF and Office files), a
   small query that answers quickly, so documents are fetched while the full list
-  is still being read. An archive that doesn't answer is asked again 5 and then
-  15 minutes later in the same run. A domain still waiting when the hold runs
-  out is left for the next run, and the log says so. `0` waits for none: the
-  archives are read only while the enumeration has other work. Longer holds,
-  such as `2h`, suit runs that can wait for the archives. At most `24h`.
+  is still being read. An archive that doesn't answer is asked once in a run,
+  and again in the next run. A domain still waiting when the hold runs out is
+  left for the next run, and the log says so. `0` waits for none: background
+  collection runs only while the run has other work. Longer holds, such as
+  `2h`, suit runs that can wait for the archives. At most `24h`.
 - `evidence_age` (object): how the age of stored evidence is weighed. A record
   that Amass has not seen again, although it has seen the asset the record
   belongs to, for longer than that kind of evidence allows is stale, and

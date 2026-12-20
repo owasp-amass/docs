@@ -486,11 +486,13 @@ the page's browser. Amass's rules do that for these libraries:
 The plugin reads the one property a rule names and returns the version when
 there is one. It calls no function and changes nothing in the page.
 
-Amass stores each version on the page's URL as a `library` property, such as
-`jquery 3.6.0`. The services lens then lists the library with the software
-the host's crawled pages name, the vulnerable software lens checks its
-version against the CVEs that name it, and a release line its maker no
-longer supports is said to be so. Two limits apply:
+Amass marks the page: each version is a `library` property on the page's
+URL, such as `jquery 3.6.0`. It also stores the library as software of the
+site, as it does all the [software it identifies](#software-as-assets). The
+services lens lists the library with the software the host's crawled pages
+name, the vulnerable software lens checks its version against the CVEs that
+name it, and a release line its maker no longer supports is said to be so.
+Two limits apply:
 
 - AngularJS is identified and reported as unsupported, but its version isn't
   checked for CVEs. The vulnerability data writes releases of the later
@@ -508,6 +510,39 @@ into one its `plugins` setting loads. Give the plugins path as a file
 pattern, such as `./plugins/*.js`: the CROWler loads nothing from a path
 that names a directory. The engine's log line for each site counts the
 libraries stored (`libraries=`).
+
+### Software as assets
+
+Amass stores the software it identifies as assets of the service that runs
+it. The Service is linked by `product_used` to the Product, such as `nginx`,
+and also to the ProductRelease, such as `nginx 1.24.0`, when the version is
+known. The Product is linked to its releases and to its maker.
+
+| Where the software is named | Stored when |
+| --- | --- |
+| A service's response headers or banner | The service is probed |
+| A crawled page's response headers | The page is crawled |
+| A crawled page's generator tag | The page is crawled |
+| A library running in a page | The CROWler reads the page |
+
+Two things to know:
+
+- A ProductRelease never stands alone. Its Product is stored with it, or
+  found if another service already runs the same software, so every service
+  running nginx leads to the one nginx Product.
+- A Product is stored under its CPE name, so software is stored only when
+  Amass's vulnerability catalog has a CPE name for it. That covers the
+  server software Amass checks for CVEs, the libraries above, and most of
+  the consoles it knows by their page title, such as Jenkins, Grafana and
+  GitLab. Ten products have no CPE name of their own yet (ASP.NET, the
+  RabbitMQ management UI, Nagios, FortiGate, GlobalProtect, SonicWall,
+  UniFi, BIG-IP, Outlook on the web and Plesk). They are still listed by the
+  services lens and not stored.
+- The Explorer shows a Product by its name, and its "Software its services
+  run" chart counts the stored software of each service, the libraries its
+  pages ran included.
+- A page keeps what it said: its `generator` and `library` properties stay
+  on the page's URL, so you can see which pages named the software.
 
 ### When a domain is added without you
 

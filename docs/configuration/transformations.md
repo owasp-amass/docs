@@ -108,6 +108,28 @@ Service->Crawler:
 `default`. To turn plugins off for every asset type they handle, list them in
 an `->ALL` transformation's `exclude`.
 
+A few data sources are opt-in: `->ALL` doesn't switch them on, and each runs
+only when a transformation names it.
+
+| Transformation | What it switches on | Why it is opt-in |
+| --- | --- | --- |
+| `FQDN->Wayback` | The Wayback Machine's list of every URL it captured under a domain | It costs run time (see below) |
+| `FQDN->CommonCrawl` | The same list from the Common Crawl index | It costs run time (see below) |
+| `Identifier->XposedOrNot` | Whether in-scope email addresses appear in known breaches | It sends those addresses to the source |
+
+```yaml
+FQDN->ALL:
+FQDN->Wayback:
+FQDN->CommonCrawl:
+```
+
+The web archives add old URLs, old documents and a few names. Both are free
+services that refuse or stall under load, and the list for a big domain can
+take many minutes. An enumeration waits for a list it has started: up to 15
+minutes for each domain in each archive, and no longer than
+`options.background_hold` once its other work is done. An archive that
+doesn't answer is asked once in a run, and again in the next run.
+
 ## :page_facing_up: Example Config Breakdown
 
 ```yaml
@@ -189,8 +211,9 @@ it's waiting for the scope to grow. The engine API serves the same answer at
 
 One kind of asset outside the footprint is still looked at: a domain that
 Amass left for review as a possible domain of the organization. Its standing
-is `examined`, and `enumeration_scope` shows it. The registration lookups (RDAP and
-WHOIS) and the DNS lookups of a name's alias and addresses run on it, on the
+is `examined`, and `enumeration_scope` shows it. The registration lookups
+(RDAP and WHOIS) and the DNS lookups of a name's alias and addresses run on
+it, on the
 names under it and on its registration record, and nothing else does. These
 lookups ask a registry or a resolver, never the domain's own hosts. A
 transformation with `reach: scope` doesn't run on an examined domain either,
