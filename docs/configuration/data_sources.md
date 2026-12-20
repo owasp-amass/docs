@@ -136,6 +136,13 @@ certificate-transparency and passive-DNS sources such as:
 - **Anubis** — subdomains from the Anubis-DB index (`anubisdb.com`).
 - **ThreatMiner** — subdomains from ThreatMiner's domain intelligence
   API (`api.threatminer.org`).
+- **Apple-App-Store** — for each iOS app a domain declares in its
+  `apple-app-site-association` file, the app's name, developer, developer
+  site and current version from Apple's lookup service, stored as a Product
+  joined to the app's ID. Apple documents the service but not a lookup by
+  bundle ID, which is the one Amass uses. Requests are 4 seconds apart, under
+  the 20 a minute Apple documents, and each app is asked about once per TTL.
+  Only the US storefront is asked.
 - **urlscan.io** — names under a domain in scope, from the public scans
   of its pages in urlscan.io's Search API. Amass sends no key: the service
   answers under a quota for your address, and Amass stops asking once the
