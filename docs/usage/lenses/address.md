@@ -51,7 +51,7 @@ own, and their domains aren't weighed.
 
 ## Elsewhere
 
-- In the graph explorer, **What is at this address** (in an address's
+- In the graph explorer, **At this address** (in an address's
   details or the Go menu) draws the same view. Each organization is tied to
   the address by the stored relations of its tie: its own address relation
   (`legal_address`, `hq_address` or `street_address`), or a contact record's
