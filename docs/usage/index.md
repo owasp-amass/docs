@@ -340,7 +340,8 @@ as a `status_component` property. The list is kept only when the page it
 describes is the one the CNAME names. It doesn't say which components are
 other companies' services, so no vendor is drawn from it. The page code itself
 is kept as the domain's Statuspage account, so another domain that serves the
-same page is evidence of the same owner.
+same page is evidence of the same owner. The [`web`](lenses/web.md) lens lists each
+status page's components, and so do the page's details in the Explorer.
 
 In active mode, Amass also crawls each live web host in scope with its built-in
 crawler. It reads the site's robots.txt first and never visits a page the file
@@ -389,7 +390,10 @@ heading names subprocessors, or else vendors, entities, companies, providers or
 names, gives one third party a row. Each is stored as an Organization the page's
 URL names (`URL --subprocessor--> Organization`), at most 100 from a page. A
 list written as anything but a table, such as cards on a trust-center page, is
-not read. Both crawlers do this, the built-in crawler and the CROWler.
+not read. Both crawlers do this, the built-in crawler and the CROWler. The
+[`vendors`](lenses/vendors.md) lens lists them apart, as vendors the
+organization declares, and in the Explorer the page's details list the
+subprocessors it names and each one's details list the pages that name it.
 
 ### The CROWler
 

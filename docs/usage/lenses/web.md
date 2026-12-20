@@ -29,6 +29,10 @@ when the crawler finds that a host's home page repeats one it already read in
 the run (a catch-all virtual host answering for many names), it reads that
 host no further, and the lens shows "N name(s) serve the same site as …".
 
+A host that serves the subject's Atlassian Statuspage page is listed with the
+components the page reports ("Status page at … reports N component(s): …").
+These are the names the page uses, kept on the host's home page URL.
+
 ## Example
 
 Run against `owasp.org` (1347 URLs stored; excerpt):

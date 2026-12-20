@@ -47,7 +47,9 @@ so an AI assistant can explore the Asset Database on your behalf:
 
 - `get_asset` — retrieve an entity by its database ID. For an IP address it
   also says where the sources place it, and whether the countries they name
-  disagree.
+  disagree. For a crawled page it gives what the page declares: the
+  components its status page reports and the subprocessors its list names.
+  For an organization it gives the pages that name it as a subprocessor.
 - `list_assets` — find a bounded number of assets by type.
 - `walk_relations` — traverse a bounded neighborhood of the graph.
 - `get_evidence` — read the evidence and source behind a fact.

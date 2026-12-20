@@ -46,6 +46,10 @@ Outside parties, most widely used first:
   domain's own documents name, read by the [document model](../../ai/documents.md),
   with how many documents say so and the first few cited. It's what the
   organization wrote, not a verified contract.
+- **"Declared: subprocessors its own pages name"** lists the third parties a
+  subprocessor list on the organization's own site names, each with the page
+  that names it. The organization declared these itself; Amass didn't infer
+  them from its records.
 
 To merge this across a whole corporate group, use
 [`group-vendors`](group-vendors.md).
