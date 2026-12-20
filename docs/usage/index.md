@@ -391,6 +391,13 @@ crawler in active mode:
 - Amass also stores what a page asked for while the browser ran it, which no
   HTML holds: the addresses the page's scripts called for data, stored as the
   page's links without their queries, and the scripts the browser loaded.
+- Amass then asks those call addresses and the scripts itself, once each,
+  as the page asked them: only on hosts in scope, only what the host's
+  robots.txt allows, and at most 25 calls and 25 scripts for a site. It
+  reads the answers that are JSON, JavaScript or XML for exposed credentials
+  and cloud identifiers, stores what it finds as what the address discloses,
+  and keeps no answer's body. The built-in crawler does the same for the
+  scripts of the pages it reads.
 - When the CROWler has Amass's detection rules, Amass stores the client-side
   libraries each page was running, with the version each reported of itself
   in the browser. See
