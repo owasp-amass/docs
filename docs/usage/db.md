@@ -46,6 +46,10 @@ amass db query-stats -format json
   (`pg_stat_statements`), with their values made parameters. The Asset
   Database image loads it, and the Compose stack creates it at start.
 
+A table's rows are Postgres's own estimate, which a restart keeps. The
+scan counts and query times start again from zero when Postgres restarts,
+so read them after some work has run.
+
 Only a Postgres database keeps these statistics. The MCP operator tool
 `query_stats` gives the same report.
 
