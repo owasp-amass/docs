@@ -123,7 +123,10 @@ does the drafting:
 - `describe_config`: the configuration schema (every section and field
   with its type, default, description and an example), the current
   settings with data source credentials masked, and a commented template
-  to start a new file from.
+  to start a new file from. `section` narrows the fields and the current
+  settings to a section or a key such as `options.export.splunk`;
+  `include_current` and `include_template` add the whole file and the
+  template.
 - `validate_config`: check a complete draft with the real Amass loader
   and show a credential-masked diff, without changing anything.
 - `apply_config`: write a validated draft to the configuration file,

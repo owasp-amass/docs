@@ -1,9 +1,9 @@
 # :material-alert-outline: exposure
 
 What a domain or organization exposes that deserves attention: remote access,
-databases, file sharing, management interfaces, build systems, monitoring
-consoles, network devices and VPN gateways, webmail, hosting control panels
-and login pages. Part of
+databases, file sharing, container and cluster control APIs, management
+interfaces, build systems, monitoring consoles, network devices and VPN
+gateways, webmail, hosting control panels and login pages. Part of
 [`amass lens`](../lenses.md).
 
 ```bash
@@ -58,6 +58,12 @@ left unprotected by mistake.
   `/elmah.axd`, once each, and reports a path only when its answer is the file
   or page the check looks for. A credential found in one is stored only as its
   kind and a hash, and appears under leaked credentials.
+- **Answered by a front end** holds what one name answered with a plain web
+  page on the ports of three or more different services, such as a database,
+  a Docker API and etcd at once. A CDN, WAF or load balancer in front of a
+  name answers on every port it is asked on, so these are most likely its
+  answers, not the services. They are kept out of the database and management
+  classes and are not rated; confirm with the owner before acting on them.
 - Exposure is a **summary**; the [`dangling`](dangling.md),
   [`certs`](certificates.md) and [`vulns`](vulnerable.md) lenses go
   deeper on their own areas.
