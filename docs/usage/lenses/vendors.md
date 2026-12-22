@@ -63,6 +63,13 @@ Outside parties, most widely used first:
   Copyright wording a device banner puts around a company's name is
   taken off, and a role a certificate names (`system:nodes`) is no
   vendor.
+- **A registration contact names the registrant only by its own
+  mailbox.** An address at the registry's or registrar's domain (its
+  RDAP server's, its registrar contact's), one that reads as redacted, or
+  one that names the domain it is for (a per-domain forwarding address)
+  stands in for the registrant and names no vendor. A domain the vendor
+  name catalog groups (a provider's numbered name-server domains, say) is
+  named as the catalog says, before its registration's contact.
 
 To merge this across a whole corporate group, use
 [`group-vendors`](group-vendors.md).
