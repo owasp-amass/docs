@@ -237,12 +237,18 @@ favicon or the same page served from both, is a judgment call.
 When attribution is `auto` (the default) and a main model is configured, the
 main model makes that call. It's shown each piece of evidence, what it means
 and when it can mislead, and decides on its own whether to admit the domain.
-It admits a domain only when it's at least 80% confident. An admitted
-domain:
+It admits a domain only when it's at least 80% confident, and only on two
+or more different signals: one supporting signal, such as the organization's
+site allowing the domain's origin, fits a vendor as well as a sister site, so
+on one signal its answer waits for you as advice. An admitted domain:
 
 - is investigated as part of the organization's scope from then on;
-- is recorded in the review journal as an automatic decision, which
-  `wait_for_proposals` and the end-of-run summary report;
+- is recorded in the review journal as an automatic decision, with the
+  model's reason, which `wait_for_proposals` and the end-of-run summary
+  report;
+- doesn't bring its organization into scope by itself: an organization tied
+  to the scope only through domains admitted automatically, such as the one
+  named in such a domain's certificate, joins once you approve one of them;
 - can be undone: `amass review applied` lists automatic decisions, rejections
   included, and
   `amass review retract <id> -reviewer <name>` retracts one. Later
