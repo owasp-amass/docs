@@ -45,7 +45,12 @@ Names with no stored address: 2.
   single-provider concentration. `12 through an alias` means those names are
   CNAMEs whose provider is the chain's endpoint.
 - **"no recorded network owner"** flags addresses whose netblock Amass has not
-  attributed yet — a gap to fill with more collection.
+  attributed yet — a gap to fill with more collection. Only address records
+  count: an address a domain's SPF record lets send its mail is not where the
+  domain is hosted.
+- **Each of its own netblocks** lists the services stored on its addresses and
+  on the names that resolve into it, since a probe stores a service on the
+  name it reached it by.
 
 To put the same picture on a map of countries, use [`geography`](geography.md);
 to see only the public cloud/CDN providers, use [`cloud`](cloud.md).
