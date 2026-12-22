@@ -50,6 +50,19 @@ Outside parties, most widely used first:
   subprocessor list on the organization's own site names, each with the page
   that names it. The organization declared these itself; Amass didn't infer
   them from its records.
+- **"WEB: allowed by its Content-Security-Policy"** lists the hosts a
+  site's policy lets its pages load from. A page may load from them; that
+  it does is not shown. One party's several domains are listed once, by
+  the shortest (a chat vendor's attachment and asset domains, say).
+- **"Product: software"** lists the makers of the software its services
+  run, each service counted once whether the version is known or not.
+- **A party with no stored organization is named by its domain**, or by
+  the autonomous system it registers. A network with no recorded holder
+  is never named by its range: inside the organization's own networks it
+  is its own, otherwise it counts under "no recorded network owner".
+  Copyright wording a device banner puts around a company's name is
+  taken off, and a role a certificate names (`system:nodes`) is no
+  vendor.
 
 To merge this across a whole corporate group, use
 [`group-vendors`](group-vendors.md).
