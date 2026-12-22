@@ -64,6 +64,10 @@ left unprotected by mistake.
   name answers on every port it is asked on, so these are most likely its
   answers, not the services. They are kept out of the database and management
   classes and are not rated; confirm with the owner before acting on them.
+- **Software with vulnerabilities known to be exploited** comes first when
+  the vulnerability data is installed (`amass vuln-update`): each version CISA
+  lists a vulnerability of as exploited, where it runs and those CVEs. The
+  [`vulns`](vulnerable.md) lens lists every CVE.
 - Exposure is a **summary**; the [`dangling`](dangling.md),
   [`certs`](certificates.md) and [`vulns`](vulnerable.md) lenses go
   deeper on their own areas.
