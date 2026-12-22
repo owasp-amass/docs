@@ -105,6 +105,10 @@ another engine on the same database is already enumerating that scope,
 `start_enumeration` joins its enumeration instead of starting another, and
 `enumeration_status` shows the shared job and the whole job's progress (see
 [several engines on one database](../engine/index.md#several-engines-on-one-database)).
+A run that stops before its work is done (the engine was restarted, stopped
+answering, or the run timed out) is reported as ended early, with how much
+work was left; what it found is kept. The assistant tells you that before
+anything else, and `wait_for_proposals` reports it as soon as it happens.
 `list_data_sources` shows which data sources have keys and where each comes from,
 and `add_data_source_key` gives you a one-time local page to enter a key.
 `export_check` says which of the systems Amass exports to are set up and
