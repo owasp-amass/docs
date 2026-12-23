@@ -1,8 +1,4 @@
-# Funding and procurement data (development preview)
-
-!!! warning "Unreleased feature"
-    This page describes the `feature/ai-investigation-inference` branches.
-    These capabilities are not yet published or production-ready.
+# Funding and procurement data
 
 Amass collects the public funding an organization has received — venture
 rounds, government grants, contracts and procurement awards — and stores each

@@ -50,7 +50,7 @@ These are stored apps and store listings, not a live lookup.
 
 ## See also
 
-- [`web`](web.md) · [`identifiers`](identifiers.md) ·
+- [`web`](web.md) · [`ids`](identifiers.md) ·
   [`vendors`](vendors.md)
 
 ---

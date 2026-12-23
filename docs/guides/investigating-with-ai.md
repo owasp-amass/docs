@@ -1,15 +1,11 @@
 # Investigate with AI
 
-!!! warning "Development preview"
-    The AI workflows live on the `feature/ai-investigation-inference` branches
-    and are not yet published or production-ready.
-
 Amass can reason over what it has collected: you ask a question in plain
 language and get an answer backed by the evidence in the Asset Database, and it
 can propose correlations for you to confirm. Collected facts and AI inferences
-stay separate, and nothing an AI suggests changes the database until you accept
-it. For the concepts, see the [AI overview](../ai/index.md); this guide is the
-hands-on path.
+stay separate, and you can undo anything Amass decided by itself. For the
+concepts, see the [AI overview](../ai/index.md); this guide is the hands-on
+path.
 
 ```mermaid
 flowchart LR
@@ -134,16 +130,19 @@ when you have configured one, and say so when you have not.
 ## Review what it proposes
 
 Correlations the AI suggests — such as two organizations that may be the same
-company, or an affiliation — are written as **proposals**, never applied
-automatically. Work through them with the review workflow:
+company, or an affiliation — are written as **proposals**. During an
+enumeration, those with strong evidence are applied by themselves, unless you set
+[`attribution`](../configuration/index.md#optionsai) to `journal`; the rest wait
+for you. Work through them with the review workflow:
 
 ```bash
 amass review proposals -pending  # what is pending, most pressing first
 amass review approve <id>        # accept one (reject to decline)
 ```
 
-Approving a proposal records the decision, and only your decisions change
-trusted data; `amass review retract` undoes one you already applied. See
+Approving a proposal applies it and records your decision; `amass review applied`
+lists what was decided without you, and `amass review retract` undoes any of
+it. See
 [Review](../usage/review.md) for the full workflow.
 
 ## Good questions to start with

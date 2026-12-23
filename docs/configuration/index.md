@@ -186,7 +186,7 @@ the Asset Database's encrypted store. See
   that Amass has not seen again, although it has seen the asset the record
   belongs to, for longer than that kind of evidence allows is stale, and
   strong evidence that rests on it counts as supporting (see
-  [When a domain is added without you](../usage/index.md#when-a-domain-is-added-without-you)).
+  [When a domain is added without you](../usage/scope.md#when-a-domain-is-added-without-you)).
   `apply` (default `true`): `false` keeps evidence from ever going stale.
   `scale` (default `1`, above `0`, at most `100`): multiplies every window;
   `2` suits a database you refresh rarely. `days`: the window of single
@@ -199,8 +199,9 @@ the Asset Database's encrypted store. See
 - `examine` (object): bounds the second look Amass takes at a domain it left
   for review as a possible domain of the organization, when it looks up the
   domain's registration and resolves its name (see
-  [Scope](../usage/index.md)). `candidates` (default `25`, at most `1000`) is
-  how many such domains an enumeration examines; `0` examines none. `names`
+  [How the scope grows](../usage/scope.md)). `candidates` (default `25`, at most
+  `1000`) is how many such domains an enumeration examines; `0` examines none.
+  `names`
   (default `100`, at most `10000`) is how many names already known under one
   of them are resolved along with it. For example,
   `examine: {candidates: 50, names: 200}`.
@@ -264,7 +265,7 @@ the Asset Database's encrypted store. See
   CROWler isn't used, so a mistake here never stops an enumeration. What is
   stored of a page depends on two settings of the CROWler's own,
   `crawler.collect_html` and `crawler.collect_events` (see
-  [The CROWler](../usage/index.md#the-crowler)).
+  [The CROWler](../usage/crowler.md)).
   - `url` (URL): the address of the CROWler's General API.
   - `allow_http` (bool, default `false`): let `url` be plain HTTP, for a
     CROWler on a trusted private network. Without it a plain HTTP address is
@@ -282,7 +283,7 @@ the Asset Database's encrypted store. See
     CROWler's own `crawler.source_screenshot` on, a site's start page is
     marked with the screenshot taken of it, and the Explorer shows it. The
     engine and the server that draws the Explorer only read the folder
-    (see [screenshots](../usage/index.md#screenshots-of-a-sites-start-page)).
+    (see [screenshots](../usage/crowler.md#screenshots-of-a-sites-start-page)).
   - The account is never written here. Store it once with
     `amass secrets set CROWler username` and
     `amass secrets set CROWler password`.
@@ -332,6 +333,18 @@ the Asset Database's encrypted store. See
   holds the exports that aim other tools, such as `amass export targets`
   and `amass export nmap`, to what a test may touch. See
   [The engagement's scope file](../usage/export/tools.md#the-engagements-scope-file).
+- `expansion` (object): bounds how much one run may add on its own, beside the
+  [policy](guiding.md) that says what it may add. `admissions` is how many
+  domains, netblocks and autonomous systems its scope may take in, and
+  `model_decisions` is how many candidates it may ask the main model about. What
+  is over a limit waits for your review. Both are whole numbers up to `10000`,
+  with no limit unless you set one.
+- `organization_aliases` (string): the path of a JSON file of names you know an
+  organization by, such as a trade name or a former one, each pointing at the
+  organization's `unique_id`:
+  `{"aliases": [{"alias": "Example", "unique_id": "...", "source": "..."}]}`.
+  Amass uses them to find organizations, to match a page's copyright notice and
+  to compare duplicates. An alias alone never creates an organization.
 - `ai` (object): Optional model settings for `amass ai` and the MCP server;
   enumeration needs no model, and nothing here turns AI on by itself. See
   [`options.ai`](#optionsai) below.
@@ -388,6 +401,28 @@ options:
     contributions:
       strong_evidence: false    # let assistants' contributions be strong evidence
 ```
+
+The other settings are rarely needed. Each has a default that suits most uses:
+
+| Setting | Default | What it sets |
+| :--- | :--- | :--- |
+| `api_key_env` | `AMASS_LLM_API_KEY` | The variable that holds a hosted model's key, never the key |
+| `allow_http` | `false` | Allows a model over plain HTTP on a trusted private network |
+| `investigation_timeout` | `8m` | How long one question may take, at most `30m` |
+| `max_tokens`, `temperature` | the provider's | The length and the randomness of a model's reply |
+| `context_tokens` | `16384` | The size of an Ollama model's context |
+| `think` | `false` | Lets an Ollama reasoning model think first, which is slower |
+| `depth` | `16` with target types, else `1` | The longest path a question searches |
+| `max_matches` | `20` | The most paths an answer returns |
+| `max_paths_per_asset` | `3` | The most paths kept for one asset, `1` to `8` |
+| `max_expansions` | `0` | The most further searches a model may guide |
+| `guidance_rounds` | `2` | How many times a model may steer the search, `0` to `3` |
+| `classifier_applies` | `false` | Lets a [trained classifier](../ai/index.md#person-or-organization) apply its confident answers |
+| `classifier_endpoint`, `classifier_model` | none | The [triage classifier](../ai/classification.md), as a service or a file |
+| `classifier_review` | `true` | Sends what the triage classifier picks to review |
+| `announce_decisions` | `true` with attribution | Tells you, at the end of a run, what was decided and proposed |
+| `journal` | `review.jsonl` in the output directory | The review journal, when the database keeps none |
+| `attribution_canary_every` | `0` (off) | A diagnostic: checks every so many passes that cached reads change nothing |
 
 `contributions.strong_evidence` decides whether what an assistant adds with
 the MCP `contribute` tool can be strong evidence. Off (the default), a strong

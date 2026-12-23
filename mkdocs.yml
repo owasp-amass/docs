@@ -134,6 +134,9 @@ nav:
   - Usage:
     - Using the Framework: usage/index.md
     - Enumeration: usage/enum.md
+    - How the Scope Grows: usage/scope.md
+    - Reading Web Sites: usage/websites.md
+    - The CROWler: usage/crowler.md
     - Lenses:
       - Overview: usage/lenses.md
       - report: usage/lenses/report.md
@@ -143,6 +146,8 @@ nav:
       - group-vendors: usage/lenses/group-vendors.md
       - group: usage/lenses/org-group.md
       - affiliation: usage/lenses/affiliation.md
+      - related: usage/lenses/related.md
+      - related-nets: usage/lenses/related-nets.md
       - accounts: usage/lenses/accounts.md
       - funding: usage/lenses/funding.md
       - group-funding: usage/lenses/group-funding.md
@@ -156,6 +161,7 @@ nav:
       - domains: usage/lenses/domains.md
       - email: usage/lenses/email.md
       - contacts: usage/lenses/contacts.md
+      - documents: usage/lenses/documents.md
       - address: usage/lenses/address.md
       - apps: usage/lenses/apps.md
       - ids: usage/lenses/identifiers.md
@@ -193,14 +199,15 @@ nav:
     - Amass with Docker Compose: docker/index.md
     - Models: docker/models.md
     - AI Assistants: docker/assistants.md
-    - The CROWler: docker/crowler.md
+    - Adding the CROWler: docker/crowler.md
     - Troubleshooting: docker/troubleshooting.md
   - Engine:
     - How the Engine Works: engine/index.md
     - The Logic Behind the Design: engine/design.md
   - Configuration:
     - Configuration: configuration/index.md
-    - Data Sources: configuration/data_sources.md
+    - Data Sources: data_sources/data_sources.md
+    - Credentials: configuration/data_sources.md
     - Transformations: configuration/transformations.md
     - Guiding an Enumeration: configuration/guiding.md
   - Asset Database:
@@ -249,8 +256,10 @@ nav:
       - SimpleProperty: open_asset_model/properties/simple_property.md
       - SourceProperty: open_asset_model/properties/source_property.md
       - VulnProperty: open_asset_model/properties/vuln_property.md
-  - AI (Experimental):
+  - AI:
     - Overview: ai/index.md
+    - MCP Tools: ai/tools.md
+    - Commands: ai/commands.md
     - Classification and Triage: ai/classification.md
     - Bug-Bounty Programs: ai/bug-bounty.md
     - Documents: ai/documents.md

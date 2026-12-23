@@ -1,4 +1,4 @@
-# :simple-owasp: Bug-bounty programs (development preview)
+# :simple-owasp: Bug-bounty programs
 
 Many organizations run a public bug-bounty or vulnerability disclosure program
 on HackerOne, Bugcrowd, Intigriti or YesWeHack. Each program publishes its

@@ -1,8 +1,4 @@
-# Organizations: identity and geography (development preview)
-
-!!! warning "Unreleased feature"
-    This page describes the `feature/ai-investigation-inference` branches.
-    These capabilities are not yet published or production-ready.
+# Organizations: identity and geography
 
 Amass builds a picture of the organizations behind the assets it finds. This
 page covers how Amass identifies the company behind a domain — even when the

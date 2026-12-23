@@ -726,7 +726,7 @@ flowchart TB
 - The **MCP server** lets an AI assistant plan an enumeration, start it (with
   your approval), watch it, and answer questions from the Asset Database.
 
-See [AI (Experimental)](../ai/index.md) for details.
+See [AI](../ai/index.md) for details.
 
 ---
 

@@ -16,7 +16,7 @@ flowchart LR
 The quickest way is to build the single `amass` binary with Go:
 
 ```bash
-CGO_ENABLED=0 go install -v github.com/owasp-amass/amass/v5/cmd/amass@main
+CGO_ENABLED=0 go install -v github.com/owasp-amass/amass/v6/cmd/amass@latest
 ```
 
 The binary lands in `$GOPATH/bin` (usually `~/go/bin`); make sure that is on
@@ -29,7 +29,7 @@ amass -h
 !!! tip "Prefer containers?"
     You can also run the whole stack — Amass plus a database and optional
     extras — with [amass-docker-compose](https://github.com/owasp-amass/amass-docker-compose).
-    Its README has the setup steps.
+    See [Amass with Docker Compose](../docker/index.md).
 
 ## 2. Run a collection
 
@@ -37,8 +37,8 @@ Point `amass enum` at a domain. By default collection is **passive**: it gathers
 from data sources and the DNS and contacts no host in the target's own
 infrastructure. The one exception, in a run that may expand its scope, is a
 single DNS question to the organization's own name servers about a domain
-Amass is weighing; see "Passive and active collection" in
-[Using the Framework](../usage/index.md).
+Amass is weighing; see
+[Passive and active collection](../usage/index.md#passive-and-active-collection).
 
 ```bash
 amass enum -d example.com

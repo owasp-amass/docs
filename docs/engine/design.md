@@ -343,4 +343,4 @@ answer it gives can be traced back to something that was actually observed.
 
 **See also:** [How the Engine Works](index.md) ·
 [Transformations](../configuration/transformations.md) ·
-[Asset Database](../asset_db/index.md) · [AI (Experimental)](../ai/index.md)
+[Asset Database](../asset_db/index.md) · [AI](../ai/index.md)

@@ -1,10 +1,5 @@
 # Organizations and corporate groups
 
-!!! warning "Development preview"
-    The organization-identity, geography-inference and funding features
-    described here live on the `feature/ai-investigation-inference` branches and
-    are not yet published.
-
 Amass builds a profile of the organizations behind the assets it finds — who
 owns a domain, where they are, how they are funded, and how they fit into a
 corporate group. This guide shows how to use that, end to end.
@@ -83,9 +78,9 @@ registry records), never from a shared name alone.
 Two records with the same name are often **different** companies in different
 jurisdictions. Amass treats a shared registry identifier (an LEI, D-U-N-S, EIN,
 and so on) as the strong signal, and surfaces same-company and affiliation
-candidates as [review](../usage/review.md) proposals for you to confirm — it does
-not merge them on a name match. Two records linked to the same platform
-account, such as one social media profile, support a match but are never
-merged on that alone, since an agency or a parent can run one account for
-several organizations. The [`dup-orgs`](../usage/lenses.md) and
-[`identity`](../usage/lenses.md) lenses show these candidates.
+candidates as [review](../usage/review.md) proposals — it does not merge them on
+a name match. Two records linked to the same platform account, such as one
+social media profile, support a match but are never merged on that alone, since
+an agency or a parent can run one account for several organizations.
+[`amass db dup-orgs`](../usage/db.md) and [`amass db identity`](../usage/db.md)
+list these candidates.

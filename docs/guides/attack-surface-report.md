@@ -10,9 +10,9 @@ flowchart TD
   REP["report<br/>the overview"] --> SUB["subdomains"]
   REP --> SVC["services"]
   REP --> NET["network"]
-  SVC --> CERT["certificates"]
+  SVC --> CERT["certs"]
   SVC --> EXP["exposure"]
-  SVC --> VULN["vulnerable"]
+  SVC --> VULN["vulns"]
   SUB --> DANG["dangling"]
   REP --> CHG["changes<br/>over time"]
 ```
@@ -42,9 +42,9 @@ certificates each host presented.
 ## Where you are exposed
 
 ```bash
-amass lens exposure     -d example.com   # internet-facing surface worth review
-amass lens certs -d example.com   # expiring or weak certificates
-amass lens dangling     -d example.com   # dangling records (takeover risk)
+amass lens exposure -d example.com   # internet-facing surface worth review
+amass lens certs    -d example.com   # expiring or weak certificates
+amass lens dangling -d example.com   # dangling records (takeover risk)
 ```
 
 For known vulnerabilities, refresh the data first, then read the lens:
@@ -78,6 +78,7 @@ all show up here — useful for ongoing attack-surface monitoring.
 
 ## Draw it
 
-An AI assistant connected to [Amass over MCP](../ai/index.md) can draw any of
-this as a diagram, including an organization's whole footprint. See the
+[`amass viz`](../usage/viz.md) prints a link that opens the graph explorer at
+your target, and an AI assistant connected to [Amass over MCP](../ai/index.md)
+can draw any of this as a diagram. See the
 [Lenses reference](../usage/lenses.md) for every lens and its options.

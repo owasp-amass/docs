@@ -7,18 +7,21 @@ the database itself. A person applies or rejects the proposals with
 read-only views of one subject; they walk the entire database.
 
 ```bash
-amass db dup-orgs     # organizations stored more than once
-amass db identity       # legal identities that contradict the evidence
-amass db orgs-as-people   # organizations that are really a person
-amass db people-as-orgs      # people that are really an organization
+amass db dup-orgs         # organizations stored more than once
+amass db identity         # legal identities that contradict the evidence
+amass db people-as-orgs   # people stored as organizations
+amass db orgs-as-people   # organizations stored as people
 ```
 
 | Command | What it records |
 | :--- | :--- |
 | `amass db dup-orgs` | Duplicated organizations (merge proposals) |
 | `amass db identity` | Contradicted legal identities (correction proposals) |
-| `amass db orgs-as-people` | An organization that is really a person (removal) |
-| `amass db people-as-orgs` | A person that is really an organization (conversion) |
+| `amass db dup-people` | Duplicated people (merge proposals) |
+| `amass db people-as-orgs` | A person stored as an organization (removal of the organization) |
+| `amass db orgs-as-people` | An organization stored as a person (conversion) |
+| `amass db org-units` | An organization that is a unit of another (relation proposals) |
+| `amass db doc-relations -d <domain>` | Relationships a subject's [documents](../ai/documents.md) state |
 
 Each scan writes to the review journal; nothing is applied until a reviewer
 approves it. See [Review](review.md) for how to list, approve, reject and undo

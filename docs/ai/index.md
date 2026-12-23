@@ -1,15 +1,16 @@
-# AI-powered investigations (development preview)
+# :material-brain: AI-powered investigations
 
-!!! warning "Unreleased feature"
-    This page describes the `feature/ai-investigation-inference` branches.
-    These capabilities are not yet published or production-ready.
+Amass can answer plain-language questions about what it has collected, and give
+the evidence behind each answer. It also proposes correlations, such as which
+organizations are really the same company. None of it is required: collection,
+the [lenses](../usage/lenses.md) and the [exports](../usage/export.md) need no
+model, and any model you choose can be used.
 
-OWASP Amass is adding optional, model-independent reasoning over the
-[Open Asset Model](../open_asset_model/index.md). You can ask plain-language
-questions about what has been collected and get **evidence-backed** answers, and
-Amass can **propose** correlations — such as which organizations are really the
-same company — for you to review. Collected facts and AI inferences are kept
-separate, and nothing an AI suggests changes the database until you accept it.
+Collected facts and inferences are kept apart. During an enumeration, Amass
+applies the inferences that strong evidence supports and leaves the rest for your
+[review](../usage/review.md). Set
+[`options.ai.attribution`](../configuration/index.md#optionsai) to `journal` to
+decide everything yourself. Whatever was decided without you can be undone.
 
 ```mermaid
 flowchart LR
@@ -19,17 +20,20 @@ flowchart LR
   DB --> INF["Inference"] --> PROP["Review proposal"] --> YOU["You confirm or reject"]
 ```
 
-## Two workflows
+## Three ways to use it
 
-1. **Investigations** — read-only tools inspect assets, relationships and
-   evidence, and a model explains the findings. Nothing is changed.
-2. **Inference proposals** — Amass proposes correlations backed by evidence.
-   They stay in a [review](../usage/review.md) journal and never change the
-   database until you accept them.
+| You want to | Use |
+| --- | --- |
+| Work through the AI assistant you already have | The [MCP server](tools.md), connected to Claude, Cursor, VS Code and others |
+| Ask from the command line | [`amass ai ask`](commands.md) |
+| Decide what Amass inferred | [`amass review`](../usage/review.md), or the [graph explorer](../usage/viz.md) |
+
+With Docker Compose, `./scripts/up --llm` sets it all up: see
+[Models](../docker/models.md) and [AI assistants](../docker/assistants.md).
 
 ## Asking a question
 
-```console
+```bash
 amass ai -config /path/to/config.yaml \
   -provider compatible \
   -model YOUR_MODEL \
@@ -37,55 +41,14 @@ amass ai -config /path/to/config.yaml \
   -question "What evidence connects these assets?" ask
 ```
 
-Amass can also run inference over an evidence-backed candidate file with
-`amass ai infer`; see [classification and triage](classification.md).
+Settings under [`options.ai`](../configuration/index.md#optionsai) save repeating
+the flags. [The `amass ai` commands](commands.md) lists the rest.
 
 ## Using it through an assistant (MCP)
 
-Amass exposes a restricted, read-only set of graph tools through an MCP server,
-so an AI assistant can explore the Asset Database on your behalf:
-
-- `get_asset` — retrieve an entity by its database ID. For an IP address it
-  also says where the sources place it, and whether the countries they name
-  disagree. For a crawled page it gives what the page declares: the
-  components its status page reports and the subprocessors its list names.
-  For an organization it gives the pages that name it as a subprocessor.
-- `list_assets` — find a bounded number of assets by type.
-- `walk_relations` — traverse a bounded neighborhood of the graph.
-- `get_evidence` — read the evidence and source behind a fact.
-- `diagram_neighbors` — draw a bounded result as a diagram.
-- `visualize` — draw an organization, a domain or any asset, with a link to
-  the graph explorer (opened on the view asked for) and the drawing as files.
-- `describe_address` — tell what is at a street address: its place on the
-  map, the organizations listed at it and by whom, and their identifiers and
-  websites (see [address](../usage/lenses/address.md)).
-- `plan_attack_paths` — plan what an attacker could do with what the lenses
-  found, step by step, with ATT&CK techniques and fixes (see
-  [attack](../usage/lenses/attack-paths.md)).
-- `chart` — draw a domain's or an organization's numbers as a picture: its
-  assets by type, services by port or software, certificate findings,
-  reliance on one provider, or changes (see
-  [charts](../usage/export/reports.md#charts)).
-- `export_findings` — give the findings as records, most severe first, for
-  a ticket, a report or another tool (see
-  [exports](../usage/export.md)). It sends nothing anywhere.
-- `export_changes` — give what appeared and what went quiet as records, in
-  the same way.
-- `export_inventory` — give the assets a subject holds as records, all of
-  them or one kind, such as every certificate or every service.
-- `export_stix` — give a subject's assets and findings as a STIX 2.1 bundle,
-  marked TLP:AMBER unless another mark is asked for.
-- `export_targets` — give a subject's targets for other tools: a list, an
-  Nmap XML file, a Burp scope or a ZAP context, held to the engagement's
-  scope file when you have configured one.
-- `export_navigator` — give the findings as an ATT&CK Navigator layer.
-- `export_bloodhound` — give the assets and the findings as a graph
-  BloodHound ingests.
-- `export_wordlist` — give the words a subject uses, the labels of its
-  names or the segments of its paths, as a wordlist.
-- `export_report` — give the findings as a pentest report tool takes
-  them: for SysReptor, the file its command line reads; for Faraday, the
-  CSV it imports.
+The MCP server gives an assistant bounded, read-only [tools](tools.md) over the
+Asset Database: it has no SQL, shell or network access of its own. In operator
+mode it can also start enumerations and decide proposals, each approved by you.
 
 `investigate` numbers the evidence behind its answer, so an assistant can cite
 it, and `verify_citations` checks the text it writes against one or more of
@@ -323,7 +286,7 @@ is still listed for review.
 Strong evidence that rests on a record Amass has not seen again, although it
 has seen the asset the record belongs to, counts as supporting for an
 ownership too: see
-[When a domain is added without you](../usage/index.md#when-a-domain-is-added-without-you).
+[When a domain is added without you](../usage/scope.md#when-a-domain-is-added-without-you).
 
 This uses the main model (`options.ai`, or the `AMASS_LLM_*` settings), never
 the document model, so each can be a model suited to its task. When several
@@ -374,7 +337,7 @@ like the model's, and about one name in ten that it is sure of is still
 asked of the main model to check it. When the two disagree, nothing is
 applied and the name waits for you, with both answers. Without a main model,
 a trained classifier still gives its advice. It also gives its advice on
-each new `amass db people-as-orgs` proposal, a person stored under what looks
+each new `amass db orgs-as-people` proposal, a person stored under what looks
 like an organization's name.
 
 Names that were left for you before the classifier was trained (say, a run

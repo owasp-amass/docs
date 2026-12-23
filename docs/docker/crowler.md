@@ -35,7 +35,8 @@ options:
     images: /crowler-images   # where Amass finds its screenshots
 ```
 
-Remove the section to stop using it.
+Remove the section to stop using it. [The CROWler](../usage/crowler.md) explains
+what Amass takes from it, and how to use one that runs elsewhere.
 
 ## Screenshots
 
@@ -48,16 +49,10 @@ Screenshots older than 30 days are removed at each start. `CROWLER_IMAGE_DAYS` i
 
 ## Versions of page libraries
 
-On each page, the CROWler asks these libraries for their version. Amass then
-treats them as software of the host, and the [vulns](../usage/lenses/vulnerable.md)
-lens checks them:
-
-| Library | Read from |
-| --- | --- |
-| jQuery | `jQuery.fn.jquery` |
-| Bootstrap | `jQuery.fn.tooltip.Constructor.VERSION`, or `bootstrap.Tooltip.VERSION` |
-| AngularJS | `angular.version.full` |
-| CKEditor 4 | `CKEDITOR.version` |
+On each page, the CROWler reads which version of jQuery, Bootstrap, AngularJS and
+CKEditor is running. Amass then treats it as software of the host, and the
+[vulns](../usage/lenses/vulnerable.md) lens checks it. See
+[how it is read](../usage/crowler.md#library-versions-from-the-running-page).
 
 ## Remove its data
 

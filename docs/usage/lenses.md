@@ -92,12 +92,17 @@ depend on (DNS, hosting, certificates, mail, and more). `group-vendors`
 does the same across a whole corporate group and shows which organization in
 the group uses each vendor.
 
-### [org-group](lenses/org-group.md)
+### [group](lenses/org-group.md)
 
 The corporate group around an organization: its ultimate parent and every
 subsidiary and unit, as an indented tree with each one's jurisdiction and
 registration number. The links are stored control relationships (such as
 GLEIF parent/child records), never inferred from a shared name.
+
+### [related](lenses/related.md) / [related-nets](lenses/related-nets.md)
+
+The other domains, and the networks, that evidence ties to an organization, each
+with its confidence and whether a run would add it by itself.
 
 ### [affiliation](lenses/affiliation.md)
 
@@ -180,7 +185,7 @@ latest finished run that covered the subject and reports what that run did
 not see — firmer than comparing timestamps, because the run is known to have
 looked. Without `-since`, the window is the last 30 days.
 
-### [certificates](lenses/certificates.md)
+### [certs](lenses/certificates.md)
 
 The subject's TLS certificates — expired, expiring, weak, self-issued or
 overlong ones, and wildcards — and the certificate authorities it relies on.
@@ -212,7 +217,7 @@ The subject's mobile apps: the Apple and Android apps its sites declare, and
 the apps a store lists it as making, with each app's name, maker and latest
 release.
 
-### [identifiers](lenses/identifiers.md)
+### [ids](lenses/identifiers.md)
 
 The registered identifiers attached to what the subject controls — LEI, tax,
 company and registry numbers and handles — grouped by type.
@@ -228,6 +233,11 @@ pages with a password form.
 The HTTP security headers of the subject's web services — HSTS, CSP,
 clickjacking and MIME-sniffing protection, and cookie flags — and which are
 missing or weak, with the crawled pages' cookies and sign-in pages.
+
+### [documents](lenses/documents.md)
+
+The documents a subject publishes, and the authors, software, user accounts and
+contacts they give away.
 
 ### [disclosure](lenses/disclosure.md)
 
@@ -262,7 +272,7 @@ amass lens compare -org "A Corp" -with-org "B Corp"
 What two domains or organizations share: common assets and common outside
 parties.
 
-### [vulnerable](lenses/vulnerable.md)
+### [vulns](lenses/vulnerable.md)
 
 ```bash
 amass vuln-update                      # fetch/refresh the data first

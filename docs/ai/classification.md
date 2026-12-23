@@ -1,8 +1,8 @@
-# Cost-aware classification and triage (development preview)
+# Cost-aware classification and triage
 
-!!! warning "Experimental"
-    The local classifier is experimental and not yet calibrated, so it is used
-    conservatively: by default it never sets a candidate aside on its own.
+!!! note "Its scores are not probabilities"
+    The local classifier is not calibrated, so by default it never sets a
+    candidate aside on its own.
 
 Running a generative model on every candidate is slow and costly. Before doing
 so, Amass can run an inexpensive, local classification step that decides how much

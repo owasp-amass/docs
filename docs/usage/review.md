@@ -91,7 +91,7 @@ An asset can say anything about itself, so the same evidence is worth more
 when the other side, or a party that checks, says it too. The value is shown
 so that you can weigh a proposal's evidence. For an organization's other
 domains it also decides what Amass adds without asking you: see
-[When a domain is added without you](index.md#when-a-domain-is-added-without-you).
+[When a domain is added without you](scope.md#when-a-domain-is-added-without-you).
 For ownership, duplicates, netblocks and autonomous systems it does not change
 what Amass decides.
 
@@ -174,9 +174,9 @@ the host, so it outlives the database.
 - **`db identity`** proposes correcting a legal identity that contradicts
   the evidence. Approving removes what only an enrichment source recorded and
   clears the legal fields.
-- **`db orgs-as-people`** proposes removing an organization that is really a
+- **`db people-as-orgs`** proposes removing an organization that is really a
   person. Approving deletes the organization and keeps the person.
-- **`db people-as-orgs`** proposes converting a person that is really an
+- **`db orgs-as-people`** proposes converting a person that is really an
   organization, such as a company name stored in a contact's person field.
   Approving turns the person into an organization (reusing the one its
   contact record already names, if any) and moves its relationships there.

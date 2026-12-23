@@ -195,51 +195,32 @@ transformations:
     ttl: 10080
 ```
 
-## :material-table: Available Data Sources
+## :material-table: Data sources that need credentials
 
-These data sources require credentials. The TTL column is
-a suggested transformation `ttl` in minutes.
+`amass enum -list-sources` prints this list from the program you run. Every other
+data source works without credentials.
 
-| Source | Cred Type | TTL |
-| :--- | :--- | :---: |
-| 360PassiveDNS | API Key | 3600 |
-| ASNLookup | API Key | 1440 |
-| Ahrefs | API Key | 4320 |
-| AlienVault | API Key | 1440 |
-| BeVigil | API Key | 1440 |
-| BigDataCloud | API Key | 1440 |
-| BinaryEdge | API Key | 10080 |
-| BufferOver | API Key | 1440 |
-| BuiltWith | API Key | 10080 |
-| C99 | API Key (multi-acct) | 4320 |
-| CertCentral | User + API Key | 1440 |
-| Chaos | API Key | 4320 |
-| CIRCL | User + Password | 1440 |
-| Companies-House | API Key | 1440 |
-| DNSDB | API Key | 4320 |
-| DNSRepo | API Key | 1440 |
-| Detectify | API Key | 1440 |
-| FOFA | User + API Key | 10080 |
-| FullHunt | API Key | 1440 |
-| GitHub | API Key | 4320 |
-| GitLab | API Key | 4320 |
-| HackerTarget | API Key | 1440 |
-| Hunter | API Key | 1440 |
-| IntelX | API Key | 1440 |
-| IPdata | API Key | 1440 |
-| IPinfo | API Key | 1440 |
-| LeakIX | API Key | 1440 |
-| Netlas | API Key | 1440 |
-| PassiveTotal | User + API Key | 10080 |
-| PentestTools | API Key | 10080 |
-| PublicWWW | API Key | 10080 |
-| SecurityTrails | API Key | 1440 |
-| Shodan | API Key | 10080 |
-| VirusTotal | API Key | 10080 |
-| WhoisXMLAPI | API Key | 1440 |
-| Yandex | User + API Key | 1440 |
-| ZETAlytics | API Key | 1440 |
-| ZoomEye | User + Password | 1440 |
+| Source | Needs |
+| :--- | :--- |
+| Aviato | API key |
+| BinaryEdge | API key |
+| Censys | Username and secret |
+| Chaos | API key |
+| Companies-House | API key (free) |
+| [CROWler](../usage/crowler.md) | Username and password, on your own server |
+| DNSRepo | API key |
+| FOFA | Username and API key |
+| HaveIBeenPwned | API key |
+| IPinfo | API key (free) |
+| LeakIX | API key |
+| OpenCage | API key |
+| PassiveTotal | Username and API key |
+| Prospeo | API key |
+| SecurityTrails | API key |
+| Shodan | API key |
+| VirusTotal | API key |
+| ZETAlytics | API key |
+| ZoomEye | API key |
 
 ---
 
