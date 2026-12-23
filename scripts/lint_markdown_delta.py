@@ -7,7 +7,9 @@ import sys
 
 def errors(path):
     with open(path, encoding="utf-8") as handle:
-        report = json.load(handle)
+        text = handle.read()
+    # markdownlint writes nothing when it has nothing to report
+    report = json.loads(text) if text.strip() else []
     if not isinstance(report, list):
         raise ValueError("markdownlint --json must return a flat diagnostic array")
     counts = collections.Counter()

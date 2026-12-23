@@ -19,9 +19,9 @@ crawler in active mode:
   over: a browser would find the same missing page. A site that answered
   another error is, because a site may turn a plain client away and still
   answer a browser.
-- When Amass found that a site has no robots.txt, it says so, and the CROWler
-  doesn't fetch the file again. The CROWler ends a crawl whose robots.txt it
-  can't read, so this keeps such sites with it.
+- A site whose robots.txt Amass can't read isn't handed over. The CROWler
+  then reads the file for itself, in its browser. If the browser can't get
+  it, the CROWler crawls the site without its rules.
 - The pages the CROWler read are stored as the built-in crawler's are. Amass
   reads each page from the HTML the browser built, just as it reads a page it
   fetched itself: the page's links, scripts, forms, contact details,
@@ -54,6 +54,9 @@ crawler in active mode:
 - Amass then removes the source again. It never touches a source it didn't
   add: a site your CROWler already holds is left to the built-in crawler.
 
+Amass needs version 2.3.3 of the CROWler or later. The log says so when yours is
+older, and the built-in crawler reads the sites.
+
 To run one beside Amass with Docker Compose, use
 [`./scripts/up --crowler`](../docker/crowler.md), which sets everything below.
 
@@ -65,7 +68,7 @@ settings in the CROWler's own configuration matter:
 | CROWler setting | What it keeps | Without it |
 | --- | --- | --- |
 | `crawler.collect_html` | Each page as the browser built it | Pages are stored with their titles and links only |
-| `crawler.collect_events` | The browser's network log, which names the page each stored HTML belongs to and holds the answer's headers and what the page asked for | Pages are stored with their titles and links only |
+| `crawler.collect_events` | The browser's network log, which holds the answer each page came with, its headers and what the page asked for | Pages are stored with their titles and links only |
 
 Turn both on. The engine's log says once in an enumeration what the CROWler
 doesn't give. A page's answer (its status and headers) is stored only when
