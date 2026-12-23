@@ -242,9 +242,6 @@ became the same record, or that asks for what an older proposal already
 asks, is marked superseded by the merge, and retracting the merge makes it
 pending again.
 
-Merges applied before merges kept every name can get theirs back once, with
-`amass review keep-merged-names`.
-
 ## :material-scale-balance: Why a proposal, not an automatic edit
 
 A matching organization name is never treated as strong evidence, because
