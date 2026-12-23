@@ -21,8 +21,9 @@ Two summaries follow: names grouped by autonomous system, and by netblock.
 Run against `owasp.org`:
 
 ```text
-Subdomains of owasp.org and open web application security project: 64 name(s),
-64 with DNS records, 56 resolving to an address, 0 discovered without records.
+Subdomains of owasp.org and open web application security project: 63, and
+1 registered domain(s). Of these 64 name(s), 64 have DNS records, 56 resolve to
+an address, … hold only TXT records and 0 were discovered without records.
 
   admin.owasp.org [CNAME] -> 0123456789abcdef.apphost.example
   auth.owasp.org [CNAME] -> abcdefghijklmnopqrst.dbhost.example -> 104.18.38.10, …
@@ -45,6 +46,11 @@ Names by netblock:
 
 ## Reading it
 
+- **The first line counts apart what is not a host below the domain**: the
+  registered domains themselves, and names that hold only `TXT` records.
+- **"Resolve to an address"** needs a stored address. The
+  [`network`](network.md) lens also places a name whose alias leads to a name
+  with no stored address, and says how many it placed that way.
 - **The record types** (`[A, AAAA]`, `[CNAME]`, `[MX, NS, TXT]`) tell you what
   each name is for. A name with only `TXT` (such as `_dmarc.owasp.org`) is a
   policy record, not a host.

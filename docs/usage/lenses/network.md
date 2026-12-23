@@ -38,6 +38,9 @@ Names with no stored address: 2.
 
 ## Reading it
 
+- **"Through an alias"** counts the names a CNAME places. Those it leads to a
+  name with no stored address are counted beside it: the
+  [`subdomains`](subdomains.md) lens does not say they resolve.
 - **"No netblock … registered to it"** means OWASP owns no address space of its
   own — everything is on providers. An organization that runs its own network
   would list its netblocks and ASNs here.

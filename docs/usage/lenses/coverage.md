@@ -24,6 +24,8 @@ Data coverage of owasp.org and open web application security project:
 1551 controlled asset(s).
 By type: URL 1338, Service 134, FQDN 64, TLSCertificate 13,
          DomainRecord 1, Organization 1.
+Services listening on its names, addresses and URLs: 154. The 134 above are
+those tied to it otherwise too, such as by a certificate.
 
 domains without registration: 0 of 1 (0%).
 names without records: 0 of 64 (0%).
@@ -36,7 +38,11 @@ not counted.
 ## Reading it
 
 - **The by-type counts** show the shape of what you have — here a web-heavy
-  surface (1338 URLs, 134 services) over 64 names.
+  surface (1338 URLs, 154 services) over 64 names.
+- **Services are counted twice, for two questions.** The by-type count holds
+  only the services tied to the subject by more than where they listen. The
+  line below it counts all that listen on its hosts, as the
+  [`services`](services.md) and [`exposure`](exposure.md) lenses do.
 - **Each gap names its fix.** "names without records" would be filled by a DNS
   resolving pass; "domains without registration" by enabling the RDAP/WHOIS
   sources. A clean run like this (all 0%) means the stored data is internally

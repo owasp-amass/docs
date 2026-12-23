@@ -47,6 +47,10 @@ Not checked:
 
 - **"with known exploited ones" (CISA KEV)** is the line to act on first — a KEV
   entry means the CVE is being exploited in the wild.
+- **"Different CVEs"** counts each CVE once, however many versions have it.
+  The [`report`](report.md) counts them the same way. A KEV entry that a
+  distribution's update fixes is counted apart, as "known exploited unless the
+  update is installed".
 - **"No CVEs for …"** is a clean result for a version the feed does cover —
   reassuring, but only as current as the last `vuln-update`.
 - **"Not checked"** is not "safe": it means Amass could not get a reliable

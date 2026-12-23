@@ -32,7 +32,8 @@ Run against `owasp.org` (one class omitted — see note):
 
 ```text
 Exposure of owasp.org and open web application security project:
-154 service(s) and 1338 URL(s).
+154 service(s) listening on its names, addresses and URLs, and 1338 stored
+URL(s).
 
 Login and administration pages (8): login and administration pages, found by
 their path or page title, are targeted by credential stuffing and are often
@@ -44,6 +45,9 @@ left unprotected by mistake.
 
 ## Reading it
 
+- **The number beside a class is all of it.** When the class names only its
+  first examples, the last line says how many more there are, and the
+  [`report`](report.md) counts them all.
 - **Each class leads with why it matters**, so the output doubles as an
   explanation you can hand to someone else. Login pages behind an SSO gate
   (Cloudflare Access here) are lower risk than an unauthenticated admin panel —
