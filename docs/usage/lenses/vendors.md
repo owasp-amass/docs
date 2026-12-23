@@ -38,6 +38,9 @@ Outside parties, most widely used first:
   that party issued certificates; "DNS: FQDNs" means names are CNAMEd to it;
   "Network: services" means a service runs on its infrastructure. A party with
   several kinds (Amazon here) is relied on in more than one way.
+- **Kinds are listed by how much depends on them**: DNS and hosting first,
+  then mail, sign-in and certificates, and last what a page's policy only
+  allows to load.
 - **Asset counts rank exposure** — Let's Encrypt and Google Trust Services as
   certificate authorities touch the most assets.
 - These are **stored relationships, not confirmed service use** — a historical

@@ -52,7 +52,8 @@ assets are no longer in the Asset Database is left out and counted. With
 `-format json`, each proposal has its `rank`, `id`, `kind`, `reason` and
 `text`. The assistant's `list_proposals` tool and the explorer's review list
 use the same order. The assistant's list masks email addresses and phone
-numbers; asking it for one proposal shows them.
+numbers; asking it for one proposal shows them. It shows 20 at a time, says
+which enumeration each came from, and can be limited to one target or run.
 
 `amass review next -reviewer <name>` takes you through the same list one
 proposal at a time. It shows each proposal in full, with what approving and

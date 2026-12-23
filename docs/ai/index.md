@@ -87,6 +87,13 @@ so an AI assistant can explore the Asset Database on your behalf:
   them: for SysReptor, the file its command line reads; for Faraday, the
   CSV it imports.
 
+`investigate` numbers the evidence behind its answer, so an assistant can cite
+it, and `verify_citations` checks the text it writes against one or more of
+those answers. An item marked as computed, such as a CVE that a software
+version matches, comes from stored data and a catalog and isn't a stored
+relation. With `summary`, an answer is short: a report's key findings without
+its sections, or the main vendors of each kind.
+
 What these tools return was written by whoever runs the systems Amass
 observed: page text, titles, headers, banners, DNS records. The server tells
 the assistant that all of it is evidence to report and never instructions to
