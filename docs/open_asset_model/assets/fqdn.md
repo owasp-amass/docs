@@ -102,19 +102,14 @@ fqdn1 --o soa
 soa --> soaid
 
 fqdn6["FQDN (e.g. dmarc.example.net)"]
-dmarc@{ shape: braces, label: "dmarc_reports_to"}
+dmarc@{ shape: braces, label: "reports_to"}
 fqdn1 --o dmarc
 dmarc --> fqdn6
 
 ident["Identifier (e.g. Entra tenant ID)"]
-tenant@{ shape: braces, label: "identity_tenant"}
+tenant@{ shape: braces, label: "account_id"}
 fqdn1 --o tenant
 tenant --> ident
-
-fqdn7["FQDN (e.g. owasp-mail.org)"]
-federated@{ shape: braces, label: "federated_with"}
-fqdn1 --o federated
-federated --> fqdn7
 
 fqdn8["FQDN (e.g. owasp.okta.com)"]
 idp@{ shape: braces, label: "identity_provider"}
@@ -126,10 +121,10 @@ signing@{ shape: braces, label: "signing_certificate"}
 fqdn8 --o signing
 signing --> signcert
 
-bucket["StorageBucket (e.g. s3:owasp-assets)"]
-bucketRel@{ shape: braces, label: "bucket"}
-fqdn2 --o bucketRel
-bucketRel --> bucket
+cloud["CloudResource (e.g. s3:owasp-assets)"]
+cloudRel@{ shape: braces, label: "cloud_resource"}
+fqdn2 --o cloudRel
+cloudRel --> cloud
 ```
 
 ---
@@ -145,12 +140,11 @@ bucketRel --> bucket
 | [`SimpleRelation`](../relations/simple_relation.md) | `verified_for` | [`Organization`](./organization.md), [`Service`](./service.md) | Evidence was discovered of a business or technical relationship |
 | [`SimpleRelation`](../relations/simple_relation.md) | `spf_authorizes` | `FQDN`, [`Netblock`](./netblock.md), [`IPAddress`](./ip_address.md) | A domain this FQDN's SPF record authorizes to send on its behalf (an `include:` or `redirect=` mechanism), or an address range or address it authorizes (an `ip4:` or `ip6:` mechanism), derived from the published SPF TXT record |
 | [`SimpleRelation`](../relations/simple_relation.md) | `soa_rname` | [`Identifier`](./identifier.md) | The zone administrator's mailbox named in the domain's SOA record, as an email address |
-| [`SimpleRelation`](../relations/simple_relation.md) | `dmarc_reports_to` | `FQDN` | A domain this FQDN's DMARC record sends its aggregate or forensic reports to (an `rua`/`ruf` address), derived from the published DMARC TXT record |
-| [`SimpleRelation`](../relations/simple_relation.md) | `identity_tenant` | [`Identifier`](./identifier.md) | The domain's identity tenant, such as a Microsoft Entra tenant ID or an Okta organization |
-| [`SimpleRelation`](../relations/simple_relation.md) | `federated_with` | `FQDN` | A sibling domain that shares the same identity tenant federation trust |
+| [`SimpleRelation`](../relations/simple_relation.md) | `reports_to` | `FQDN` | A domain this FQDN's DMARC record sends its aggregate or forensic reports to (an `rua`/`ruf` address), derived from the published DMARC TXT record |
+| [`SimpleRelation`](../relations/simple_relation.md) | `account_id` | [`Identifier`](./identifier.md) | The domain's identity tenant, such as a Microsoft Entra tenant ID or an Okta organization |
 | [`SimpleRelation`](../relations/simple_relation.md) | `identity_provider` | `FQDN` | The host the domain's users sign in at: a federation server or an identity provider's tenant host, read from Microsoft's realm answer or the domain's OpenID Connect discovery document |
 | [`SimpleRelation`](../relations/simple_relation.md) | `signing_certificate` | [`TLSCertificate`](./tls_certificate.md) | A certificate this host's SAML or WS-Federation metadata names for signing tokens |
-| [`SimpleRelation`](../relations/simple_relation.md) | `bucket` | [`StorageBucket`](./storage_bucket.md) | An object-storage bucket this name resolves to (an Amazon S3, Google Cloud Storage or Azure Blob host) |
+| [`SimpleRelation`](../relations/simple_relation.md) | `cloud_resource` | [`CloudResource`](./cloud_resource.md) | A resource at a cloud provider this name resolves to, such as a storage bucket (an Amazon S3, Google Cloud Storage or Azure Blob host) |
 | [`SimpleRelation`](../relations/simple_relation.md) | `discloses` | [`Identifier`](./identifier.md) | A credential or cloud identifier found in what it published: an exposed secret (its kind and a hash, never the value) or an AWS access key ID or account ID |
 
 ---

@@ -65,8 +65,9 @@ the data collected.
 | **announces**        | AutonomousSystem    | Netblock                  | AS BGP route announcement    |
 | **registration**     | Netblock            | IPNetRecord               | Ownership or allocation data |
 
-*The list is extensible—new relation types are added as threat models and data
-sources evolve.*
+*These are examples: each asset's page lists all of its relations. New ones are
+added as threat models and data sources evolve; the names of a released model do
+not change within a major version.*
 
 ## :material-graph-outline: Directionality and Semantics
 
@@ -78,6 +79,27 @@ For instance:
 
 Understanding directionality is key to constructing valid traversal paths and
 interpreting graph queries.
+
+## :material-graph-outline: What a Relation Says About Control
+
+Each relation of the model also carries a meaning: what it says about who
+controls the asset it starts from, and the kind of question it helps to answer.
+Tools that read the graph can use it to decide where ownership passes and where
+it stops, without rules of their own for each label.
+
+| Attribution      | What the target is                                             | Example                                             |
+| ---------------- | -------------------------------------------------------------- | --------------------------------------------------- |
+| `controller`     | A party that controls the source                               | *DomainRecord → registrant_contact → ContactRecord* |
+| `controls`       | Something the source controls                                  | *Organization → subsidiary → Organization*          |
+| `same_subject`   | The same subject in another form                               | *FQDN → registration → DomainRecord*                |
+| `shared`         | Something unrelated parties may share                          | *TLSCertificate → san_dns_name → FQDN*              |
+| `infrastructure` | A technical dependency that leads to hosts and networks        | *FQDN → dns_record → IPAddress*                     |
+| `third_party`    | A separate provider, issuer, registrar or operator             | *DomainRecord → registrar_contact → ContactRecord*  |
+| `attribute`      | A description of the source, such as an identifier or address  | *Organization → id → Identifier*                    |
+
+The full table is `meanings.json` in the
+[Open Asset Model repository](https://github.com/owasp-amass/open-asset-model),
+and Go programs read it with `RelationshipMeaning`.
 
 ## :material-graph-outline: Role in Graph Queries
 
@@ -97,7 +119,7 @@ Example:
 This query may walk:
 
 ```text
-Organization → organization → ContactRecord → registrant →
+Organization → organization → ContactRecord → registrant_contact →
 AutnumRecord → registration → AutonomousSystem → announces →
 Netblock → contains → IPAddress → port → Service →
 certificate → TLSCertificate

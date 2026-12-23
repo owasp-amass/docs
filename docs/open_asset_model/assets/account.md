@@ -124,10 +124,6 @@ user --> org
 user --> person
 
 url["URL"]
-page@{ shape: braces, label: "program_page" }
-acct --o page
-page --> url
-
 fqdn["FQDN"]
 nb["Netblock"]
 scope@{ shape: braces, label: "in_scope" }
@@ -167,7 +163,7 @@ profRel@{ shape: braces, label: "profile_page" }
 acct --o profRel
 profRel --> url
 
-seedRel@{ shape: braces, label: "username_seed" }
+seedRel@{ shape: braces, label: "shares_username" }
 seedAcct["Account"]
 acct --o seedRel
 seedRel --> seedAcct
@@ -181,15 +177,14 @@ seedRel --> ident
 | :-----------------: | :----------------: | :---------------: | :------------ |
 | [`SimpleRelation`](../relations/simple_relation.md) | `id`   | [`Identifier`](./identifier.md) | Links the account to other discovered identifiers |
 | [`SimpleRelation`](../relations/simple_relation.md) | `user` | [`Organization`](./organization.md), [`Person`](./person.md) | Links the account to known users that have access |
-| [`SimpleRelation`](../relations/simple_relation.md) | `program_page` | [`URL`](./url.md) | A bug-bounty program's page on its platform |
 | [`SimpleRelation`](../relations/simple_relation.md) | `in_scope` | [`FQDN`](./fqdn.md), [`Netblock`](./netblock.md), [`URL`](./url.md) | An asset a bug-bounty program lists in its scope. A listing alone does not mean the program's organization owns the asset |
 | [`SimpleRelation`](../relations/simple_relation.md) | `package` | [`Product`](./product.md) | A package published under a package registry namespace (a Maven groupId, an npm scope) |
 | [`SimpleRelation`](../relations/simple_relation.md) | `namespace_domain` | [`FQDN`](./fqdn.md) | The domain a package registry namespace or code-host organization is tied to: the domain a Maven groupId names, the domain of the addresses that maintain an npm namespace, or the domain a code-host organization names as its website |
 | [`SimpleRelation`](../relations/simple_relation.md) | `repository` | [`URL`](./url.md) | A public repository of a code-host organization (its page) |
 | [`SimpleRelation`](../relations/simple_relation.md) | `website` | [`URL`](./url.md) | A website a code-host organization, or one of its repositories, names as its homepage |
 | [`SimpleRelation`](../relations/simple_relation.md) | `member` | [`Account`](./account.md) | A user a code-host organization publicly lists as its member |
-| [`SimpleRelation`](../relations/simple_relation.md) | `profile_page` | [`URL`](./url.md) | A platform account's public profile page |
-| [`SimpleRelation`](../relations/simple_relation.md) | `username_seed` | [`Account`](./account.md), [`FQDN`](./fqdn.md), [`Identifier`](./identifier.md) | Where a platform account's handle came from: the in-scope email address, directory or code-host account, or registered domain it shares, or the verified profile that links it. A shared handle alone does not show that the same subject holds both |
+| [`SimpleRelation`](../relations/simple_relation.md) | `profile_page` | [`URL`](./url.md) | The account's public page on its platform: a profile, or a bug-bounty program's page |
+| [`SimpleRelation`](../relations/simple_relation.md) | `shares_username` | [`Account`](./account.md), [`FQDN`](./fqdn.md), [`Identifier`](./identifier.md) | Where a platform account's handle came from: the in-scope email address, directory or code-host account, or registered domain it shares, or the verified profile that links it. A shared handle alone does not show that the same subject holds both |
 | [`SimpleRelation`](../relations/simple_relation.md) | `contact` | [`ContactRecord`](./contact_record.md) | Contact information published for the account, such as a package namespace's maintainer addresses, a bug-bounty program's website, or the business name and domain an advertising system lists for a seller account |
 
 ---

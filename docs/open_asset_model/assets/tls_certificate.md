@@ -41,6 +41,10 @@ hosts (e.g., in cloud environments or phishing infrastructure). When linked with
 assets like `FQDN`, `IPAddress`, or `URL`, `TLSCertificate` helps establish
 strong associations between services and the organizations operating them.
 
+Serial numbers are unique only within one issuer, so a certificate's identity is
+its serial number together with its issuer's common name, authority key ID and
+subject key ID. Looking one up by its serial number alone still finds it.
+
 ## :material-certificate-outline: TLSCertificate Attributes
 
 | Attributes                 | Type     | Required | Description |

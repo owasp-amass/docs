@@ -88,7 +88,7 @@ service --o self
 self --> selffqdn
 
 repurl["URL"]
-rep@{ shape: braces, label: "report_endpoint" }
+rep@{ shape: braces, label: "reports_to" }
 service --o rep
 rep --> repurl
 
@@ -119,7 +119,7 @@ fpRel --> fp
 | [`SimpleRelation`](../relations/simple_relation.md) | `onion_location` | [`URL`](./url.md) | The Tor onion address the service advertises for itself in its `Onion-Location` response header |
 | [`SimpleRelation`](../relations/simple_relation.md) | `content_source` | [`FQDN`](./fqdn.md) | A host the service's `Content-Security-Policy` lets it load scripts, frames, connections or other content from |
 | [`SimpleRelation`](../relations/simple_relation.md) | `allowed_origin` | [`FQDN`](./fqdn.md) | An origin the service's CORS `Access-Control-Allow-Origin` or CSP `frame-ancestors` lets call or embed it |
-| [`SimpleRelation`](../relations/simple_relation.md) | `report_endpoint` | [`URL`](./url.md) | Where the service sends browser reports (CSP `report-uri`, `Report-To`, `Reporting-Endpoints`, NEL) |
+| [`SimpleRelation`](../relations/simple_relation.md) | `reports_to` | [`URL`](./url.md) | Where the service sends browser reports (CSP `report-uri`, `Report-To`, `Reporting-Endpoints`, NEL) |
 | [`SimpleRelation`](../relations/simple_relation.md) | `hostname` | [`FQDN`](./fqdn.md) | The DNS name of the host the service runs on, as the service gives it in its own protocol (such as an NTLM challenge) |
 | [`SimpleRelation`](../relations/simple_relation.md) | `domain` | [`FQDN`](./fqdn.md) | The DNS domain the service's host belongs to, or that domain's forest, as the service gives it in its own protocol |
 | [`SimpleRelation`](../relations/simple_relation.md) | `redirects_to` | [`URL`](./url.md) | Where the service sends clients instead of answering: the target of its 3xx redirect (`Location` header) |

@@ -84,6 +84,14 @@ documented in this section.
 
     [:octicons-arrow-right-24: Learn more](assets/autonomous_system.md)
 
+-   :material-cloud-outline:{ .lg .middle } **CloudResource**
+
+    ---
+
+    Track storage buckets and other resources named at a cloud provider
+
+    [:octicons-arrow-right-24: Learn more](assets/cloud_resource.md)
+
 -   :material-comment-outline:{ .lg .middle } **ContactRecord**
 
     ---
@@ -211,14 +219,6 @@ documented in this section.
     Record services responding on ports, with their banners, certificates and products
 
     [:octicons-arrow-right-24: Learn more](assets/service.md)
-
--   :material-bucket-outline:{ .lg .middle } **StorageBucket**
-
-    ---
-
-    Track cloud object-storage buckets, whether they exist and whether they are public
-
-    [:octicons-arrow-right-24: Learn more](assets/storage_bucket.md)
 
 -   :material-map-marker:{ .lg .middle } **StreetAddress**
 

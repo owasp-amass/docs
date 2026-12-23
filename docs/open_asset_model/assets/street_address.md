@@ -22,9 +22,9 @@ for *physical security*, *compliance*, and *geo-contextual threat intelligence*.
   [`GeoLocation`](./geo_location.md), linked through the `geolocation` relation
   when one is known. Each attribute within the `StreetAddress` asset is modeled
   with optionality in mind, allowing broad applicability — from a complete civic
-  address to partial location data such as city-only or PO Box information. The
-  inclusion of a `GLN` (Global Location Number) field aligns with standardized
-  supply chain and logistics frameworks.
+  address to partial location data such as city-only or PO Box information. A
+  Global Location Number is an [`Identifier`](./identifier.md) of type `gln`,
+  not a field of the address.
 
 In summary, the `StreetAddress` asset type serves as a structured and flexible
 mechanism for tying assets to their real-world geographic presence — aiding in
@@ -45,7 +45,6 @@ operational awareness, compliance mapping, and geospatial intelligence.
 |     `province`    | string | :material-checkbox-blank-circle-outline: | State, province, or administrative div  |
 |     `country`     | string | :material-checkbox-blank-circle-outline: | Country name (ISO recommended)          |
 |   `postal_code`   | string | :material-checkbox-blank-circle-outline: | ZIP or postal code                      |
-|       `gln`       |   int  | :material-checkbox-blank-circle-outline: | Global Location Number (GS1 standard)   |
 
 ## :material-map-marker: StreetAddress Properties
 

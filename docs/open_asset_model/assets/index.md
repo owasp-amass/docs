@@ -51,7 +51,7 @@ three questions:
 | ---------------------- | ------------------------------------------------------ | ------------------------------------- |
 | **Network & DNS**      | [`FQDN`](./fqdn.md), [`IPAddress`](./ip_address.md), [`Netblock`](./netblock.md), [`AutonomousSystem`](./autonomous_system.md) | DNS enumeration, passive DNS, BGP |
 | **Registration**       | [`DomainRecord`](./domain_record.md), [`IPNetRecord`](./ipnet_record.md), [`AutnumRecord`](./autnum_record.md) | WHOIS, RDAP |
-| **Products & Services** | [`Product`](./product.md), [`ProductRelease`](./product_release.md), [`Service`](./service.md), [`StorageBucket`](./storage_bucket.md) | Port scanning, banner grabbing, cloud storage probes |
+| **Products & Services** | [`Product`](./product.md), [`ProductRelease`](./product_release.md), [`Service`](./service.md), [`CloudResource`](./cloud_resource.md) | Port scanning, banner grabbing, cloud storage probes |
 | **Web & Content**      | [`URL`](./url.md), [`File`](./file.md)                 | Crawling, web archives, public documents |
 | **Organization & People** | [`Organization`](./organization.md), [`Person`](./person.md), [`Account`](./account.md), [`FundsTransfer`](./funds_transfer.md) | GLEIF, business registries, funding records |
 | **Identity & Contact** | [`ContactRecord`](./contact_record.md), [`Identifier`](./identifier.md), [`Phone`](./phone.md), [`StreetAddress`](./street_address.md), [`GeoLocation`](./geo_location.md) | TLS certs, WHOIS, RDAP, websites, document metadata |

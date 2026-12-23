@@ -209,6 +209,7 @@ nav:
       - Account: open_asset_model/assets/account.md
       - AutnumRecord: open_asset_model/assets/autnum_record.md
       - AutonomousSystem: open_asset_model/assets/autonomous_system.md
+      - CloudResource: open_asset_model/assets/cloud_resource.md
       - ContactRecord: open_asset_model/assets/contact_record.md
       - DomainRecord: open_asset_model/assets/domain_record.md
       - File: open_asset_model/assets/file.md
@@ -225,7 +226,6 @@ nav:
       - Product: open_asset_model/assets/product.md
       - ProductRelease: open_asset_model/assets/product_release.md
       - Service: open_asset_model/assets/service.md
-      - StorageBucket: open_asset_model/assets/storage_bucket.md
       - StreetAddress: open_asset_model/assets/street_address.md
       - TLSCertificate: open_asset_model/assets/tls_certificate.md
       - URL: open_asset_model/assets/url.md

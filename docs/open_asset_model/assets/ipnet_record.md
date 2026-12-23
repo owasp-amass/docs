@@ -68,7 +68,7 @@ iprec --o whoisRel
 whoisRel --> whois
 
 contact["ContactRecord"]
-contactrel@{ shape: braces, label: "registrant
+contactrel@{ shape: braces, label: "registrant_contact
 admin_contact
 abuse_contact
 technical_contact" }
@@ -86,7 +86,7 @@ urlRel --> url
 | Relation Type       | Relation Label     | Target Assets    | Description   |
 | :-----------------: | :----------------: | :--------------: | :------------ |
 | [`SimpleRelation`](../relations/simple_relation.md) | `whois_server` | [`FQDN`](./fqdn.md) | Links the netblock registration information with the correct WHOIS server |
-| [`SimpleRelation`](../relations/simple_relation.md) | `registrant` | [`ContactRecord`](./contact_record.md) | Links the netblock registration information with registrant contact information |
+| [`SimpleRelation`](../relations/simple_relation.md) | `registrant_contact` | [`ContactRecord`](./contact_record.md) | Links the netblock registration information with registrant contact information |
 | [`SimpleRelation`](../relations/simple_relation.md) | `admin_contact` | [`ContactRecord`](./contact_record.md) | Links the netblock registration information with admin contact information |
 | [`SimpleRelation`](../relations/simple_relation.md) | `abuse_contact` | [`ContactRecord`](./contact_record.md) | Links the netblock registration information with contact information for abuse reporting |
 | [`SimpleRelation`](../relations/simple_relation.md) | `technical_contact` | [`ContactRecord`](./contact_record.md) | Links the netblock registration information with contact information of technical personnel |

@@ -18,7 +18,9 @@ international formats and extensions.
 * **Design Choice:** The model uses the E.164 international standard to
   normalize phone numbers for global consistency. A `Type` field supports
   differentiation between regular, mobile, and fax numbers, enabling more
-  nuanced analysis and relation modeling.
+  nuanced analysis and relation modeling. A number's identity is its E.164
+  form, so one number written two ways is one asset; a number that could not be
+  read as E.164 is identified by the text it was found as.
 
 In summary, the `Phone` asset type brings structure and semantic clarity to
 phone number data, providing essential context for investigative and security
