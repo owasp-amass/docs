@@ -48,8 +48,9 @@ options:
   database: "postgres://amass:amass4OWASP@host:5432/db"
 ```
 
-You can also configure the database via environment
-variables, which take precedence over the config file:
+Without a `database` in the configuration, Amass uses the
+PostgreSQL database these environment variables name, if
+`AMASS_DB_USER` is set:
 
 ```text
 AMASS_DB_USER      database username

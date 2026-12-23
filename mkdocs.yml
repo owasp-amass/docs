@@ -189,6 +189,12 @@ nav:
       - Vulnerability Data: usage/vuln-update.md
       - Explorer Links: usage/viz.md
       - Shell Completion: usage/completion.md
+  - Docker Compose:
+    - Amass with Docker Compose: docker/index.md
+    - Models: docker/models.md
+    - AI Assistants: docker/assistants.md
+    - The CROWler: docker/crowler.md
+    - Troubleshooting: docker/troubleshooting.md
   - Engine:
     - How the Engine Works: engine/index.md
     - The Logic Behind the Design: engine/design.md
