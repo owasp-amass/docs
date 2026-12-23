@@ -17,6 +17,27 @@ PostgreSQL keeps the passwords it was created with, so changing them in `.env`
 later has no effect. Put the old ones back. A `database` line in
 `config/config.yaml` comes before `.env`, so check the password there too.
 
+## The database was made by another PostgreSQL
+
+`./scripts/up` stops when `assetdb/postgres` holds the data of another
+PostgreSQL version than the one this release uses, which cannot read it. Your
+data is still there. Load the copy you made
+[before upgrading](../upgrading.md#with-docker-compose) into a new database:
+
+```bash
+mv assetdb/postgres assetdb/postgres-old
+docker compose up -d --build --wait assetdb
+docker exec -i amass-assetdb psql -q -h 127.0.0.1 -U postgres assetdb \
+  < ../amass-v5.sql
+./scripts/up
+```
+
+If `psql` says the connection was refused, the database is still starting: run
+that command again. Load the copy before `./scripts/up`, which fills the new
+database with v6's own tables.
+
+To start empty instead, run only the first and the last command.
+
 ## The build runs out of space
 
 `no space left on device` during the build means that Docker's own disk is full,

@@ -48,6 +48,8 @@ amass lens report -d example.com   # read the results
 
 </div>
 
+[What's new in v6](whats-new.md) · [Upgrading from v5](upgrading.md)
+
 ## :material-sitemap: How it works
 
 Amass **collects** what it observes about a target into the

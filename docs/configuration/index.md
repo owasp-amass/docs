@@ -489,8 +489,6 @@ confidence level. This can be customized per entity and transform type.
 - The one key that isn't `<from>-><to>` is `default`: the `ttl`,
   `confidence`, `priority`, `reach` and `hops` a transformation takes when it
   sets none and its type's `->ALL` sets none either.
-- `options.default_transform_values`, where the defaults were set before, is
-  refused with a message to move it to `transformations.default`.
 - You can add or modify transformations in Go by editing the
   `Config.Transformations` map and calling validation methods.
 

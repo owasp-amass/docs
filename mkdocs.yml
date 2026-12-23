@@ -123,7 +123,10 @@ markdown_extensions:
 
 # Page tree
 nav:
-  - Getting Started: index.md
+  - Getting Started:
+    - Overview: index.md
+    - What's New in v6: whats-new.md
+    - Upgrading from v5: upgrading.md
   - Guides:
     - Guides: guides/index.md
     - Your first enumeration: guides/first-enumeration.md

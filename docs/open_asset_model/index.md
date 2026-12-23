@@ -136,7 +136,8 @@ documented in this section.
 
     ---
 
-    Record geographic positions, with their uncertainty, from photos, IP geolocation and geocoded addresses
+    Record geographic positions, with their uncertainty, from photos, IP
+    geolocation and geocoded addresses
 
     [:octicons-arrow-right-24: Learn more](assets/geo_location.md)
 
@@ -224,7 +225,8 @@ documented in this section.
 
     ---
 
-    Model street and postal addresses where entities and infrastructure reside, linked to their positions
+    Model street and postal addresses where entities and infrastructure
+    reside, linked to their positions
 
     [:octicons-arrow-right-24: Learn more](assets/street_address.md)
 

@@ -47,10 +47,11 @@ mapping, software inventory, and strategic technology analysis.
 | [`SimpleProperty`](../properties/simple_property.md) | `last_monitored` | Tracks when a data source was last queried regarding this Product |
 | [`SourceProperty`](../properties/source_property.md) | Source Plugin Name | Indicates that the specified data source discovered this Product |
 
-A software package found on a package registry is a Product with `product_type` `software_package` and its
-registry (`maven`, `npm`) as its `category`, identified by a `purl` Identifier. The `url_role` property on its
-`website` relation says which URL the package named: `homepage`, `project`, `repository` or `organization`
-(its publisher's site).
+A software package found on a package registry is a Product with
+`product_type` `software_package` and its registry (`maven`, `npm`) as its
+`category`, identified by a `purl` Identifier. The `url_role` property on its
+`website` relation says which URL the package named: `homepage`, `project`,
+`repository` or `organization` (its publisher's site).
 
 ## :material-package-variant: Product Outgoing Relations
 
