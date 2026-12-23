@@ -109,6 +109,9 @@ A run that stops before its work is done (the engine was restarted, stopped
 answering, or the run timed out) is reported as ended early, with how much
 work was left; what it found is kept. The assistant tells you that before
 anything else, and `wait_for_proposals` reports it as soon as it happens.
+A running enumeration that finishes nothing for ten minutes is shown as
+stalled. An answer about a target whose enumeration is still running, or ended
+early, says so.
 `list_data_sources` shows which data sources have keys and where each comes from,
 and `add_data_source_key` gives you a one-time local page to enter a key.
 `export_check` says which of the systems Amass exports to are set up and

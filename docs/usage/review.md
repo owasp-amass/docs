@@ -51,7 +51,8 @@ Proposals with the same place are listed oldest first. A proposal whose
 assets are no longer in the Asset Database is left out and counted. With
 `-format json`, each proposal has its `rank`, `id`, `kind`, `reason` and
 `text`. The assistant's `list_proposals` tool and the explorer's review list
-use the same order.
+use the same order. The assistant's list masks email addresses and phone
+numbers; asking it for one proposal shows them.
 
 `amass review next -reviewer <name>` takes you through the same list one
 proposal at a time. It shows each proposal in full, with what approving and
