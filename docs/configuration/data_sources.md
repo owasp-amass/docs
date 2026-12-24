@@ -130,12 +130,9 @@ Many data sources need no credentials and run automatically. These include
 certificate-transparency and passive-DNS sources such as:
 
 - **CertSpotter** — subdomains from the Certificate Transparency logs
-  through SSLMate's CertSpotter API, a reliable alternative to crt.sh.
-- **Columbus** — subdomains from the free Columbus Project index
-  (`columbus.elmasy.com`).
+  through SSLMate's CertSpotter API, and **crt.sh** — the same logs through
+  Sectigo's search, which is often overloaded.
 - **Anubis** — subdomains from the Anubis-DB index (`anubisdb.com`).
-- **ThreatMiner** — subdomains from ThreatMiner's domain intelligence
-  API (`api.threatminer.org`).
 - **Apple-App-Store** — for each iOS app a domain declares in its
   `apple-app-site-association` file, the app's name, developer, developer
   site and current version from Apple's lookup service, stored as a Product
