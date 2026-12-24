@@ -1,11 +1,12 @@
-# :material-graph-outline: Explorer links
+# :material-graph-outline: Web interface
 
-`amass viz` prints a link that opens the graph explorer at a domain, an
-organization or any other stored asset. Open it in a browser to travel
-through the graph: every asset type and relation, who owns each asset, and
-the footprint, correlation and infrastructure views.
+`amass viz` prints a link that opens Amass in your browser. Without a subject
+it opens at Home; with a domain, an organization or any other stored asset it
+opens the graph there, to travel through every asset type and relation, who
+owns each asset, and the footprint, correlation and infrastructure views.
 
 ```bash
+amass viz -operator                   # Home, able to start and decide
 amass viz -d owasp.org
 amass viz -org "OWASP Foundation" -view infrastructure
 amass viz "+1 555 0100"               # any text a stored asset holds
@@ -17,6 +18,33 @@ eight hours.
 ![The graph explorer in 3D: owasp.org in the middle, its host names around it, and the networks that host them, colored by provider](../assets/explorer.jpg)
 
 Where the names of owasp.org are hosted, in 3D and colored by hosting party.
+
+## The pages
+
+The menu on the left leads to each page. On the Graph page it's a strip of
+icons.
+
+| Page | What it does |
+| :--- | :--- |
+| Home | What runs now, each target's last enumeration and host names, and what waits for you |
+| Graph | The explorer |
+| Enumerations | Start one, watch its progress and scope, and stop it |
+| Watches | The targets enumerated again on a schedule |
+| Review | Every proposal that waits for a decision |
+
+Starting an enumeration shows first what it would do. Nothing starts until
+you press **Confirm and start**, and an active enumeration also asks you to
+say that you're authorized to test the target. To enumerate a target again on
+a schedule, tick **Repeat it**.
+
+While an enumeration runs, its page lists its scope and why each domain,
+network and autonomous system is in it. **Undo** takes back one that Amass
+added.
+
+!!! note "What a link may do"
+    A link from `amass viz` only reads. One from `amass viz -operator` can
+    also start, stop and decide, until it expires. Anyone who has the link can
+    do the same, so don't share an operator's link.
 
 ## How the views draw relations
 
@@ -51,10 +79,10 @@ The Amass MCP HTTP server (`amass-mcp-http`) serves the explorer, so
 
 The command finds the server at `-server`, else at `AMASS_MCP_URL`, else at
 `http://127.0.0.1:18090/mcp`, where the Compose stack publishes it. It
-authenticates with the server's token from `AMASS_MCP_TOKEN`. With
-`-operator` it uses `AMASS_MCP_OPERATOR_TOKEN` instead, and the explorer can
-then decide the proposals awaiting review. Tokens are read only from the
-environment, never from a flag: from the variable, or from the file that
+authenticates with the server's token from `AMASS_MCP_TOKEN`. With `-operator`
+it uses `AMASS_MCP_OPERATOR_TOKEN` instead, and the web interface can then start
+enumerations and decide the proposals awaiting review. Tokens are read only from
+the environment, never from a flag: from the variable, or from the file that
 `AMASS_MCP_TOKEN_FILE` (or `AMASS_MCP_OPERATOR_TOKEN_FILE`) names.
 
 With Compose, the `viz` service has all of this set, and reads the tokens
@@ -83,5 +111,5 @@ amass viz -id 12345
 | `-id <ID>` | Asset ID the explorer opens at |
 | `-view <view>` | `footprint` (default), `correlation` or `infrastructure` |
 | `-server <URL>` | The Amass MCP HTTP server's address |
-| `-operator` | Use the operator token, so proposals can be decided |
+| `-operator` | Use the operator token, to start enumerations and decide proposals |
 | `-timeout <duration>` | Longest to wait for the link (default 3m) |
