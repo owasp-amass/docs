@@ -51,7 +51,7 @@ Not tied to it (15):
   is shown too but is not enough on its own.
 - **A copy the organization's own mail points to is its own.** When a
   domain of the subject's sends its DMARC reports to the lookalike, the
-  lookalike is listed under "Receiving its DMARC reports (likely its own)":
+  lookalike is listed under "Receiving its DMARC reports (likely part of it)":
   only the organization, or a provider it hires, receives those reports. It
   is not marked a likely clone even when its homepage shares the site, and
   the run log says it shares the site and receives the reports. Such a domain

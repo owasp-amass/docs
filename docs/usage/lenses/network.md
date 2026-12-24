@@ -12,7 +12,7 @@ amass lens network -org "Example Corp"
 
 ## What you get
 
-If the subject registers its own address space, that is listed first. Then the
+Networks registered to the subject are listed first. Then the
 hosting breakdown: each provider, how many of the subject's names it serves,
 the networks involved, and example names. Names reached through a CNAME are
 counted against the provider at the end of the chain.
@@ -47,7 +47,7 @@ Names with no stored address: 2.
 - **The percentages** show reliance: 71% of names behind Cloudflare is a strong
   single-provider concentration. `12 through an alias` means those names are
   CNAMEs whose provider is the chain's endpoint.
-- **"no recorded network owner"** flags addresses whose netblock Amass has not
+- **"No known holder"** flags addresses whose netblock Amass has not
   attributed yet — a gap to fill with more collection. Only address records
   count: an address a domain's SPF record lets send its mail is not where the
   domain is hosted.

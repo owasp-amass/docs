@@ -11,10 +11,11 @@ amass lens web -org "Example Corp"
 
 ## What you get
 
-The URLs stored for the subject, split into endpoints on its own domains and
-off-domain URLs (links out to social profiles or third-party pages), followed
-by any web applications Amass recognized from the pages' markup and scripts —
-with product, vendor and version where it could tell.
+The URLs stored for the subject, its largest websites by the pages stored, the
+URLs split into endpoints on its domains and off-domain URLs (links out to
+social profiles or third-party pages), followed by any web applications Amass
+recognized from the pages' markup and scripts — with product, vendor and
+version where it could tell.
 
 When the built-in crawler read the subject's sites (active mode), a last
 section lists the **scripts its pages load from other organizations'
@@ -39,9 +40,12 @@ Run against `owasp.org` (1347 URLs stored; excerpt):
 
 ```text
 Web presence of owasp.org and open web application security project:
-1347 URL(s) — 50 on its own domains, 8 off-domain.
+1347 URL(s) — 1339 on its domains, 8 off-domain.
 
-Endpoints on its own domains:
+Its largest websites, by pages stored:
+  …
+
+Endpoints on its domains:
   https://20thanniversary.owasp.org/
   https://oldproject.owasp.org/
   https://aivss.owasp.org/calculator/

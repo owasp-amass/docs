@@ -38,8 +38,8 @@ the one you meant instead of failing.
 | `-config <file>` / `-dir <path>` | Configuration file and data directory |
 | `-max-assets <n>` | Optional limit on the controlled assets a lens follows |
 | `-max-reads <n>` | Optional limit on the database reads of one lens run |
-| `-owner-steps <n>` | How many assets the search for an asset's owner visits before giving up (default 100) |
-| `-owner-depth <n>` | How many levels the search for the subject's own owner climbs (default 8) |
+| `-holder-steps <n>` | How many assets the search for who holds an asset visits before giving up (default 100) |
+| `-holder-depth <n>` | How many levels the search for who holds the subject climbs (default 8) |
 | `-read-stats` | Report what the run read and how long it took |
 | `-vuln-data <file>` | Data file the `vulns` lens reads |
 

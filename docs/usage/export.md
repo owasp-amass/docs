@@ -176,8 +176,8 @@ An assistant can also ask for what aims other tools at a subject:
 
 Each answers with a short summary and then the file, exactly as the
 command of the same name writes it. `export_targets` and
-`export_bloodhound` take `include`, `own` and `since_days` as the
-commands take `-include`, `-own` and `-since`; `any_age` keeps every
+`export_bloodhound` take `include`, `held_only` and `since_days` as the
+commands take `-include`, `-held-only` and `-since`; `any_age` keeps every
 service, as `-since all` does. `export_report` takes `min_severity`, and
 `summary_only` for the findings counted by severity and kind without the
 file. It gives the file only: giving findings to SysReptor or Faraday
@@ -193,10 +193,10 @@ stays with you, `-to` and `-apply`.
   so, and the assistant is told to tell you.
 - **A file too large for an answer is not given in part.** The summary
   says how to ask for less, or to run the command yourself.
-- **A provider's addresses are pointed out.** Without `own`, a list
+- **A provider's addresses are pointed out.** Without `held_only`, a list
   holds the addresses of the cloud, CDN or hosting providers the names
   point at; the summary's notes say how many, that only their holder may
-  have them scanned, and that `own` leaves them out. `amass export`
+  have them scanned, and that `held_only` leaves them out. `amass export`
   prints the same note.
 
 The tools only read: they cannot send records to a SIEM, add a bundle to a

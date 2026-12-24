@@ -41,31 +41,29 @@ bounded graphs. The assistant can only read, within fixed limits; it has no raw
 query, shell, or arbitrary network access.
 
 Ask it to **visualize** an organization, a domain or any asset (a person, a
-street address, a phone number) and it draws a diagram and gives you a link
-to the **graph explorer**: a window of the graph you travel through in your
-browser, in 2D or 3D. Click an asset or a relationship to see everything
-about it (its properties, when it was seen, who recorded it and the
-evidence), double-click to bring in its neighbours, and see who owns each
-asset by its outline. An asset's details also name who hosts or runs it,
-apart from who owns it (the holder of the address space it is on and the
-network announcing it), and, for an asset with no owner, which registration
-is missing. An address in a cloud provider's published IP ranges with no
-registration on record is shown as the provider's address space, and one
-inside a wider registered block, with no narrower registration of its own,
-as that block's holder's. When the explorer was opened through the
-operator's connection, an asset with no owner has a **Look up the owner**
-button: Amass asks the registry for the missing registration right away, in
-a small run that does only that lookup, and shows the owner it names. An
-asset's details also draw a whole view of it in place of the drawing: what
-it controls, or where its names are hosted. The panel on the left shows and
-hides asset types and relations, colours by owner, and holds a time view of
-what is new. **View** › **Overlays** opens a window for each overlay: the
-signals that tie domains, networks and unattributed assets to the
-organization (**g**), its **attack paths** (**p**), the review (**r**) and
-the differences from your inventory (**i**). The
-answer also links the drawing as files for Gephi, Cytoscape, yEd, Graphviz
-and NetworkX, and the explorer's **File** menu exports whatever it shows in
-the same formats.
+street address, a phone number) and it draws a diagram and gives you a link to
+the **graph explorer**: a window of the graph you travel through in your
+browser, in 2D or 3D. Click an asset or a relationship to see everything about
+it (its properties, when it was seen, who recorded it and the evidence),
+double-click to bring in its neighbours, and see who owns each asset by its
+outline. An asset's details also name who hosts or runs it, apart from who owns
+it (the holder of the address space it is on and the network announcing it),
+and, for an asset with no owner, which registration is missing. An address in a
+cloud provider's published IP ranges with no registration on record is shown as
+the provider's address space, and one inside a wider registered block, with no
+narrower registration of its own, as that block's holder's. When the explorer
+was opened through the operator's connection, an asset not known to belong to
+anyone has a **Look up who holds it** button: Amass asks the registry for the
+missing registration right away, in a small run that does only that lookup, and
+shows who it names. An asset's details also draw a whole view of it in place of
+the drawing: what it controls, or where its names are hosted. The panel on the
+left shows and hides asset types and relations, colours by organization, and
+holds a time view of what is new. **View** › **Overlays** opens a window for
+each overlay: the signals that tie domains, networks and unattributed assets to
+the organization (**g**), its **attack paths** (**p**), the review (**r**) and
+the differences from your inventory (**i**). The answer also links the drawing
+as files for Gephi, Cytoscape, yEd, Graphviz and NetworkX, and the explorer's
+**File** menu exports whatever it shows in the same formats.
 
 The rest is in the explorer's menu bar. **View** switches 2D and 3D, the
 colour scheme and the layout, and whether the names of what is around the

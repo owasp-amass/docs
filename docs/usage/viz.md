@@ -1,12 +1,13 @@
 # :material-graph-outline: Web interface
 
 `amass viz` prints a link that opens Amass in your browser. Without a subject
-it opens at Home; with a domain, an organization or any other stored asset it
-opens the graph there, to travel through every asset type and relation, who
-owns each asset, and the footprint, correlation and infrastructure views.
+it opens at the Dashboard; with a domain, an organization or any other stored
+asset it opens the graph there, to travel through every asset type and
+relation, who each asset belongs to, and the footprint, correlation and
+infrastructure views.
 
 ```bash
-amass viz -operator                   # Home, able to start and decide
+amass viz -operator                   # the Dashboard, able to start and decide
 amass viz -d owasp.org
 amass viz -org "OWASP Foundation" -view infrastructure
 amass viz "+1 555 0100"               # any text a stored asset holds
@@ -26,7 +27,7 @@ icons.
 
 | Page | What it does |
 | :--- | :--- |
-| Home | What runs now, each target's last enumeration, what stands out at the latest one, and what waits for you |
+| Dashboard | What runs now, a target at a glance, each target's last enumeration, what stands out, and what waits for you |
 | Graph | The explorer |
 | Enumerations | Start one, watch its progress, finds and scope, and stop it |
 | Watches | The targets enumerated again on a schedule |
@@ -36,6 +37,18 @@ icons.
 | Exports | Download files for other tools, and send to the ones you've set up |
 | Data sources | Which data sources have the credentials they need, and where to add them |
 | Settings | Build, check and save configuration files |
+
+The Dashboard draws the target enumerated last as charts: its problems by
+severity, the host names each enumeration found new, when its certificates run
+out, what Amass has covered, where its names are hosted, and its largest
+websites by the pages Amass found. Click a target in the list to see
+another's. Every mark leads to what it stands for.
+
+**What Amass has covered** shows gaps: domains that belong to the organization
+and that no enumeration was started for, names never checked in DNS, data
+sources without a key. The striped part is what is missing. Click it to list
+what that is and what fills it. Domains nobody enumerated have a link that
+fills them in under New enumeration.
 
 Starting an enumeration shows first what it would do. Nothing starts until
 you press **Confirm and start**, and an active enumeration also asks you to
@@ -143,7 +156,7 @@ view. It's dashed, and its details name the stored relations it stands for:
 | Line | View | What it stands for |
 | :--- | :--- | :--- |
 | `held_by` | infrastructure | The network's registration, read to the organization holding it |
-| `owns` | infrastructure | An organization's domains, to a name under one of them |
+| `holds` | infrastructure | An organization's domains, to a name under one of them |
 | `announces`, dashed | infrastructure | An autonomous system announcing an address whose network isn't stored |
 | `registrant` | correlation | The domain's registration names the organization |
 | `website` | correlation | The domain is the organization's official website's |

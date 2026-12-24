@@ -25,11 +25,11 @@ Run against `owasp.org`:
 Geography of owasp.org and open web application security project, from 1551
 controlled asset(s).
 
-No address of its own is stored.
+No address of it is stored.
 
 Where the parties hosting its names are registered, by names hosted:
   US: 44 name(s), e.g. cloudflare, vercel
-  unknown: 19 name(s), e.g. IP addresses with no recorded network owner, …
+  unknown: 19 name(s), e.g. No known holder, …
 
 Registration addresses show where a party is registered, not where its
 servers run.

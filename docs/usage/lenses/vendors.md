@@ -62,7 +62,7 @@ Outside parties, most widely used first:
 - **A party with no stored organization is named by its domain**, or by
   the autonomous system it registers. A network with no recorded holder
   is never named by its range: inside the organization's own networks it
-  is its own, otherwise it counts under "no recorded network owner".
+  is its own, otherwise it counts under "No known holder".
   Copyright wording a device banner puts around a company's name is
   taken off, and a role a certificate names (`system:nodes`) is no
   vendor.

@@ -30,7 +30,7 @@ account.
 - **Addresses include a provider's.** A name often points at an address
   the subject does not hold: a content delivery network's, a cloud
   provider's, a shared host's. Those are listed with the subject's own.
-  `-own` leaves them out, so that the list holds only addresses the
+  `-held-only` leaves them out, so that the list holds only addresses the
   subject holds.
 - **Services are recent ones.** A service is listed when it was last seen
   in the past 30 days. `-since` changes that (`7d`, `72h`, a date), and
@@ -132,7 +132,7 @@ not changed by it.
 
 ```bash
 amass export nmap -d example.com -o example.xml
-amass export nmap -d example.com -scope scope.yaml -own -since 7d
+amass export nmap -d example.com -scope scope.yaml -held-only -since 7d
 ```
 
 Tools that keep a test's hosts and services, and many reporting tools,
@@ -151,7 +151,7 @@ identified, when Amass knows them.
   counted.
 - **A provider's addresses are included.** A name that points at a
   content delivery network puts that network's address in the file.
-  `-own` keeps only the addresses the subject holds, and a scope file
+  `-held-only` keeps only the addresses the subject holds, and a scope file
   keeps only those it covers.
 - **The file says who wrote it.** The format allows no scanner to be
   named but `nmap`. A comment in the file's first lines, its `args` and
@@ -177,7 +177,7 @@ Burp Suite project, a settings file to load from Burp's settings.
   scope: a subdomain you meet while browsing stays out until you export
   again.
 - **`-include names,addresses` adds addresses.** Each is a rule of its
-  own. `-own` leaves out a provider's.
+  own. `-held-only` leaves out a provider's.
 - **The scope file's `out` entries are exclude rules.** A name, every
   name under one and an address are written for both tools, and an IPv4
   network for Burp. A tool has no rule for the rest, such as an
@@ -298,7 +298,7 @@ file where you upload collected data.
   neither, the graph holds both.
 - **A provider's address is in the graph, marked.** An address a name
   points at that the subject does not hold has `held` set to false and
-  no `Amass_Holds` edge. `-own` leaves such addresses out, and a finding
+  no `Amass_Holds` edge. `-held-only` leaves such addresses out, and a finding
   about one is then on the subject.
 - **A finding can bring another party's name.** A finding about a name
   the subject does not hold, such as a look-alike domain, puts that name
