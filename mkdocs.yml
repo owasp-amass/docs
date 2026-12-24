@@ -15,8 +15,8 @@ remote_branch: gh-pages
 theme:
   name: 'material'
   favicon: assets/favicon.png
+  logo: assets/amass_header.svg
   icon:
-    logo: simple/owasp
     annotation: material/plus-circle
   palette:
     - media: '(prefers-color-scheme: light)'
