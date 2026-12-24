@@ -25,6 +25,8 @@ The [graph explorer](usage/viz.md) opens the data in your browser, in 2D or 3D.
 Click an asset to see its details, its owner and the sources that reported it, and
 double-click to follow it further.
 
+![The graph explorer in 3D: owasp.org in the middle, its host names around it, and the networks that host them, colored by provider](assets/explorer.jpg)
+
 ## Finds much more
 
 More than 130 collectors and data sources, up from 37, most of them without a
