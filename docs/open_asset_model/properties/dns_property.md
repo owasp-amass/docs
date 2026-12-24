@@ -1,4 +1,4 @@
-# :simple-owasp: DNSRecordProperty
+# :amass-oam: DNSRecordProperty
 
 The `DNSRecordProperty` is a structured property type in the
 [OWASP](https://owasp.org)

@@ -1,4 +1,4 @@
-# :simple-owasp: HTTPResponseProperty
+# :amass-oam: HTTPResponseProperty
 
 The `HTTPResponseProperty` is a property type in the
 [OWASP](https://owasp.org)

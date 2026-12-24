@@ -1,4 +1,4 @@
-# :simple-owasp: Open Asset Model
+# :amass-oam: Open Asset Model
 
 The **Amass Project's**
 [Open Asset Model](https://github.com/owasp-amass/open-asset-model) redefines

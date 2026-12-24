@@ -1,4 +1,4 @@
-# :simple-owasp: BasicDNSRelation
+# :amass-oam: BasicDNSRelation
 
 The **BasicDNSRelation** in the [OWASP](https://owasp.org)
 [Open Asset Model](https://github.com/owasp-amass/open-asset-model) (OAM)

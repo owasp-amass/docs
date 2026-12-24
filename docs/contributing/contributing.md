@@ -1,4 +1,4 @@
-# :simple-owasp: Contributing to OWASP Amass
+# :amass-amass: Contributing to OWASP Amass
 
 Welcome to the OWASP Amass Project! This guide covers
 everything you need to contribute — whether you're filing

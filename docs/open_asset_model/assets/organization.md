@@ -1,4 +1,4 @@
-# :simple-owasp: Organization
+# :amass-oam: Organization
 
 The `Organization` asset type in the [OWASP](https://owasp.org)
 [Open Asset Model](https://github.com/owasp-amass/open-asset-model) (OAM)

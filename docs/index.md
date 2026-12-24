@@ -1,4 +1,4 @@
-# :simple-owasp: OWASP Amass
+# :amass-amass: OWASP Amass
 
 **OWASP Amass finds what an organization exposes to the internet, who is behind
 it, and what needs attention first.** Give it a domain. It collects from public

@@ -1,4 +1,4 @@
-# :simple-owasp: SourceProperty
+# :amass-oam: SourceProperty
 
 The `SourceProperty` is a specialized property type in the
 [OWASP](https://owasp.org)

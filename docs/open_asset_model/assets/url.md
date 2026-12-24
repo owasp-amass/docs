@@ -1,4 +1,4 @@
-# :simple-owasp: URL
+# :amass-oam: URL
 
 The `URL` asset type is part of the [OWASP](https://owasp.org)
 [Open Asset Model](https://github.com/owasp-amass/open-asset-model) (OAM) and

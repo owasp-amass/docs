@@ -1,4 +1,4 @@
-# :simple-owasp: Product
+# :amass-oam: Product
 
 The **Product** asset type in the [OWASP](https://owasp.org)
 [Open Asset Model](https://github.com/owasp-amass/open-asset-model) (OAM)

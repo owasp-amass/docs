@@ -1,4 +1,4 @@
-# :simple-owasp: Documents and the document model
+# :amass-amass: Documents and the document model
 
 Amass collects the PDF and Office documents an organization publishes and
 records what their metadata and content reveal: authors, the software that

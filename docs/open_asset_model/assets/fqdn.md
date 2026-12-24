@@ -1,4 +1,4 @@
-# :simple-owasp: FQDN
+# :amass-oam: FQDN
 
 The **FQDN** (Fully Qualified Domain Name) asset type in the
 [OWASP](https://owasp.org)

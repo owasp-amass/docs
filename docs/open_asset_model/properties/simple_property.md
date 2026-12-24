@@ -1,4 +1,4 @@
-# :simple-owasp: SimpleProperty
+# :amass-oam: SimpleProperty
 
 The `SimpleProperty` is one of the foundational data types used in the
 [OWASP](https://owasp.org)

@@ -1,4 +1,4 @@
-# :simple-owasp: Data Sources
+# :amass-amass: Data Sources
 
 Data sources are plugins that query external services
 to discover assets. They include API integrations, web

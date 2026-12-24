@@ -1,4 +1,4 @@
-# :simple-owasp: ContactRecord
+# :amass-oam: ContactRecord
 
 The **ContactRecord** asset serves as a connective entity that maintains a
 reliable audit trail of where contact information was discovered during the

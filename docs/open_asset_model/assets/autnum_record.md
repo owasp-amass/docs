@@ -1,4 +1,4 @@
-# :simple-owasp: AutnumRecord
+# :amass-oam: AutnumRecord
 
 The **AutnumRecord** asset type in the [OWASP](https://owasp.org)
 [Open Asset Model](https://github.com/owasp-amass/open-asset-model) (OAM)

@@ -1,4 +1,4 @@
-# :simple-owasp: AutonomousSystem
+# :amass-oam: AutonomousSystem
 
 The `AutonomousSystem` is an asset type defined in the
 [OWASP](https://owasp.org)

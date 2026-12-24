@@ -1,4 +1,4 @@
-# :simple-owasp: PortRelation
+# :amass-oam: PortRelation
 
 The **PortRelation** in the [OWASP](https://owasp.org)
 [Open Asset Model](https://github.com/owasp-amass/open-asset-model) (OAM)

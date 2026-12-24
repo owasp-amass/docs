@@ -1,4 +1,4 @@
-# :simple-owasp: SRVDNSRelation
+# :amass-oam: SRVDNSRelation
 
 The **SRVDNSRelation** in the [OWASP](https://owasp.org)
 [Open Asset Model](https://github.com/owasp-amass/open-asset-model) (OAM) is

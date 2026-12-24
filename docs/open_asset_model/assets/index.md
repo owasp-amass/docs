@@ -1,4 +1,4 @@
-# :simple-owasp: Assets
+# :amass-oam: Assets
 
 In the [OWASP](https://owasp.org)
 [Open Asset Model](https://github.com/owasp-amass/open-asset-model), an asset

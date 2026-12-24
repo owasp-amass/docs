@@ -1,4 +1,4 @@
-# :simple-owasp: Asset Database
+# :amass-assetdb: Asset Database
 
 The **Asset Database** is the persistent store for all
 entities and relations discovered during an Amass

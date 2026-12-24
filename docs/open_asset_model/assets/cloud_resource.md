@@ -1,4 +1,4 @@
-# :simple-owasp: CloudResource
+# :amass-oam: CloudResource
 
 The **CloudResource** asset type in the [OWASP](https://owasp.org)
 [Open Asset Model](https://github.com/owasp-amass/open-asset-model) (OAM)

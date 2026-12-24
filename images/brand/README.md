@@ -35,5 +35,7 @@ them.
 - Leave space around the logo of at least the width of one leg of the A.
 - Use the dark version on dark and the light version on light.
 - Do not recolor, stretch, tilt or outline it.
-- The wasp in the banners is the OWASP Foundation's own emblem. Its use follows
-  the [OWASP branding guidelines](https://owasp.org/www-policy/operational/branding).
+- The logo in the corner of the banners is the OWASP Foundation's own file, whole
+  and in white, with its ®. Never redraw it, crop it or take the wasp from an icon
+  set. Its use follows the
+  [OWASP branding guidelines](https://owasp.org/www-policy/operational/branding).

@@ -1,4 +1,4 @@
-# :simple-owasp: Properties
+# :amass-oam: Properties
 
 In the [OWASP](https://owasp.org)
 [Open Asset Model](https://github.com/owasp-amass/open-asset-model), a

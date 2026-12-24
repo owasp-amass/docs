@@ -1,4 +1,4 @@
-# :simple-owasp: VulnProperty
+# :amass-oam: VulnProperty
 
 The `VulnProperty` is a specialized property type in the
 [OWASP](https://owasp.org)

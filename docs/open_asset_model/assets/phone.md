@@ -1,4 +1,4 @@
-# :simple-owasp: Phone
+# :amass-oam: Phone
 
 The **Phone** asset type in the [OWASP](https://owasp.org)
 [Open Asset Model](https://github.com/owasp-amass/open-asset-model) (OAM)
