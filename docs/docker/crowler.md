@@ -9,10 +9,10 @@ it is optional:
 ./scripts/up --crowler
 ```
 
-The first start builds it, which takes several minutes, and adds seven
-containers, four of them browsers. Each browser uses a processor core and up to
-about 2 GB of memory while it crawls. `CROWLER_BROWSERS` in `.env` sets another
-number, from 1 to 8.
+The first start downloads version 2.3.3 of it, which takes a few minutes, and
+adds seven containers, four of them browsers. Each browser uses a processor core
+and up to about 2 GB of memory while it crawls. `CROWLER_BROWSERS` in `.env` sets
+another number, from 1 to 8.
 
 `./scripts/up --no-crowler` stops it.
 

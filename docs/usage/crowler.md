@@ -163,8 +163,8 @@ Two limits apply:
 - A page can report a version that isn't true, and a site can bundle a
   library under another name. The stored property is the evidence, not proof.
 
-The Compose deployment installs the rules and the plugin when it builds the
-CROWler. For a CROWler of your own, copy two files from the
+The Compose deployment gives the CROWler the rules and the plugin. For a
+CROWler of your own, copy two files from the
 [Compose repository](https://github.com/owasp-amass/amass-docker-compose):
 `crowler/rules/amass-libraries-ruleset.json` into a directory your CROWler's
 `rulesets` setting loads, and `crowler/plugins/amass_library_version.js`
@@ -213,7 +213,7 @@ Two things to know:
 
 This is the whole path, for anyone running the CROWler or Amass on other
 machines or changing how they share storage. What is said of the CROWler
-was read in its code (version 2.3.2) and seen in a live run.
+was read in its code and seen in a live run of version 2.3.2.
 
 1. **The CROWler takes it.** With `crawler.source_screenshot: true`, the
    CROWler's engine takes one image of each Source's start page: it scrolls
