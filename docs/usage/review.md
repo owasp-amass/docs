@@ -256,6 +256,12 @@ with only an address beside it often joins a parent and its subsidiary, so that
 merge waits for a person. People's decisions are the only training labels the
 ownership model learns from.
 
+Two records that share only a website and an address wait for a person too. One
+organization stored under its former name and its current one looks like that,
+and so do two that share a building and a web host. The proposal appears while
+the enumeration runs, soon after the website or address both records give is
+stored.
+
 ## :material-robot-outline: Model-assisted review
 
 [`amass ai review`](../ai/index.md) can add a language model's advice to a
