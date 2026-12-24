@@ -48,6 +48,10 @@ crawler in active mode:
   Amass knows such an answer by its headers and stores nothing of it. The
   site then goes back to the built-in crawler, which asks as a plain client
   and may be answered with the site.
+- The browser may refuse a site's certificate, or fail to reach the site, and
+  show its own error page. Amass stores nothing of that page either, and the
+  site goes back to the built-in crawler, which reads a site whatever its
+  certificate.
 - A crawl that a time limit stops, the CROWler's own or `wait`, keeps the
   pages it read until then. The engine's log line for the site then says why
   the crawl stopped.
@@ -81,8 +85,9 @@ their HTML.
 
 The built-in crawler is always the fallback. It crawls a site whenever the
 section can't be used, the account isn't stored, the CROWler isn't ready or
-doesn't take the site, the crawl ends in an error or reads no page, or the
-site sent the browser a challenge. The engine's log says which.
+doesn't take the site, the crawl ends in an error or reads no page, the browser
+got no answer from the site, or the site sent it a challenge. The engine's log
+says which.
 
 Two things differ from the built-in crawler. The CROWler paces its own
 browser, so Amass's pacing of probes doesn't apply to it. And its requests

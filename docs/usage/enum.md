@@ -179,6 +179,22 @@ engine's own interface setting.
 | `-log <file>` | Where errors are written |
 | `-v` | Verbose status and troubleshooting output |
 
+### When a data source doesn't answer
+
+Free data sources are often overloaded. When one that knows host names fails,
+Amass asks it again after 30 seconds, 2 minutes and 5 minutes. A source that still
+gives no answer is named at the end of the run, since names it knows may be
+missing:
+
+```text
+These data sources gave no answer, so names may be missing: crt.sh. The next run asks again.
+```
+
+AI assistants see the same list as `unanswered_sources` in `enumeration_status`.
+Sources that need a key are asked only when you
+[store one](../configuration/data_sources.md), and add many names the free ones
+don't have.
+
 ## :material-history: Recording the run
 
 Each enumeration is recorded as a
