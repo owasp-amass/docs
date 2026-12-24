@@ -30,7 +30,7 @@ icons.
 | Graph | The explorer |
 | Enumerations | Start one, watch its progress, finds and scope, and stop it |
 | Watches | The targets enumerated again on a schedule |
-| Review | Every proposal that waits for a decision |
+| Review | Every proposal that waits for a decision. **Graph** opens the graph at the asset it asks about |
 | Reports | What the [lenses](lenses.md) find out about a domain or an organization, as tables |
 | Assets | Everything stored for it, by kind, and what is new or gone quiet |
 | Exports | Download files for other tools, and send to the ones you've set up |
