@@ -67,8 +67,9 @@ organization to see that one instead. They read what past enumerations
 stored, and contact nothing.
 
 **Reports** has a page for each question: what to act on, what there is, who
-is behind it and what changed. **Findings** is the place to start: everything
-that stands out, most severe first, with what fixes it.
+is behind it and what changed. **Findings** is the place to start: every
+problem that stands out, most severe first, with where it is and what fixes
+it. **Open** shows each host it was found on, with what was seen there.
 
 **Assets** lists the host names, addresses, networks, services and everything
 else stored for the target. Use **First stored** to see what is new, and
