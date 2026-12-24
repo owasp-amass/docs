@@ -26,9 +26,9 @@ icons.
 
 | Page | What it does |
 | :--- | :--- |
-| Home | What runs now, each target's last enumeration and host names, and what waits for you |
+| Home | What runs now, each target's last enumeration, what stands out at the latest one, and what waits for you |
 | Graph | The explorer |
-| Enumerations | Start one, watch its progress and scope, and stop it |
+| Enumerations | Start one, watch its progress, finds and scope, and stop it |
 | Watches | The targets enumerated again on a schedule |
 | Review | Every proposal that waits for a decision |
 | Reports | What the [lenses](lenses.md) find out about a domain or an organization, as tables |
