@@ -71,9 +71,17 @@ is behind it and what changed. **Findings** is the place to start: every
 problem that stands out, most severe first, with where it is and what fixes
 it. **Open** shows each host it was found on, with what was seen there.
 
+Most reports start with charts of what's in their tables. Click a bar, a dot
+or a slice to see only the rows it stands for, and **Only … ×** to see them
+all again.
+
 **Assets** lists the host names, addresses, networks, services and everything
 else stored for the target. Use **First stored** to see what is new, and
 **Last seen** to see what an enumeration hasn't met for a while.
+
+**Graph** on a finding draws what it rests on, such as the hosts, services and
+software it was seen on, lit apart from the rest. It works the other way too:
+an asset's details in the graph list the problems found on it.
 
 Click a column's name to sort by it, and an asset to see it in the graph.
 **Download CSV** saves the table as you see it, with what you searched for
