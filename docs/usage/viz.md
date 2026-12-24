@@ -30,7 +30,7 @@ icons.
 | Graph | The explorer |
 | Enumerations | Start one, watch its progress, finds and scope, and stop it |
 | Watches | The targets enumerated again on a schedule |
-| Review | Every proposal that waits for a decision. **Graph** opens the graph at the asset it asks about |
+| Review | Every proposal that waits for a decision. **Why?** says in plain words what it rests on, and **Graph** shows what it asks about |
 | Reports | What the [lenses](lenses.md) find out about a domain or an organization, as tables |
 | Assets | Everything stored for it, by kind, and what is new or gone quiet |
 | Exports | Download files for other tools, and send to the ones you've set up |
@@ -45,6 +45,9 @@ a schedule, tick **Repeat it**.
 While an enumeration runs, its page lists its scope and why each domain,
 network and autonomous system is in it. **Undo** takes back one that Amass
 added.
+
+On the Review page, assets that raise the same question on the same evidence
+share one card. Decide them all at once, or open **One by one**.
 
 A decision can carry your name: type it once when you confirm, and your
 browser remembers it. It's recorded with the decision and with any
