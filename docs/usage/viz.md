@@ -33,6 +33,8 @@ icons.
 | Review | Every proposal that waits for a decision |
 | Reports | What the [lenses](lenses.md) find out about a domain or an organization, as tables |
 | Assets | Everything stored for it, by kind, and what is new or gone quiet |
+| Exports | Download files for other tools, and send to the ones you've set up |
+| Data sources | Which data sources have the credentials they need, and where to add them |
 | Settings | Build, check and save configuration files |
 
 Starting an enumeration shows first what it would do. Nothing starts until
@@ -51,8 +53,9 @@ your name is, not a sign-in.
 
 !!! note "What a link may do"
     A link from `amass viz` only reads. One from `amass viz -operator` can
-    also start, stop, decide and save settings, until it expires. Anyone who
-    has the link can do the same, so don't share an operator's link.
+    also start, stop, decide, send exports, add and remove credentials, and
+    save settings, until it expires. Anyone who has the link can do the same,
+    so don't share an operator's link.
 
 ## Reports and assets
 
@@ -71,6 +74,24 @@ else stored for the target. Use **First stored** to see what is new, and
 Click a column's name to sort by it, and an asset to see it in the graph.
 **Download CSV** saves the table as you see it, with what you searched for
 and how you sorted it.
+
+## Exports and data sources
+
+**Exports** makes the files that [`amass export`](export.md) writes, each with
+its own choices: a report to read, records for a spreadsheet or a SIEM, and
+target lists for a scanner. What aims other tools is held to the engagement's
+scope file (`options.export.scope`), as the command holds it.
+
+With an operator's link, the page can also run the deliveries that
+`options.export.run` names. **Preview and send…** shows what each would send,
+and nothing leaves until you confirm. **Check them** asks each system that is
+set up whether it answers and takes its credentials.
+
+**Data sources** lists the sources that need credentials, what each finds and
+where its credentials come from. **Add…** gives you a page of its own to enter
+them on. That page works once, and stores them encrypted in the database.
+This needs the [secrets key](../configuration/data_sources.md), which the
+Compose stack makes for you.
 
 ## Settings
 
@@ -160,5 +181,5 @@ amass viz -id 12345
 | `-id <ID>` | Asset ID the explorer opens at |
 | `-view <view>` | `footprint` (default), `correlation` or `infrastructure` |
 | `-server <URL>` | The Amass MCP HTTP server's address |
-| `-operator` | Use the operator token, to start enumerations, decide proposals and save settings |
+| `-operator` | Use the operator token, to start enumerations, decide proposals, send exports, manage credentials and save settings |
 | `-timeout <duration>` | Longest to wait for the link (default 3m) |
