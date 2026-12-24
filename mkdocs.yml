@@ -199,7 +199,7 @@ nav:
       - Overview: usage/tools.md
       - Association Walks: usage/assoc.md
       - Vulnerability Data: usage/vuln-update.md
-      - Explorer Links: usage/viz.md
+      - Web Interface: usage/viz.md
       - Shell Completion: usage/completion.md
   - Docker Compose:
     - Amass with Docker Compose: docker/index.md

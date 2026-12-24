@@ -6,6 +6,10 @@ configuration files. Amass uses YAML files to define its scan scope, data
 sources, and operational options. Understanding these files will help you
 customize Amass for your use case.
 
+!!! tip "Build it in your browser"
+    The [web interface](../usage/viz.md#settings) has a Settings page that
+    explains every setting, checks the file as you change it, and saves it.
+
 ---
 
 ## Main Configuration: `config.yaml`

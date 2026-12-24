@@ -31,6 +31,7 @@ icons.
 | Enumerations | Start one, watch its progress and scope, and stop it |
 | Watches | The targets enumerated again on a schedule |
 | Review | Every proposal that waits for a decision |
+| Settings | Build, check and save configuration files |
 
 Starting an enumeration shows first what it would do. Nothing starts until
 you press **Confirm and start**, and an active enumeration also asks you to
@@ -48,8 +49,31 @@ your name is, not a sign-in.
 
 !!! note "What a link may do"
     A link from `amass viz` only reads. One from `amass viz -operator` can
-    also start, stop and decide, until it expires. Anyone who has the link can
-    do the same, so don't share an operator's link.
+    also start, stop, decide and save settings, until it expires. Anyone who
+    has the link can do the same, so don't share an operator's link.
+
+## Settings
+
+The Settings page shows a configuration file as groups of settings, each with
+what it does and its usual value, and the file itself beside them. Change a
+setting and its line changes in the file; click a line and the page goes to
+its setting. Your comments stay. A bar at the top says whether Amass accepts
+the file, and names any setting it doesn't know, such as a misspelled one.
+
+- **New file…** starts one that's empty, a copy, or one of the example
+  policies.
+- **Edit as text** lets you type in the file itself.
+- **Save…** shows the lines that change and asks before it writes them. What
+  the file held before is kept beside it, as `config.yaml.previous`.
+- **Download** gives you the file without saving it.
+
+Files are saved in the folder that holds the server's `config.yaml`. Only an
+operator's link can save. A password in a database address is never sent to
+the page: it shows as `***`, and saving puts it back.
+
+With more than one saved file, **New enumeration** lets you choose the one to
+use, and a watch keeps using it. The database and the engine are always those
+of the server's `config.yaml`, and the target is the one you name.
 
 ## How the views draw relations
 
@@ -116,5 +140,5 @@ amass viz -id 12345
 | `-id <ID>` | Asset ID the explorer opens at |
 | `-view <view>` | `footprint` (default), `correlation` or `infrastructure` |
 | `-server <URL>` | The Amass MCP HTTP server's address |
-| `-operator` | Use the operator token, to start enumerations and decide proposals |
+| `-operator` | Use the operator token, to start enumerations, decide proposals and save settings |
 | `-timeout <duration>` | Longest to wait for the link (default 3m) |
