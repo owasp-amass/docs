@@ -31,6 +31,8 @@ icons.
 | Enumerations | Start one, watch its progress and scope, and stop it |
 | Watches | The targets enumerated again on a schedule |
 | Review | Every proposal that waits for a decision |
+| Reports | What the [lenses](lenses.md) find out about a domain or an organization, as tables |
+| Assets | Everything stored for it, by kind, and what is new or gone quiet |
 | Settings | Build, check and save configuration files |
 
 Starting an enumeration shows first what it would do. Nothing starts until
@@ -51,6 +53,24 @@ your name is, not a sign-in.
     A link from `amass viz` only reads. One from `amass viz -operator` can
     also start, stop, decide and save settings, until it expires. Anyone who
     has the link can do the same, so don't share an operator's link.
+
+## Reports and assets
+
+Both pages start with the last target you enumerated. Type another domain or
+organization to see that one instead. They read what past enumerations
+stored, and contact nothing.
+
+**Reports** has a page for each question: what to act on, what there is, who
+is behind it and what changed. **Findings** is the place to start: everything
+that stands out, most severe first, with what fixes it.
+
+**Assets** lists the host names, addresses, networks, services and everything
+else stored for the target. Use **First stored** to see what is new, and
+**Last seen** to see what an enumeration hasn't met for a while.
+
+Click a column's name to sort by it, and an asset to see it in the graph.
+**Download CSV** saves the table as you see it, with what you searched for
+and how you sorted it.
 
 ## Settings
 
