@@ -38,11 +38,11 @@ icons.
 | Data sources | Which data sources have the credentials they need, and where to add them |
 | Settings | Build, check and save configuration files |
 
-The Dashboard draws the target enumerated last as charts: its problems by
-severity, the host names each enumeration found new, when its certificates run
-out, what Amass has covered, where its names are hosted, and its largest
-websites by the pages Amass found. Click a target in the list to see
-another's. Every mark leads to what it stands for.
+The Dashboard draws the target enumerated last as charts: what Amass has
+covered, where its names are hosted, its largest websites by the pages Amass
+found, its problems by severity, the host names each enumeration found new, and
+when its certificates run out. Click a target in the list to see another's.
+Every mark leads to what it stands for.
 
 **What Amass has covered** shows gaps: domains that belong to the organization
 and that no enumeration was started for, names never checked in DNS, data
