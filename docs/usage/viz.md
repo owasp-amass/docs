@@ -59,6 +59,18 @@ While an enumeration runs, its page lists its scope and why each domain,
 network and autonomous system is in it. **Undo** takes back one that Amass
 added.
 
+When two organizations have something in common, such as a website and an
+address, the Review page asks how they relate: the same organization, a
+part, a subsidiary, an affiliate, or not related. [Review][relate] says what
+each answer records.
+
+[relate]: review.md#how-two-organizations-relate
+
+An organization's details in the graph list the names it's also known by and
+the organizations it's related to, each a click away. **Show them in the
+graph** draws them all. With an operator's link, **Relate to another
+organization** connects it to any stored one.
+
 On the Review page, assets that raise the same question on the same evidence
 share one card. Decide them all at once, or open **One by one**.
 

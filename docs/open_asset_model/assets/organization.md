@@ -85,7 +85,8 @@ georel --> geo
 
 org2["Organization"]
 orgrel@{ shape: braces, label: "subsidiary
-org_unit" }
+org_unit
+affiliate" }
 org --o orgrel
 orgrel --> org2
 
@@ -122,6 +123,7 @@ funding --> person
 | [`SimpleRelation`](../relations/simple_relation.md) | `street_address` | [`StreetAddress`](./street_address.md) | Links the organization to a street address it is at, other than its legal or headquarters address |
 | [`SimpleRelation`](../relations/simple_relation.md) | `subsidiary` | `Organization` | Links the organization to one of its child organizations |
 | [`SimpleRelation`](../relations/simple_relation.md) | `org_unit` | `Organization` | Links the organization to one of its sectors or departments that is externally visible |
+| [`SimpleRelation`](../relations/simple_relation.md) | `affiliate` | `Organization` | Links the organization to a separate one it has a lasting tie to, such as a university's foundation; neither controls the other |
 | [`SimpleRelation`](../relations/simple_relation.md) | `account` | [`Account`](./account.md) | Links the organization to one of its digital or financial accounts |
 | [`SimpleRelation`](../relations/simple_relation.md) | `member` | [`Person`](./person.md) | Links the organization to one of its employees identified as a `Person` asset |
 | [`SimpleRelation`](../relations/simple_relation.md) | `website` | [`URL`](./url.md) | Links the organization to its primary website or one dedicated to a product |

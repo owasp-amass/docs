@@ -25,6 +25,7 @@ amass review retract dup-1a2b -reviewer jeff # undo it
 | `amass review applied` | List what the AI applied or rejected on its own, with each ID |
 | `amass review approve <id> -reviewer <name>` | Apply a proposal |
 | `amass review approve <id> -as <kind> -reviewer <name>` | Say whether a name is a `person` or an `organization` |
+| `amass review approve <id> -as <answer> -reviewer <name>` | Say how two organizations relate: see [below](#how-two-organizations-relate) |
 | `amass review reject <id> -reviewer <name>` | Decline a proposal |
 | `amass review retract <id> -reviewer <name>` | Undo an applied one, or take back an automatic rejection |
 | `amass review signals` | Why each ownership signal counts |
@@ -66,8 +67,10 @@ Approve, reject, skip or quit? [a/r/s/q]
 ```
 
 Approving a name asks whether it's a person's or an organization's, and how
-a person's name is written when it can't be split. Approving a merge asks
-whether the institution's other pending merges go with it. The list is
+a person's name is written when it can't be split. Approving a question
+about two organizations asks how they relate, with the likeliest answer
+ready to accept. When they're the same, it asks whether the institution's
+other pending merges go with it. The list is
 ranked again after each decision, since a merge changes what the others are
 about. A skipped proposal isn't offered again in the same session. `q`, or
 the end of the input, ends the session with a count of what was decided.
@@ -94,6 +97,38 @@ domains it also decides what Amass adds without asking you: see
 [When a domain is added without you](scope.md#when-a-domain-is-added-without-you).
 For ownership, duplicates, netblocks and autonomous systems it does not change
 what Amass decides.
+
+### How two organizations relate
+
+Two records with one website and one address can be one organization, a
+university and its library, or a college and its foundation. Amass asks how
+they relate, whatever it found, and every such question takes the same
+answers. The Review page offers them as a choice; on the command line, give
+one with `-as`:
+
+| Answer | The first organization is | What it records |
+| :--- | :--- | :--- |
+| `same` | The other one, under another name | One record, which keeps both names |
+| `part` | A department, campus, office or building of the other | `org_unit`, from the other |
+| `subsidiary` | A separate company the other controls | `subsidiary`, from the other |
+| `affiliate` | Separate, tied, and not controlled, such as a foundation | `affiliate`, from the other |
+| `has_part`, `has_subsidiary` | The parent of the other | The same relations, the other way around |
+
+```bash
+amass review approve dup-1a2b -as part -reviewer jeff
+amass review reject dup-1a2b -reviewer jeff            # not related
+```
+
+The assets of a part and of a subsidiary count as the parent's. An
+affiliate's don't. The names and the evidence suggest an answer, marked
+**fits best**, and nothing is recorded until you choose. Rejecting says that
+the two aren't related, and Amass doesn't ask about them again in any form.
+
+An answer other than the one proposed is recorded as a proposal of its own,
+named in what the command prints. Retract that one to take the answer back.
+
+To relate two organizations Amass never asked about, open one in the graph
+and choose **Relate to another organization**.
 
 ### How your decisions judge the signals
 
@@ -171,6 +206,10 @@ the host, so it outlives the database.
   networks, nothing is proposed: the explorer shows that group on the
   operator's details instead, since the records don't say which one is the
   parent.
+- **Enumeration** and `amass db org-units` ask about an organization whose
+  website is part of another's, such as a library with a page on its
+  university's site, when both are at one address or one is named after the
+  other. Those found the same way are asked about together.
 - **`db identity`** proposes correcting a legal identity that contradicts
   the evidence. Approving removes what only an enrichment source recorded and
   clears the legal fields.
