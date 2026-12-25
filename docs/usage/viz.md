@@ -150,6 +150,12 @@ network `contains` an address, and an autonomous system `announces` a
 network. In the address view an organization's own address relation, or a
 contact record's relations, tie it to the address.
 
+Every stored relation between two assets you can see is drawn, whichever
+view, search or chart brought the assets in, in 2D and 3D alike. When two
+assets have several, the lines bow apart so you can click each one. A very
+dense drawing holds up to ten relations for each asset of the drawing limit,
+and says so at the top when some are left out.
+
 A line that stands for several stored relations, or for none, belongs to the
 view. It's dashed, and its details name the stored relations it stands for:
 
