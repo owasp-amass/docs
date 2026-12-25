@@ -146,6 +146,14 @@ netblocks announced by the organization's own autonomous system can join the
 scope when that AS announces only a few prefixes, as an enterprise or campus
 network does; a large network's announcements go to review.
 
+Sharing the servers of a known DNS company that gives many customers the same
+ones, such as GoDaddy, says nothing about who is behind a domain, so Amass
+ignores it. A smaller hosting company is recognized another way: when Amass
+added a domain by itself and no person has approved it, sharing that domain's
+name servers, mail servers or SOA record is never enough to propose another
+one. Otherwise the company that hosts a chapter's or a project's site would be
+proposed, with its other customers.
+
 ### Certificates of a brand's logo
 
 Amass also reads each domain's BIMI record, which brands its mail with a logo.

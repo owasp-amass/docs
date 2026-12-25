@@ -19,10 +19,16 @@ certificates about to expire, mail that can be spoofed, vendors, look-alike
 domains, and more. [`attack`](usage/lenses/attack-paths.md) chains the findings
 into what an attacker could do, with the fix that breaks each path.
 
-## See the graph
+## Work in your browser
 
-The [graph explorer](usage/viz.md) opens the data in your browser, in 2D or 3D.
-Click an asset to see its details, its owner and the sources that reported it, and
+`amass viz` opens the [web interface](usage/viz.md). Its Dashboard shows a
+target at a glance: what has been covered and what is missing, where its names
+are hosted, and its problems by severity. From there you can plan and start an
+enumeration, watch it run, decide what waits for review, read every report,
+download exports and build a configuration file.
+
+The graph explorer draws the data in 2D or 3D. Click an asset to see its
+details, the organization behind it and the sources that reported it, and
 double-click to follow it further.
 
 ![The graph explorer in 3D: owasp.org in the middle, its host names around it, and the networks that host them, colored by provider](assets/explorer.jpg)
@@ -49,6 +55,10 @@ networks to a run. [How the scope grows](usage/scope.md) says what counts as
 evidence and who has to say it. It adds only what an authority, or both sides,
 confirm. The rest waits for your [review](usage/review.md), and you can undo
 anything it added.
+
+When two organizations seem related, Amass asks
+[how](usage/review.md#how-two-organizations-relate): the same one, a part, a
+subsidiary or an affiliate.
 
 ## Works with your AI assistant
 
