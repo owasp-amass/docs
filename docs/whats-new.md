@@ -35,7 +35,7 @@ double-click to follow it further.
 
 ## Finds much more
 
-There are 133 collectors and data sources, up from 37, most of them without a
+There are 132 collectors and data sources, up from 37, most of them without a
 key. New in v6:
 
 - **Web sites**: a [crawler](usage/websites.md), and optionally

@@ -202,12 +202,12 @@ data source works without credentials.
 
 | Source | Needs |
 | :--- | :--- |
+| AlienVault | API key (free) |
 | Aviato | API key |
 | Censys | Username and secret |
 | Chaos | API key |
 | Companies-House | API key (free) |
 | [CROWler](../usage/crowler.md) | Username and password, on your own server |
-| DNSRepo | API key |
 | [FlightAware](../usage/lenses/mergers.md) | API key (paid), and naming it in the configuration |
 | FOFA | Username and API key |
 | HaveIBeenPwned | API key |

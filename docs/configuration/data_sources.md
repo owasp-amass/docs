@@ -132,9 +132,6 @@ certificate-transparency and passive-DNS sources such as:
 - **CertSpotter** — subdomains from the Certificate Transparency logs
   through SSLMate's CertSpotter API, and **crt.sh** — the same logs through
   Sectigo's search, which is often overloaded.
-- **AlienVault** — names under a domain that the passive DNS of AlienVault's
-  Open Threat Exchange has seen. Amass sends no key unless the configuration
-  gives one.
 - **Anubis** — subdomains from the Anubis-DB index (`anubisdb.com`).
 - **Apple-App-Store** — for each iOS app a domain declares in its
   `apple-app-site-association` file, the app's name, developer, developer
