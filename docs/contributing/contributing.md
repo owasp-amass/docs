@@ -17,23 +17,22 @@ Start by joining the community:
 - **Repos:** All under <https://github.com/owasp-amass>:
   `amass`, `asset-db`, `open-asset-model`, `docs`
 
+Everyone who takes part follows the
+[OWASP Code of Conduct](https://owasp.org/www-policy/operational/code-of-conduct).
+
 ## :material-source-branch: Git Workflow
 
 ### Forking
 
-Go requires code to live at its original import path.
-Use `git remote` to set up your fork against the
-original repository:
-
 ```bash
-# 1. Fork on GitHub, then from your local clone:
-git remote rename origin upstream
-git remote add origin \
-  git@github.com:YOUR_USERNAME/amass.git
+# 1. Fork the repository on GitHub, and clone your fork
+git clone git@github.com:YOUR_USERNAME/amass.git
+cd amass
+git remote add upstream https://github.com/owasp-amass/amass
 
-# 2. Fetch updates from upstream
+# 2. Start each change from the latest develop
 git fetch upstream
-git rebase upstream/develop
+git switch -c my-change upstream/develop
 ```
 
 ### Branch and PR Rules
@@ -64,7 +63,7 @@ CGO_ENABLED=0 go test -v \
   -run TestName ./path/to/package/...
 ```
 
-Go version: **1.26.0**. `CGO_ENABLED=0` is required
+Go version: the one `go.mod` names, or newer. `CGO_ENABLED=0` is required
 for all builds and tests.
 
 ## :material-engine-outline: Engine Architecture

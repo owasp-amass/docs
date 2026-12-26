@@ -126,7 +126,13 @@ On systems other than Linux, the configuration directory may be elsewhere.
 ### Binaries
 
 Download one from the
-[latest release](https://github.com/owasp-amass/amass/releases/latest).
+[latest release](https://github.com/owasp-amass/amass/releases/latest):
+
+| System | Processors |
+| --- | --- |
+| Linux | `amd64`, `arm64`, `386`, `armv6`, `armv7`, `riscv64` |
+| macOS | `amd64` (Intel), `arm64` (Apple silicon) |
+| Windows | `amd64`, `arm64` |
 
 ### Packages maintained by others
 
