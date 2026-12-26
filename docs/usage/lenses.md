@@ -218,6 +218,11 @@ What is at a street address: its place on the map, the organizations listed
 at it and which data sources listed each, and their identifiers and websites.
 It starts from an address (`-address`), not a domain or an organization.
 
+### [paths](lenses/paths.md)
+
+How one asset leads to another through the relations stored, such as from a
+domain to an address. It can start from any asset (`-from`).
+
 ### [apps](lenses/apps.md)
 
 The subject's mobile apps: the Apple and Android apps its sites declare, and

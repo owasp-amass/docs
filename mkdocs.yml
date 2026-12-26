@@ -170,6 +170,7 @@ nav:
       - contacts: usage/lenses/contacts.md
       - documents: usage/lenses/documents.md
       - address: usage/lenses/address.md
+      - paths: usage/lenses/paths.md
       - apps: usage/lenses/apps.md
       - ids: usage/lenses/identifiers.md
       - exposure: usage/lenses/exposure.md

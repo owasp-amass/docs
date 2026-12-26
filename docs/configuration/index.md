@@ -138,13 +138,14 @@ the Asset Database's encrypted store. See
   `bolt://neo4j:amass4OWASP@neo4j:7687/neo4j` or
   `postgres://amass:amass4OWASP@assetdb:5432/assetdb`).
 - `bruteforce` (object):
-  - `enabled` (bool): Enable or disable brute force subdomain enumeration.
-  - `wordlists` (array of strings): List of wordlist files for brute forcing.
-    Each file can be plain text or gzipped.
+  - `enabled` (bool): Try each word of a list in front of the domains and the
+    subdomains found. See [brute forcing](../usage/enum.md#names-and-brute-forcing).
+  - `wordlists` (array of strings): Wordlist files to use instead of the 1,900
+    common names that come with Amass. Each can be plain text or gzipped.
 - `alterations` (object):
   - `enabled` (bool): Enable or disable name alteration techniques.
-  - `wordlists` (array of strings): List of wordlist files for alterations. Each
-    file can be plain text or gzipped.
+  - `wordlists` (array of strings): Wordlist files to use instead of the list
+    that comes with Amass. Each can be plain text or gzipped.
   - Amass asks DNS about each altered name and stores only the ones that
     exist. A name that only a DNS wildcard answers for is left out.
 - `resolvers` (array of strings): DNS resolvers for the enumeration's

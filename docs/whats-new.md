@@ -13,7 +13,7 @@ answers together, most important first.
 amass lens report -d example.com
 ```
 
-There are 37 [lenses](usage/lenses.md): remote access and login pages left open,
+There are 38 [lenses](usage/lenses.md): remote access and login pages left open,
 software with known vulnerabilities, records that could be taken over,
 certificates about to expire, mail that can be spoofed, vendors, look-alike
 domains, and more. [`attack`](usage/lenses/attack-paths.md) chains the findings
@@ -35,7 +35,7 @@ double-click to follow it further.
 
 ## Finds much more
 
-There are 130 collectors and data sources, up from 37, most of them without a
+There are 131 collectors and data sources, up from 37, most of them without a
 key. New in v6:
 
 - **Web sites**: a [crawler](usage/websites.md), and optionally

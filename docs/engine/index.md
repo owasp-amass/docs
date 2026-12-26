@@ -509,6 +509,7 @@ writes no line.
 | `autonomous system prefixes fetched` | GitHub-IPVerse | autonomous systems `answered` and `not_served`, and the `netblocks` read |
 | `autonomous systems looked up` | PeeringDB | `operators` stored, autonomous systems PeeringDB does not list (`not_listed`), lookups with `no_answer`, the operators' `other_networks`, and the `facilities` the networks are present at |
 | `reputation lists checked` | Spamhaus-DROP, Tor-Exit-List, FireHOL | `addresses` and `netblocks` checked, how many were `listed`, and checks made when the lists could not be downloaded (`no_list`) |
+| `names brute forced` | FQDN-Brute-Forcing | `domains` and subdomains the words were tried below, the `guesses` DNS was asked about, and how many of them exist (`resolved`) |
 | `names altered` | FQDN-Alterations | `names` that guesses were made from, the `guesses` DNS was asked about, and how many of them exist (`resolved`) |
 
 A source whose line shows only `not_served`, `no_answer` or `no_list` was

@@ -129,19 +129,39 @@ each address as soon as it is handled.
     Active collection sends traffic to the target's own infrastructure.
     Only enumerate assets you own or are explicitly authorized to assess.
 
+### See the plan first
+
+Add `-plan` to any command to see what it would do. Nothing is sent, and the
+engine isn't needed:
+
+```bash
+amass enum -d example.com -active -plan
+```
+
+It shows where the run starts and what may be added, how many data sources it
+asks, how many names it would guess, and which ports of the target it would
+contact. Run the same command without `-plan` to start it.
+
 ## :material-dns: Names and brute forcing
 
 | Flag | Meaning |
 | :--- | :--- |
-| `-brute` | Brute force subdomains after the searches |
-| `-w <file>` | A wordlist for brute forcing |
-| `-wm <mask>` | hashcat-style masks for brute forcing |
-| `-norecursive` | Turn off recursive brute forcing |
-| `-min-for-recursive <n>` | Labels seen before recursing (default 1) |
-| `-max-depth <n>` | Maximum label depth for brute forcing |
-| `-alts` | Generate altered names |
+| `-brute` | Try each word of a list in front of the domains and the subdomains found |
+| `-w <file>` | A wordlist for brute forcing, instead of the 1,900 common names that come with Amass |
+| `-wm <mask>` | Masks for brute forcing: `web?d` is `web0` to `web9`, `?l` a letter, `?a` any character |
+| `-norecursive` | Brute force below the domains only |
+| `-min-for-recursive <n>` | Names found right below a subdomain before the words are tried there (default 1) |
+| `-max-depth <n>` | Most labels a brute forced name has in front of the domain (default no limit) |
+| `-alts` | Try altered forms of the names found |
 | `-aw <file>` / `-awm <mask>` | Wordlist and masks for alterations |
 | `-nf <file>` | Seed names already known from other tools. A run goes on without a missing file |
+
+Brute forcing and alterations ask only the DNS resolvers, never the target's
+hosts, and work without `-active`. A name is stored when DNS has it, and one
+that only a wildcard answers for is left out. Each works without the other.
+
+With a long wordlist, give the run more resolvers (`-rf`): each one is asked at
+a limited pace.
 
 ## :material-arrow-expand: Scope and resolvers
 
@@ -172,6 +192,7 @@ engine's own interface setting.
 | `-engine <url>` | Collection engine URL (default `http://127.0.0.1:4000`). An engine on another host [asks for credentials](../engine/index.md#who-the-engine-answers): put them in the URL (`http://user:password@host:4000`) or set `AMASS_ENGINE_USER` and `AMASS_ENGINE_PASSWORD` |
 | `-no-join` | Start a separate enumeration even when another engine on the same database is already enumerating this scope; without it, this enumeration [joins that one](../engine/index.md#several-engines-on-one-database) and says so |
 | `-list` | List the enumerations running on the engine (`-engine`, or the configuration's `engine` option): each session, the registered domains in its scope and its progress |
+| `-plan` | Show what the enumeration would do, and start nothing |
 | `-list-sources` | Print the data sources and the other plugins, marking those that need credentials with the fields they read, or that the environment gives them, and exit without enumerating |
 | `-include <names>` | Ask only these data sources |
 | `-exclude <names>` | Leave out these data sources or other plugins |
