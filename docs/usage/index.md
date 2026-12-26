@@ -63,7 +63,14 @@ Amass reads the database named in the configuration's `options.database`
 (PostgreSQL or Neo4j), and otherwise a local SQLite database under the data
 directory. The same configuration is used for collection and for reading,
 so point every subcommand at the same `-config`/`-dir` to read what an
-enumeration stored. See the [Asset Database](../asset_db/index.md) and
+enumeration stored.
+
+The engine writes the local database. `amass enum` starts one with its own
+`-dir` when none is running. An engine that is already running keeps to the
+directory it was started with (`amass engine -dir <path>`), and `amass enum`
+says so when that is another one.
+
+See the [Asset Database](../asset_db/index.md) and
 [Configuration](../configuration/index.md) pages.
 
 ## :material-radar: Passive and active collection
