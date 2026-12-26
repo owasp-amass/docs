@@ -157,6 +157,7 @@ nav:
       - accounts: usage/lenses/accounts.md
       - funding: usage/lenses/funding.md
       - group-funding: usage/lenses/group-funding.md
+      - mergers: usage/lenses/mergers.md
       - services: usage/lenses/services.md
       - web: usage/lenses/web.md
       - network: usage/lenses/network.md

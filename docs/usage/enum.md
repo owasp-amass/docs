@@ -172,12 +172,29 @@ engine's own interface setting.
 | `-engine <url>` | Collection engine URL (default `http://127.0.0.1:4000`). An engine on another host [asks for credentials](../engine/index.md#who-the-engine-answers): put them in the URL (`http://user:password@host:4000`) or set `AMASS_ENGINE_USER` and `AMASS_ENGINE_PASSWORD` |
 | `-no-join` | Start a separate enumeration even when another engine on the same database is already enumerating this scope; without it, this enumeration [joins that one](../engine/index.md#several-engines-on-one-database) and says so |
 | `-list` | List the enumerations running on the engine (`-engine`, or the configuration's `engine` option): each session, the registered domains in its scope and its progress |
-| `-list-sources` | Print the data sources and plugins, marking those that need credentials with the fields they read, or that the environment gives them, and exit without enumerating |
-| `-include` / `-exclude <names>` | Limit the data sources used |
+| `-list-sources` | Print the data sources and the other plugins, marking those that need credentials with the fields they read, or that the environment gives them, and exit without enumerating |
+| `-include <names>` | Ask only these data sources |
+| `-exclude <names>` | Leave out these data sources or other plugins |
 | `-config <file>` / `-dir <path>` | Configuration file and data directory |
 | `-oA <prefix>` | Path prefix for all output files |
 | `-log <file>` | Where errors are written |
 | `-v` | Verbose status and troubleshooting output |
+
+### Choose the data sources
+
+`-include` asks only the data sources you name. What works on their answers
+still runs: names are looked up in DNS, and an active run probes and reads the
+target's hosts. `-exclude` leaves out what you name, whether it's a data source
+or another plugin. Names come from `amass enum -list-sources`, and a misspelled
+one stops the command.
+
+```bash
+amass enum -d owasp.org -include crt.sh,HackerTarget
+amass enum -d owasp.org -exclude Shodan
+```
+
+Registries such as `RDAP` and `BGP.Tools` are data sources too. Name them to
+learn whose networks the addresses are in.
 
 ### When a data source doesn't answer
 

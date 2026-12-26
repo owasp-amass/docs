@@ -26,8 +26,8 @@ For sources requiring a username and API key, store each
 field:
 
 ```bash
-printf '%s' "$USER" | amass secrets set PassiveTotal username
-printf '%s' "$KEY" | amass secrets set PassiveTotal apikey
+printf '%s' "$USER" | amass secrets set FOFA username
+printf '%s' "$KEY" | amass secrets set FOFA apikey
 ```
 
 Or give the engine the environment variables
@@ -203,18 +203,17 @@ data source works without credentials.
 | Source | Needs |
 | :--- | :--- |
 | Aviato | API key |
-| BinaryEdge | API key |
 | Censys | Username and secret |
 | Chaos | API key |
 | Companies-House | API key (free) |
 | [CROWler](../usage/crowler.md) | Username and password, on your own server |
 | DNSRepo | API key |
+| [FlightAware](../usage/lenses/mergers.md) | API key (paid), and naming it in the configuration |
 | FOFA | Username and API key |
 | HaveIBeenPwned | API key |
 | IPinfo | API key (free) |
 | LeakIX | API key |
 | OpenCage | API key |
-| PassiveTotal | Username and API key |
 | Prospeo | API key |
 | SecurityTrails | API key |
 | Shodan | API key |

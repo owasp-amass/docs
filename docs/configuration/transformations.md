@@ -116,6 +116,8 @@ only when a transformation names it.
 | `FQDN->Wayback` | The Wayback Machine's list of every URL it captured under a domain | It costs run time (see below) |
 | `FQDN->CommonCrawl` | The same list from the Common Crawl index | It costs run time (see below) |
 | `Identifier->XposedOrNot` | Whether in-scope email addresses appear in known breaches | It sends those addresses to the source |
+| `Organization->FAA-Aircraft-Registry` | The business aircraft registered to the target in the United States | Only the [`mergers`](../usage/lenses/mergers.md) lens uses it |
+| `Identifier->FlightAware` | The airports those aircraft landed at, by month | It needs a paid key, and each request is billed |
 
 ```yaml
 FQDN->ALL:

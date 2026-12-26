@@ -134,6 +134,13 @@ split across records that different funders name differently (a university
 system and one of its campuses, say); this shows the whole picture when those
 records are linked in the group.
 
+### [mergers](lenses/mergers.md)
+
+Signs that the organization may be buying a company, or being bought: its
+merger filings with the SEC, its business aircraft, and the airports they newly
+land at. Each is something for a person to look into. The aircraft and the
+airports come from two sources that are off until you turn them on.
+
 ### [services](lenses/services.md)
 
 The services stored for what the subject controls: where each listens, its
