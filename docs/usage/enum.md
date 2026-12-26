@@ -141,13 +141,13 @@ each address as soon as it is handled.
 | `-max-depth <n>` | Maximum label depth for brute forcing |
 | `-alts` | Generate altered names |
 | `-aw <file>` / `-awm <mask>` | Wordlist and masks for alterations |
-| `-nf <file>` | Seed names already known from other tools |
+| `-nf <file>` | Seed names already known from other tools. A run goes on without a missing file |
 
 ## :material-arrow-expand: Scope and resolvers
 
 | Flag | Meaning |
 | :--- | :--- |
-| `-p <ports>` | Ports to probe (default: FTP, SSH, mail, web, mgmt) |
+| `-p <ports>` | Ports and ranges (`8000-8100`) to probe (default: FTP, SSH, mail, web, mgmt) |
 | `-r <ips>` / `-rf <file>` | DNS resolvers to send this enumeration's queries to |
 | `-tr <ips>` | Trusted DNS resolvers: the first one tests for DNS wildcards, and they take the queries when no `-r` resolvers are given |
 | `-iface <name>` | Network interface on the engine's host (a name such as `eth0`, or one of its IP addresses) to send this enumeration's traffic through |

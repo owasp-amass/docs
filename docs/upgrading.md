@@ -69,6 +69,7 @@ is given on standard input.
 | `amass enum` with `-passive` | Leave it out: passive is the default |
 | `amass enum` with `-rigid` | The `policy-strict.yaml` [expansion policy](configuration/guiding.md) |
 | `amass enum` with `-demo` | Removed |
+| `amass assoc` output under `entity` | `entities`, a list: a pattern can start a walk at many assets |
 
 The separate programs `oam_subs`, `oam_track`, `oam_viz` and `oam_i2y` are gone;
 use the commands above.

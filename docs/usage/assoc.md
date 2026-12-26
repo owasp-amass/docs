@@ -37,6 +37,15 @@ For a long or reused walk, keep the triples in a file and pass it with `-tf`:
 amass assoc -tf owasp-walk.txt
 ```
 
+## Start from many assets
+
+A pattern (`#/.../#`) or `*` in the first subject starts a walk at every asset
+it matches:
+
+```bash
+amass assoc -t1 '<fqdn:#/.*\.owasp\.org/#> - <*:dns_record> -> <ipaddress:*>'
+```
+
 ## Options
 
 | Flag | Meaning |
@@ -50,8 +59,8 @@ amass assoc -tf owasp-walk.txt
 
 `assoc` prints the assets each triple reached and the full walk that connected
 them, so you can see not just the endpoints but the path of evidence between
-them. The entire walk — every node and the properties along it — is available
-as JSON for further processing.
+them. The output is JSON: `entities` lists each asset a complete walk started
+from, and each one's `edges` lead on to the next.
 
 See [Triples](../asset_db/triples.md) for the full syntax: constants,
 wildcards (`*`), regular expressions (`#/.../#`), and property filters such as

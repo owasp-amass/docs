@@ -100,7 +100,8 @@ to allow assets beyond the seed.
 - `ports` (array of ints): ports active enumeration may probe on in-scope
   addresses. Leave out to probe every port the probes know; list ports only
   to narrow that (ranges such as `8000-8010` also work).
-- `blacklist` (array of strings): subdomains that will never be investigated.
+- `blacklist` (array of strings): names that will never be investigated, with
+  everything below them.
 
 **Example:**
 

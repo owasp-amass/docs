@@ -119,6 +119,14 @@ pattern, you can use:
 This query retrieves IP addresses for `google.com` where the IP address matches
 the `192.168.*` range.
 
+A pattern works in the first subject too, as does a wildcard. The walk then
+starts at every asset that matches, and the result holds one entry for each that
+leads somewhere:
+
+```text
+<fqdn:#/.*\.owasp\.org/#> - <*:dns_record> -> <ipaddress:*>
+```
+
 ## Traversing Multiple Steps
 
 Triples allow for multiple traversals in a query. You can chain multiple triples
