@@ -32,7 +32,9 @@ amass enum -active -d example.com
 ```
 
 `-active` adds collection that contacts the target directly: zone transfer
-attempts, certificate name grabs, and service probes on in-scope addresses.
+attempts, certificate name grabs, service probes on in-scope addresses, and
+the files a site publishes, such as `security.txt`, `ads.txt`, the mail policy
+(MTA-STS) and the sign-in discovery document.
 Amass probes every port of a service by default (`-p` narrows the list) and
 covers SSH, the mail, file, news, Telnet, MySQL and VNC greetings, HTTP, and
 JARM.
@@ -87,13 +89,15 @@ options:
 These can only lower the engine's limits. To raise them, set them for the
 engine (see [How the Engine Works](../engine/index.md)).
 
-In address space the scope holds, Amass also stores the addresses around
-each host it locates, to look up their reverse DNS names. Most of those
-addresses have no host behind them. By default, an address found only that
-way, with no DNS name, is first tried on three ports (443, 80 and 22), and
-its other ports are probed only when one of the three accepts or refuses
-the connection. Those first tries are made in the background, two addresses
-a second, while the run goes on. Three options change that:
+Amass also looks up the reverse DNS names of the addresses around each host it
+locates, in passive runs too. Outside the address space the scope holds, only
+the names it finds in scope are stored, not the addresses. Inside it, the
+addresses are stored as well, and an active run probes them. Most of those
+addresses have no host behind them. By default, an address found only that way,
+with no DNS name, is first tried on three ports (443, 80 and 22), and its other
+ports are probed only when one of the three accepts or refuses the connection.
+Those first tries are made in the background, two addresses a second, while the
+run goes on. Three options change that:
 
 ```yaml
 options:

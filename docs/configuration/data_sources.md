@@ -132,6 +132,9 @@ certificate-transparency and passive-DNS sources such as:
 - **CertSpotter** — subdomains from the Certificate Transparency logs
   through SSLMate's CertSpotter API, and **crt.sh** — the same logs through
   Sectigo's search, which is often overloaded.
+- **AlienVault** — names under a domain that the passive DNS of AlienVault's
+  Open Threat Exchange has seen. Amass sends no key unless the configuration
+  gives one.
 - **Anubis** — subdomains from the Anubis-DB index (`anubisdb.com`).
 - **Apple-App-Store** — for each iOS app a domain declares in its
   `apple-app-site-association` file, the app's name, developer, developer
@@ -159,7 +162,7 @@ sources include:
 | Platform profiles for footprint handles | `GitHub-Users`, `GitLab-Users`, `Docker-Hub-Users`, `Codeberg-Users`, `Keybase`, `DEV-Community`, `Mastodon-Social`, `Bluesky`, `Telegram`, `Linktree` |
 | Reputation listings of addresses and netblocks | `Spamhaus-DROP`, `Tor-Exit-List`, `FireHOL` |
 | Routing records of netblocks | `RIPEstat` (route objects, RPKI, and the prefixes an autonomous system in scope announces), `RADb` (a maintainer's other routes) |
-| Identity tenants and sign-in hosts | `Microsoft-Identity`, `Okta`, and `Identity`, which asks the organization's own hosts |
+| Identity tenants and sign-in hosts | `Microsoft-Identity`, `Okta`, and `Identity`, which asks the organization's own hosts in active runs |
 
 They query public endpoints that are rate-limited rather than
 credentialed, so they work out of the box.

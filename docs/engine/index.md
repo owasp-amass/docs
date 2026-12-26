@@ -458,8 +458,8 @@ the target's own hosts. The engine paces itself:
   scope is followed, and that site may not redirect again.
 - **Passive versus active.** In passive mode the target's own hosts are
   contacted only by ordinary DNS resolution. Active mode adds certificate and
-  banner probes and zone transfers, and is for systems you're authorized to
-  test.
+  banner probes, zone transfers and the files its web servers publish, and is
+  for systems you're authorized to test.
 
 The engine's log shows what this traffic met. A data source request that fails,
 times out or gets an error status is logged with its host and path (never its

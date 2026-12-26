@@ -180,14 +180,14 @@ is never treated as the organization's.
 
 ### Advertising files
 
-Amass reads each domain's ads.txt and app-ads.txt, where a publisher lists the
-advertising accounts allowed to sell its ad space. An account listed as DIRECT
-is the publisher's own, so another domain that lists the same DIRECT account can
-join the scope. Amass also reads each ad system's sellers.json, which names the
-business behind an account: accounts of sales houses are ignored, and a
-different business domain listed there only goes to review. So does the owner's
-business domain an organization's ads.txt names (OWNERDOMAIN), and another site
-whose ads.txt names the organization's domain as its owner's.
+An active run reads each domain's ads.txt and app-ads.txt, where a publisher
+lists the advertising accounts allowed to sell its ad space. An account listed
+as DIRECT is the publisher's own, so another domain that lists the same DIRECT
+account can join the scope. Amass also reads each ad system's sellers.json,
+which names the business behind an account: accounts of sales houses are
+ignored, and a different business domain listed there only goes to review. So
+does the owner's business domain an organization's ads.txt names (OWNERDOMAIN),
+and another site whose ads.txt names the organization's domain as its owner's.
 
 ## A second look at a domain left for review
 

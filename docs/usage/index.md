@@ -84,13 +84,13 @@ the server answers for that domain's zone (see
 The question goes straight to the name server, over TCP port 53, in passive
 and active runs alike.
 
-**Active** collection (`amass enum -active`) adds work that touches the
-target directly: zone transfer attempts, certificate name grabs, and
-service probes (SSH, the mail and file greetings, HTTP, and JARM) on
-in-scope addresses. Active collection paces its probes to each host and
-randomizes port order, so a host is not reached by a burst across ports;
-see [Enumeration](enum.md#active-collection). Only probe hosts you are
-authorized to examine.
+**Active** collection (`amass enum -active`) adds work that touches the target
+directly: zone transfer attempts, certificate name grabs, and service probes
+(SSH, the mail and file greetings, HTTP, and JARM) on in-scope addresses, and
+the files the target's own web servers publish. Active collection paces its
+probes to each host and randomizes port order, so a host is not reached by a
+burst across ports; see [Enumeration](enum.md#active-collection). Only probe
+hosts you are authorized to examine.
 
 See [Reading web sites](websites.md) for what an active run reads from them.
 

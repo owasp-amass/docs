@@ -218,6 +218,7 @@ data source works without credentials.
 | SecurityTrails | API key |
 | Shodan | API key |
 | VirusTotal | API key |
+| WhoisXMLAPI | API key |
 | ZETAlytics | API key |
 | ZoomEye | API key |
 
