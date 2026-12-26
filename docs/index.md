@@ -134,6 +134,13 @@ Download one from the
 | macOS | `amd64` (Intel), `arm64` (Apple silicon) |
 | Windows | `amd64`, `arm64` |
 
+Each file is signed with where it was built and from which commit. The
+[GitHub command line](https://cli.github.com) checks it:
+
+```bash
+gh attestation verify amass_linux_amd64.tar.gz --repo owasp-amass/amass
+```
+
 ### Packages maintained by others
 
 [![Packaging status](https://repology.org/badge/vertical-allrepos/amass.svg)](https://repology.org/metapackage/amass/versions)

@@ -98,8 +98,9 @@ to allow assets beyond the seed.
 - `organizations` (array of strings): companies discovered assets must be
   attributable to.
 - `ports` (array of ints): ports active enumeration may probe on in-scope
-  addresses. Leave out to probe every port the probes know; list ports only
-  to narrow that (ranges such as `8000-8010` also work).
+  addresses. Leave out to probe every port the probes know, and those Shodan
+  reports open on an address when it has a key; list ports only to narrow that
+  (ranges such as `8000-8010` also work).
 - `blacklist` (array of strings): names that will never be investigated, with
   everything below them.
 
@@ -304,6 +305,17 @@ the Asset Database's encrypted store. See
   one of those ports may print whatever arrives, so they are sent nothing by
   default. A probe that only listens for a greeting still reaches them. Set
   `true` only where nothing on those ports prints.
+- `probe_rate` (number above `0`, no limit by default): the most active
+  requests and connections a second that the enumeration sends to its targets,
+  all hosts together. DNS queries through the resolvers and requests to data
+  sources don't count. Each engine of a shared enumeration keeps to it on its
+  own.
+- `probe_headers` (names and values, none by default): HTTP headers that every
+  active request to a host in scope carries, such as the one a bug bounty
+  program asks its testers to send. Data sources and hosts out of scope don't
+  get them. A header that HTTP doesn't allow stops the run before it starts.
+  While `probe_rate` or `probe_headers` is set, sites aren't handed to the
+  CROWler, whose browser would keep to neither.
 - `sweep_probes` (`likely`, `named` or `all`, default `likely`): in active
   mode, how Amass probes the neighboring addresses it stores around each host
   it locates in address space the scope holds. It applies only to such an

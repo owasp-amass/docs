@@ -14,8 +14,8 @@ amass enum -d example.com
 | :--- | :--- |
 | `-d <domain>` | Root domain names, comma-separated and repeatable |
 | `-df <file>` | A file of root domain names |
-| `-addr <ips>` | IP addresses and ranges (`192.168.1.1-254`) |
-| `-cidr <cidrs>` | CIDR ranges, comma-separated and repeatable |
+| `-addr <ips>` / `-addrf <file>` | IP addresses and ranges (`192.168.1.1-254`) |
+| `-cidr <cidrs>` / `-cidrf <file>` | CIDR ranges, comma-separated and repeatable |
 | `-asn <asns>` | Autonomous system numbers, comma-separated and repeatable |
 | `-bl <names>` / `-blf <file>` | Subdomains to exclude from investigation |
 
@@ -49,6 +49,15 @@ allows. A TLS service is recorded with its certificate even when its
 greeting isn't recognized. No credential and no command that changes
 anything is sent, and nothing is sent to the printer ports (see
 `probe_printer_ports` in [Configuration](../configuration/index.md)).
+
+A bug bounty program may ask its testers to identify themselves and to keep to
+a rate. `-header` adds an HTTP header to every request to a host in scope, and
+`-rate` limits the requests and connections of the whole run, all hosts
+together:
+
+```bash
+amass enum -active -d example.com -header "X-Bug-Bounty: your-name" -rate 5
+```
 
 To keep Amass from looking like a port scan to a firewall — and to avoid
 being auto-blocked, which would collect nothing — active collection spaces
@@ -172,6 +181,8 @@ a limited pace.
 | Flag | Meaning |
 | :--- | :--- |
 | `-p <ports>` | Ports and ranges (`8000-8100`) to probe (default: FTP, SSH, mail, web, mgmt) |
+| `-header "<name>: <value>"` | HTTP header that active requests to the target carry (repeatable) |
+| `-rate <number>` | Most active requests and connections a second to the target (default: no limit) |
 | `-r <ips>` / `-rf <file>` | DNS resolvers to send this enumeration's queries to |
 | `-tr <ips>` | Trusted DNS resolvers: the first one tests for DNS wildcards, and they take the queries when no `-r` resolvers are given |
 | `-iface <name>` | Network interface on the engine's host (a name such as `eth0`, or one of its IP addresses) to send this enumeration's traffic through |
