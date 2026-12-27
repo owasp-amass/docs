@@ -31,7 +31,7 @@ The graph explorer draws the data in 2D or 3D. Click an asset to see its
 details, the organization behind it and the sources that reported it, and
 double-click to follow it further.
 
-![The graph explorer in 3D: owasp.org in the middle, its host names around it, and the networks that host them, colored by provider](assets/explorer.jpg)
+![The graph explorer in 3D: owasp.org, its host names and the networks that host them, colored by provider](assets/explorer.jpg)
 
 ## Finds much more
 

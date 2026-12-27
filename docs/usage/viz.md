@@ -16,7 +16,7 @@ amass viz "+1 555 0100"               # any text a stored asset holds
 The link is printed on its own line, so a script can read it, and works for
 eight hours.
 
-![The graph explorer in 3D: owasp.org in the middle, its host names around it, and the networks that host them, colored by provider](../assets/explorer.jpg)
+![The graph explorer in 3D: owasp.org, its host names and the networks that host them, colored by provider](../assets/explorer.jpg)
 
 Where the names of owasp.org are hosted, in 3D and colored by hosting party.
 
