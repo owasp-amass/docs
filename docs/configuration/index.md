@@ -186,8 +186,10 @@ the Asset Database's encrypted store. See
   small query that answers quickly, so documents are fetched while the full list
   is still being read. An archive that doesn't answer is asked once in a run,
   and again in the next run. A domain still waiting when the hold runs out is
-  left for the next run, and the log says so. `0` waits for none: background
-  collection runs only while the run has other work. Longer holds, such as
+  left for the next run, and the log says so. The same goes for a data source
+  that refuses requests for a while: what it was still to be asked is left for
+  the next run. `0` waits for none: background collection runs only while the
+  run has other work. Longer holds, such as
   `2h`, suit runs that can wait for the archives. At most `24h`.
 - `evidence_age` (object): how the age of stored evidence is weighed. A record
   that Amass has not seen again, although it has seen the asset the record
