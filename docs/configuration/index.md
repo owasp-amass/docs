@@ -138,6 +138,11 @@ the Asset Database's encrypted store. See
 - `database` (string): Database connection string (e.g.,
   `bolt://neo4j:amass4OWASP@neo4j:7687/neo4j` or
   `postgres://amass:amass4OWASP@assetdb:5432/assetdb`).
+  A PostgreSQL connection asks for TLS and goes on without it when the server
+  has none. For a database on another host, add
+  `?sslmode=verify-full&sslrootcert=/path/ca.pem`, which refuses a server
+  that can't be verified. Write characters such as `@`, `/`, `?` and `#` in a
+  password percent-encoded (`%40`, `%2F`, `%3F`, `%23`).
 - `bruteforce` (object):
   - `enabled` (bool): Try each word of a list in front of the domains and the
     subdomains found. See [brute forcing](../usage/enum.md#names-and-brute-forcing).

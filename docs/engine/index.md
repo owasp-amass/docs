@@ -645,6 +645,14 @@ the last place.
 
 ---
 
+When the database is on another host, have the engines verify it and
+encrypt the connection: add `?sslmode=verify-full&sslrootcert=/path/ca.pem`
+to the `database` setting (see [configuration](../configuration/index.md)).
+
+To look into a slow engine, start it with `-pprof`. It then serves Go's
+profiler on `127.0.0.1:6060`, to that host only. The profiler is off
+otherwise.
+
 ## :material-puzzle-outline: Plugins and handlers
 
 A **plugin** is a collector, such as DNS, crt.sh or the web archives. When the
