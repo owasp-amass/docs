@@ -84,6 +84,32 @@ Beside the graph, the database records each
 enumeration or another tool was asked to collect, and
 whether it finished. Any tool can record its runs there.
 
+## :material-shield-check-outline: What the database refuses
+
+Nearly everything in the database was written by someone else: a page, a
+registration, a banner. So every asset, property and relation is checked as
+it is stored, whichever tool stores it.
+
+An asset's own fields say what it is, and are held to strict rules. An asset
+that breaks one is not stored:
+
+- Text must be valid UTF-8, with no NUL, no control character other than a
+  tab or a line's end, and no character that turns the direction of the text
+  around it. A field holds at most 8 KB.
+- A host name is stored as DNS has it: lower case, no dot at the end, labels
+  of letters, digits, hyphens and underscores. Amass stores a name in another
+  script in its ASCII form (`xn--`).
+- A URL has a scheme that names a place on a network, such as `http`,
+  `https` or `ftp`. A `javascript:`, `data:` or `file:` URL is refused.
+- An email address is one mailbox at one host.
+
+What was only observed (a property, a service's output and attributes, a
+registration's raw text) is evidence, and is kept as found. Only NUL
+characters and invalid UTF-8 are taken out, and a value is cut at 256 KB.
+
+Amass counts each refusal by the plugin that tried to store the value, and
+its log names the first of each kind, without the value.
+
 ## :material-page-next: Next Steps
 
 - [PostgreSQL Setup](postgres.md) — production
