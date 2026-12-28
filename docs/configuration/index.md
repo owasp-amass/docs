@@ -481,7 +481,16 @@ whenever its engine URL carries none.
 - `AMASS_ENGINE_PORT`: Port for the Engine API (default: `4000`)
 - `AMASS_ENGINE_PATH`: Path for the Engine API (default: `graphql`)
 - `AMASS_ENGINE_SCHEME`: Scheme for the Engine API (`http` or `https`, default:
-  `http`)
+  `http`, or `https` where the engine has a certificate)
+- `AMASS_ENGINE_TLS_CERT` and `AMASS_ENGINE_TLS_KEY`: PEM files of the
+  certificate and private key the engine serves HTTPS with. Set both, on the
+  engine.
+- `AMASS_ENGINE_TLS_CA`: PEM file of a certificate authority, or of the
+  engine's own certificate, that a client trusts for the Engine API besides
+  the system's authorities
+- `AMASS_ENGINE_ALLOW_HTTP`: `true` lets the Engine API's password cross
+  between hosts over plain HTTP, for a private network. Without it the engine
+  and its clients refuse.
 
 **Database Environment Variables:**
 

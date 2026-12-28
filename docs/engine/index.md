@@ -75,18 +75,48 @@ engine's address, so the engine is careful about whom it answers:
   `AMASS_ENGINE_PASSWORD` for the engine, and it answers only requests that
   carry that user name and password, wherever they come from, including its
   own host. Give a client the same two variables, or put them in its engine
-  URL: `http://user:password@host:4000`.
+  URL: `https://user:password@host:4000`.
 
 Either way, the engine refuses requests that a web page in a browser sends
 it, so a page you happen to visit can't drive an engine on your machine. The
 health check is the one thing every client may ask, which is how a client
 waits for the engine to come up.
 
-The credentials travel with each request, and the API speaks plain HTTP. Use
-them across a network you trust, such as the private network between
-containers, and put the API behind a TLS proxy or a tunnel before sending
-them anywhere else. When the engine starts, its log says which of the two
-ways it is answering.
+The credentials travel with each request, so between hosts they need an
+encrypted connection:
+
+- **Give the engine a certificate and it speaks HTTPS.** Set
+  `AMASS_ENGINE_TLS_CERT` and `AMASS_ENGINE_TLS_KEY` to the PEM files of its
+  certificate and private key. It then answers over TLS 1.3 only, and no
+  longer over plain HTTP. Clients use an `https://` engine URL with the name
+  the certificate was issued for. For a certificate your system doesn't
+  already trust, such as a self-signed one, set `AMASS_ENGINE_TLS_CA` on each
+  client to the PEM file of its authority or of the certificate itself.
+- **Without a certificate, the password stays on the engine's host.** The
+  engine refuses a client on another host, and a client that has the
+  password refuses to send it to a plain `http://` URL of another host. Both
+  say which settings to change.
+- **On a private network you can allow plain HTTP.** Set
+  `AMASS_ENGINE_ALLOW_HTTP=true` on the engine and on its clients where
+  nobody else can read the traffic between them: a container network, a
+  tunnel. The [Docker Compose stack](../docker/index.md) sets it for its own
+  network.
+
+When the engine starts, its log says how it is answering.
+
+```bash
+export AMASS_ENGINE_USER=amass
+export AMASS_ENGINE_PASSWORD='a long random password'
+export AMASS_ENGINE_TLS_CERT=/etc/amass/engine.pem
+export AMASS_ENGINE_TLS_KEY=/etc/amass/engine.key
+amass engine
+```
+
+```bash
+export AMASS_ENGINE_USER=amass
+export AMASS_ENGINE_PASSWORD='a long random password'
+amass enum -d example.com -engine https://engine.example.com:4000
+```
 
 ---
 

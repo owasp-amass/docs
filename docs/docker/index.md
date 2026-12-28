@@ -80,7 +80,11 @@ completion only when its execution policy allows scripts:
 
 Nothing accepts connections from other computers. The engine's API is not
 published at all: it answers the other containers only with
-`AMASS_ENGINE_PASSWORD`, which `up` makes in `.env`.
+`AMASS_ENGINE_PASSWORD`, which `up` makes in `.env`. The containers talk to it
+over plain HTTP on the stack's private network, which the stack allows with
+`AMASS_ENGINE_ALLOW_HTTP`. If you publish the engine's port, give the engine a
+certificate first and set that to `false`: see
+[Who the engine answers](../engine/index.md#who-the-engine-answers).
 
 ## :material-cog: Settings
 

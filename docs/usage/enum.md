@@ -204,7 +204,7 @@ engine's own interface setting.
 
 | Flag | Meaning |
 | :--- | :--- |
-| `-engine <url>` | Collection engine URL (default `http://127.0.0.1:4000`). An engine on another host [asks for credentials](../engine/index.md#who-the-engine-answers): put them in the URL (`http://user:password@host:4000`) or set `AMASS_ENGINE_USER` and `AMASS_ENGINE_PASSWORD` |
+| `-engine <url>` | Collection engine URL (default `http://127.0.0.1:4000`). An engine on another host [asks for credentials and HTTPS](../engine/index.md#who-the-engine-answers): put them in the URL (`https://user:password@host:4000`) or set `AMASS_ENGINE_USER` and `AMASS_ENGINE_PASSWORD` |
 | `-no-join` | Start a separate enumeration even when another engine on the same database is already enumerating this scope; without it, this enumeration [joins that one](../engine/index.md#several-engines-on-one-database) and says so |
 | `-list` | List the enumerations running on the engine (`-engine`, or the configuration's `engine` option): each session, the registered domains in its scope and its progress |
 | `-plan` | Show what the enumeration would do, and start nothing |
