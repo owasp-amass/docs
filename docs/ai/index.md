@@ -258,10 +258,8 @@ rule. When it records the organization as an asset's owner, the assets that
 come with it are proposed for scope on the evidence the ownership rests on,
 with who is speaking for each piece. They enter scope when an authority or
 both sides say so, or two parties together, and at the confidence the
-expansion policy asks for. An ownership that rests on one side's word alone
-is still recorded, and what it brings stays out of scope, whatever a trained
-ownership model makes of it. A domain, netblock or autonomous system left out
-that way waits under "Scope expansions" like any other: approve it and the
+expansion policy asks for. A domain, netblock or autonomous system left out
+waits under "Scope expansions" like any other: approve it and the
 enumeration admits it at its next attribution pass, reject it and no
 enumeration widens its scope to it. One that was admitted is listed by
 `amass review applied` and can be retracted. Each such entry names the
@@ -274,8 +272,15 @@ pass; reject it and they stay out. When all of them come into scope another
 way, for example inside a netblock that was added since, the entry is closed
 for you.
 
-An ownership is proposed, and with attribution `auto` recorded, on two strong
-pieces of evidence, or on a strong one and another. Evidence read from one
+An ownership is proposed on two strong pieces of evidence, or on a strong one
+and another. With attribution `auto` it is also recorded, unless the evidence
+is one party's word alone. A registration that repeats the organization's
+phone and address is its registrant's word, and a domain that publishes the
+organization's verification token or mail signing key copies what anyone can
+read. However much of it there is, such an ownership waits for your review,
+whatever a trained ownership model makes of it. It is recorded when a second
+party says something too, such as a certificate authority that lists the
+domain on the organization's certificate. Evidence read from one
 record is one piece. A certificate with the key of one of the organization's
 certificates has the same key identifier and the same public key: one shared
 key, not two findings, so by itself it waits for your review. The same holds

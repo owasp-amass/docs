@@ -28,9 +28,13 @@ confirming each other.
   DNS names and that points back at the same address.
 - Any other strong evidence needs a second party to say something too, strong
   or not. A domain whose registration names the organization is added when the
-  organization's reverse DNS names one of its hosts, or when a public source
-  names it as the organization's website. A domain delegated to the
+  organization's reverse DNS names one of its hosts. A domain delegated to the
   organization's own name servers is added the same way.
+- A public source is no second party to the domain itself. Whoever writes a
+  domain's records can edit a knowledge base or open a profile on a platform,
+  so a registration with a public source's word waits for you. A public
+  source does second the organization: a website a knowledge base names is
+  added when the organization's own homepage links to it.
 - One party's word waits for you, however much of it there is. A registrant
   types the registration, a zone's owner writes its records, and anyone can
   edit a public knowledge base, so a domain that only its own records tie to
@@ -239,6 +243,19 @@ A name that nobody can register is never treated as a domain of the
 organization, wherever Amass found it: the names of an internal network, such
 as `printer.example.local` or a host name with no public ending, appear in
 reverse DNS and in certificates like any other name, and are left out.
+
+### Registrations outside the scope
+
+A registration is written by whoever registered the asset, who can put any
+organization and any address in it. The registration of a domain, a network or
+an autonomous system in scope is the scope's word about itself: the
+organization and the street address it names join the scope. A registration
+outside the scope that names your organization is its writer's word. The
+domain or network it registers is weighed like any other candidate, and
+nothing else it names joins the scope until that domain or network does. The
+same holds at a street address the enumeration added: only a registration in
+scope ties an organization to it. A street address you gave as the target is
+your word, so every organization registered there joins the scope.
 
 ### Privacy services
 

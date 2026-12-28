@@ -87,7 +87,7 @@ evidence is found (`Asserted by`), with the reason:
 | `candidate` | The asset being judged, in its own records: its DNS, its pages, its registration |
 | `subject` | The organization, in its own records and assets |
 | `authority` | A third party that checks before it records, such as a certificate authority or an address registry |
-| `public` | A third party that anyone can write to, such as a public knowledge base |
+| `public` | A third party that anyone can write to, such as a public knowledge base or a profile on a platform; it seconds the organization, never the candidate |
 | `mutual` | Both sides, each confirming the other |
 
 An asset can say anything about itself, so the same evidence is worth more
