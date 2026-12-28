@@ -1,0 +1,21 @@
+# Proposals of newer releases of what the documentation site is built with.
+# Every proposal is made against develop, where the work is done, once a
+# week. GitHub reads this file from the default branch.
+version: 2
+updates:
+  # The Python packages of the site build (requirements.txt): the MkDocs
+  # Build workflow says whether the site still builds with a proposal.
+  - package-ecosystem: pip
+    directory: /
+    target-branch: develop
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+  # The actions the workflows use, each named by its commit with the release
+  # beside it: a proposal changes both.
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: develop
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 2
