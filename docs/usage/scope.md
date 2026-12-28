@@ -285,6 +285,17 @@ organization's side or from an independent party clears it.
 
 ## Networks and autonomous systems
 
+A registry records who holds a network or an autonomous system, and a
+registration that names your organization can add it to the scope. Companies
+share names, though, and Amass keeps one organization for each name, so a
+namesake's registration names your organization too. During an enumeration, a
+registration counts as yours only when it shares more than the name with a
+registration in scope: the same registry contact, a street address, a phone
+number, or mail at one of your domains. One that shares only the name is
+listed for your review, and the prefixes its autonomous system announces
+aren't counted. When you name the organization itself as the target, the name
+is your word, and every registration of that name counts.
+
 Amass also reads the routing security records of the netblocks in scope, with
 no API key: the routing registry (IRR) route objects that name each netblock's
 maintainer, and the RPKI authorizations (ROAs) that say which autonomous

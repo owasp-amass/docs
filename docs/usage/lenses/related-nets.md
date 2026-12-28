@@ -32,7 +32,10 @@ Related infrastructure for Acme Corporation [acme]
 ## Reading it
 
 - **A registration is the strongest tie.** The registry records who holds the
-  address space.
+  address space. During an enumeration, a registration that shares only the
+  organization's name with it ("registered to an organization named ..., with
+  nothing else in common") is a namesake's until you say otherwise, and waits
+  for your review. The lens run by hand counts every registration of the name.
 - An announcement is weaker: a large network also announces its customers' blocks.
 - A network on a list of hijacked address space is only ever proposed for your
   review, whatever else ties it.
