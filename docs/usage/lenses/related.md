@@ -41,6 +41,10 @@ Related domains for Acme Corporation [acme]
 - **Who says it matters more than how much is said.** A certificate authority
   checked `acme.com`. Anyone can type an organization's name into a registration,
   which is all that ties `acme.net`.
+- **A certificate counts only when an authority issued it.** Anyone can make
+  a certificate that names any organization and any domains. One that a
+  server presented is checked against the public certificate authorities,
+  and ties a domain to the organization only when that check passed.
 - `amass review signals domains` explains each signal, and when it misleads.
 - To collect a domain you agree with, name it in the next `amass enum`.
 
