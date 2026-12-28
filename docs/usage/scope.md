@@ -10,7 +10,10 @@ You stay in control:
 - The [expansion policy](../configuration/guiding.md) sets how far a run may
   grow. The `policy-strict.yaml` example keeps it to exactly what you named.
 - Whatever Amass is less sure of waits in [review](review.md).
-- Active probes run only on what is in scope.
+- Active probes run only on what is in scope, with one exception: to tell a
+  look-alike domain from one of yours, an active run reads the look-alike's
+  home page and icon from the look-alike itself. A passive run reads a web
+  archive's copy instead.
 
 ## When a domain is added without you
 
