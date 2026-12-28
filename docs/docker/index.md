@@ -122,9 +122,10 @@ git pull
 `up` builds the versions the update names and brings the database up to date.
 
 !!! warning "Back up first"
-    With the stack stopped, copy `.env`, `config/`, `assetdb/` and `data/`. Keep
-    `data/state/.secrets-key` with the database: the keys stored in it cannot be
-    read without it.
+    With the stack stopped, copy `.env`, `config/`, `assetdb/` and `data/`. The
+    database needs `data/state/.secrets-key`: the keys stored in it cannot be
+    read without it. Store the copy of that file apart from the copy of the
+    database, since the two together open every stored key.
 
 ## :material-source-branch: Test a change to Amass
 

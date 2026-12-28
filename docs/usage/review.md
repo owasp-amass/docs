@@ -292,7 +292,10 @@ on their own only during an enumeration explicitly run with
 identifier (an LEI, a jurisdiction and registration number, or a network handle)
 or a shared domain contact record together with the same name. A contact record
 with only an address beside it often joins a parent and its subsidiary, so that
-merge waits for a person. People's decisions are the only training labels the
+merge waits for a person. So does a merge whose registry identifier one of the
+two has only from its own web page: a page can name any identifier, so it's a
+lead to the registry and not the registry's word. People's decisions are the
+only training labels the
 ownership model learns from.
 
 Two records that share only a website and an address wait for a person too. One

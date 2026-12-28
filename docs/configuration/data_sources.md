@@ -213,7 +213,12 @@ you choose it:
 - Keep API keys out of configuration files and chat: use `amass secrets set`,
   the AI assistant's one-time key links, or the environment.
 - Back up the secrets key with the database; stored credentials can't be read
-  without it.
+  without it. Keep the two copies apart, though: whoever holds both can read
+  every stored credential, and the database alone gives them nothing.
+- When the database is on another host or is shared, keep the key off that
+  host. Point `AMASS_SECRETS_KEY_FILE` at a file only the engine's own
+  account can read, or pass the key in `AMASS_SECRETS_KEY` from a secret
+  manager.
 - `amass secrets list` shows which sources and fields are stored, never the
   values.
 
