@@ -71,6 +71,10 @@ Remove it with `docker rm -f` and its name.
 - Enumerations running together share the DNS resolvers and each data source's
   rate limit. The engine logs how:
   `docker compose logs engine | grep "shared network use"`.
+- In that line, `dns_no_answer` counts the DNS questions no resolver answered
+  within a second, and `dns_failed` the ones a resolver answered with an
+  error. Many of the first kind mean the resolvers are slow or out of reach:
+  name faster or nearer ones in the configuration's `resolvers`.
 - `-read-stats` shows where a lens spends its time:
   `docker compose run --rm lens services -d example.com -read-stats`.
 - `AMASS_DB_STATS=1` in `.env` logs each session's database calls when it ends.
