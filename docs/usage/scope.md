@@ -38,6 +38,12 @@ confirming each other.
   so a registration with a public source's word waits for you. A public
   source does second the organization: a website a knowledge base names is
   added when the organization's own homepage links to it.
+- A profile proved to be the organization's speaks for the organization. A
+  profile counts as proved when its handle is a domain the platform verified,
+  or when one of the organization's own pages links to it. The websites such
+  a profile lists are then the organization's word, so one that the domain's
+  own registration also ties to the organization is added. A profile that is
+  not proved is kept as a lead, and none of its links are read.
 - One party's word waits for you, however much of it there is. A registrant
   types the registration, a zone's owner writes its records, and anyone can
   edit a public knowledge base, so a domain that only its own records tie to
