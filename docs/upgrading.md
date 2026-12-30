@@ -75,6 +75,14 @@ is given on standard input.
 The separate programs `oam_subs`, `oam_track`, `oam_viz` and `oam_i2y` are gone;
 use the commands above.
 
+## 5. If your engine runs on another machine
+
+The v5 engine answered anyone who could reach it. The v6 engine answers only
+programs on its own host until you give it a user name and password. Those go to
+another host only over HTTPS, unless you allow plain HTTP on a private network.
+[Who the engine answers](engine/index.md#who-the-engine-answers) shows the
+settings for the engine and for its clients. Docker Compose sets them for you.
+
 ## With Docker Compose
 
 While v5 is still running, copy the database out of it. Then keep your settings
