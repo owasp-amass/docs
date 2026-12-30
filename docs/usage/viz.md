@@ -55,6 +55,10 @@ you press **Confirm and start**, and an active enumeration also asks you to
 say that you're authorized to test the target. To enumerate a target again on
 a schedule, tick **Repeat it**.
 
+Enumerations started elsewhere, such as with `amass enum`, are listed too when
+they use the same database. You can watch one, but it's stopped where it was
+started.
+
 While an enumeration runs, its page lists its scope and why each domain,
 network and autonomous system is in it. **Undo** takes back one that Amass
 added.
