@@ -105,13 +105,6 @@ CGO_ENABLED=0 go install github.com/owasp-amass/amass/v6/cmd/amass@latest
 
 The program lands in `$GOPATH/bin`, usually `~/go/bin`.
 
-### Homebrew
-
-```bash
-brew tap owasp-amass/homebrew-amass
-brew install amass
-```
-
 ### Docker image
 
 The volume keeps what Amass collects outside the container:
