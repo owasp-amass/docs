@@ -95,6 +95,9 @@ organizations. These units:
   under its parent, and undoing the approval removes it again. A unit's record
   belongs to its parent, so offices of one name at two organizations
   ("Counseling") stay separate and are never proposed as one;
+- are proposed as units of the part whose site they're on, when the site's
+  title names one, such as a library, and you can
+  [choose another](../usage/review.md#which-organization-a-unit-is-part-of);
 - are never leads for the enumeration.
 
 A unit is implied by where a document is published, so a budget or directory

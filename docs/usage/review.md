@@ -26,6 +26,7 @@ amass review retract dup-1a2b -reviewer jeff # undo it
 | `amass review approve <id> -reviewer <name>` | Apply a proposal |
 | `amass review approve <id> -as <kind> -reviewer <name>` | Say whether a name is a `person` or an `organization` |
 | `amass review approve <id> -as <answer> -reviewer <name>` | Say how two organizations relate: see [below](#how-two-organizations-relate) |
+| `amass review approve <id> -under <organization> -reviewer <name>` | Say which organization a unit is a part of: see [below](#which-organization-a-unit-is-part-of) |
 | `amass review reject <id> -reviewer <name>` | Decline a proposal |
 | `amass review retract <id> -reviewer <name>` | Undo an applied one, or take back an automatic rejection |
 | `amass review signals` | Why each ownership signal counts |
@@ -129,6 +130,39 @@ named in what the command prints. Retract that one to take the answer back.
 
 To relate two organizations Amass never asked about, open one in the graph
 and choose **Relate to another organization**.
+
+### Which organization a unit is part of
+
+An organization's documents name its units: a department, an office, a team on
+an org chart. Many belong to a part of the organization and not directly to
+it, as the units of a university's library do. The title of the site a
+document is on often says which part that is. A chart on a site titled
+"Example Libraries - Example University" gives units of Example Libraries, so
+that is what they're proposed as parts of. When no source has recorded Example
+Libraries yet, approving the first unit records it too, as a part of Example
+University.
+
+You can always choose another organization. The Review page and the graph list
+the organization and every part of it, with the proposed one chosen, and also
+take any other stored organization or the name of a part that isn't recorded
+yet. On the command line, use `-under` with a name or an ID:
+
+```bash
+amass review approve doc_relation-1a2b -reviewer jeff       # as proposed
+amass review approve doc_relation-1a2b -under "Office of Research" -reviewer jeff
+amass review approve doc_relation-1a2b -under "new:Office of Maps" -reviewer jeff
+amass review approve doc_relation-1a2b -under "Example University" -reviewer jeff
+```
+
+`new:` records the part first. Units named on one site share one card on the
+Review page, so one choice places them all. The part you choose is also what
+later units from that site are proposed under.
+
+A unit recorded in the wrong place can be moved. Approve its proposal again
+with `-under`, or open the unit in the graph, choose **Relate to another
+organization**, pick a part of the same organization and answer that the unit
+is a part of it. The unit keeps everything linked to it. Taking a unit back
+also removes the part recorded for it, once nothing else is in that part.
 
 ### How your decisions judge the signals
 

@@ -78,6 +78,12 @@ organization** connects it to any stored one.
 On the Review page, assets that raise the same question on the same evidence
 share one card. Decide them all at once, or open **One by one**.
 
+When a document names a unit, such as a team on an org chart, approving it
+asks which organization it's a part of. The page lists the organization and
+its parts, with the likeliest chosen: see [Review][unit].
+
+[unit]: review.md#which-organization-a-unit-is-part-of
+
 A decision can carry your name: type it once when you confirm, and your
 browser remembers it. It's recorded with the decision and with any
 enumeration you start, so a team can see who decided what. It's what you say
