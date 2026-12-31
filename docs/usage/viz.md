@@ -171,6 +171,19 @@ focus stays where it is. An asset that isn't drawn yet is brought in. To move
 the focus, use **Make focus** in the details, the search, or the trail of
 earlier ones.
 
+## Where names are hosted
+
+**Hosting**, in an asset's details, draws where its names lead: their
+aliases, their addresses, the networks holding those, the autonomous systems
+announcing the networks and the organizations holding them.
+
+An organization with thousands of names doesn't fit in one drawing. It then
+draws up to 25 names in each network, so every network, autonomous system and
+hosting party is there and every address is tied to its network. A network's
+other addresses are one group beside it, which you open a page at a time. The
+key says how many of the names are drawn, and counts all the names of each
+party, drawn or not.
+
 ## How the views draw relations
 
 A line between two stored assets is a stored relation: it carries the Open
@@ -185,6 +198,9 @@ view, search or chart brought the assets in, in 2D and 3D alike. When two
 assets have several, the lines bow apart so you can click each one. A very
 dense drawing holds up to ten relations for each asset of the drawing limit,
 and says so at the top when some are left out.
+
+The drawing limit is 2,000 assets. When there are more, the ones you looked at
+longest ago leave to make room. Set it from 100 to 5,000 in **View**.
 
 A line that stands for several stored relations, or for none, belongs to the
 view. It's dashed, and its details name the stored relations it stands for:
