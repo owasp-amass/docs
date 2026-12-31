@@ -157,6 +157,14 @@ With more than one saved file, **New enumeration** lets you choose the one to
 use, and a watch keeps using it. The database and the engine are always those
 of the server's `config.yaml`, and the target is the one you name.
 
+## The focus and the selection
+
+The drawing grows out from one asset, the **focus**. Clicking an asset, a
+relation or a link in the panels selects it: its details are shown, and the
+focus stays where it is. An asset that isn't drawn yet is brought in. To move
+the focus, use **Make focus** in the details, the search, or the trail of
+earlier ones.
+
 ## How the views draw relations
 
 A line between two stored assets is a stored relation: it carries the Open

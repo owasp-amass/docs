@@ -19,7 +19,10 @@ entity, or object within or across systems.
     `aws_access_key_id` or `aws_account_id` Identifier names an AWS access key
     or account found in collected content, and an `exposed_secret` Identifier
     a credential found exposed, written as `<kind>:<SHA-256 of its value>`: the
-    value itself is never stored in an Identifier.
+    value itself is never stored in an Identifier. An `org_name` or
+    `legal_name` Identifier is a name of an organization. Its `unique_id` is in
+    small letters, so a name written in another case is the same Identifier,
+    and its `id` keeps the name as it was written.
   - `created_date` *(optional)*: When the identifier was created.
   - `updated_date` *(optional)*: The most recent update timestamp.
   - `expiration_date` *(optional)*: When the identifier is expected to expire or
