@@ -26,7 +26,9 @@ Where the names of owasp.org are hosted, in 3D and colored by hosting party.
 ## The pages
 
 The menu on the left leads to each page. On the Graph page it's a strip of
-icons.
+icons. The graph stays as you left it while you're on another page: what is
+drawn, where it is, and the **View** options. A link to an asset makes it the
+focus, and leaves those options alone.
 
 | Page | What it does |
 | :--- | :--- |
