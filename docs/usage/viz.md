@@ -16,6 +16,9 @@ amass viz "+1 555 0100"               # any text a stored asset holds
 The link is printed on its own line, so a script can read it, and works for
 eight hours.
 
+With Docker Compose, `scripts/up --llm` starts all it needs. Otherwise, see
+[Without Docker](#without-docker).
+
 ![The graph explorer in 3D: owasp.org, its host names and the networks that host them, colored by provider](../assets/explorer.jpg)
 
 Where the names of owasp.org are hosted, in 3D and colored by hosting party.
@@ -220,17 +223,55 @@ their own too: they describe a finding, not a stored relation.
 
 ## Where the link comes from
 
-The Amass MCP HTTP server (`amass-mcp-http`) serves the explorer, so
-`amass viz` asks it for the link. The server must be running, with
-`AMASS_MCP_PUBLIC_URL` set to the address your browser reaches it at.
+The Amass MCP HTTP server (`amass-mcp-http`) serves the web interface, so
+`amass viz` asks it for the link. The server must be running.
+
+### Without Docker
+
+Install the server beside `amass`, once:
+
+```bash
+CGO_ENABLED=0 go install github.com/owasp-amass/amass/v6/cmd/amass-mcp-http@latest
+```
+
+Start it, and leave it running:
+
+```bash
+amass-mcp-http
+```
+
+Then ask for the link in another terminal:
+
+```bash
+amass viz -operator
+```
+
+It needs no settings. The server reads the same `config.yaml` and database as
+the `amass` command, and listens only on your own computer. The first time it
+starts, it makes the two tokens it asks for and keeps them in the
+[Amass directory](../configuration/index.md#configuration-loading-order),
+where `amass viz` finds them. Press ++ctrl+c++ to stop it.
+
+To start enumerations from the web interface, run `amass engine` in a terminal
+too. Without it, you can still read everything and review proposals.
+
+| To | Do this |
+| :--- | :--- |
+| Use another configuration | `amass-mcp-http -config <file>` |
+| Use another port | `amass-mcp-http -listen 127.0.0.1:9000`, then `amass viz -server http://127.0.0.1:9000` |
+| Add data source keys on the web page | Set `AMASS_SECRETS_KEY_FILE` for the server and for the engine: see [data sources](../configuration/data_sources.md#where-credentials-come-from) |
+| Serve it to other computers | Set `AMASS_MCP_PUBLIC_URL` to the address browsers use, `-listen` to one they can reach, and put HTTPS in front of it |
+
+### Where the command looks
 
 The command finds the server at `-server`, else at `AMASS_MCP_URL`, else at
-`http://127.0.0.1:18090/mcp`, where the Compose stack publishes it. It
-authenticates with the server's token from `AMASS_MCP_TOKEN`. With `-operator`
-it uses `AMASS_MCP_OPERATOR_TOKEN` instead, and the web interface can then start
-enumerations and decide the proposals awaiting review. Tokens are read only from
-the environment, never from a flag: from the variable, or from the file that
-`AMASS_MCP_TOKEN_FILE` (or `AMASS_MCP_OPERATOR_TOKEN_FILE`) names.
+`http://127.0.0.1:18090/mcp`. It authenticates with the server's token from
+`AMASS_MCP_TOKEN`. With `-operator` it uses `AMASS_MCP_OPERATOR_TOKEN` instead,
+and the web interface can then start enumerations and decide the proposals
+awaiting review. Tokens are never taken from a flag. They come from the
+variable, or the file that `AMASS_MCP_TOKEN_FILE` (or
+`AMASS_MCP_OPERATOR_TOKEN_FILE`) names, or the file a server on this computer
+keeps in the Amass directory.
 
 With Compose, the `viz` service has all of this set, and reads the tokens
 from the files `scripts/up` keeps. Start the MCP server first with

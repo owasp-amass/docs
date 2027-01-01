@@ -584,8 +584,17 @@ via YAML files, environment variables, and programmatic overrides.
    it is loaded first.
 2. **Environment variable**: If the `AMASS_CONFIG` environment variable is set,
    its path is used.
-3. **Default locations**: Amass looks for `config.yaml` in the output directory
-   (usually `~/.config/amass/`) or `/etc/amass/config.yaml` on Linux.
+3. **Default locations**: Amass looks for `config.yaml` in the Amass directory,
+   then for `/etc/amass/config.yaml`, which Windows doesn't have.
+
+The Amass directory also holds the local database and the logs, unless `-dir`
+names another:
+
+| System | Amass directory |
+| :--- | :--- |
+| Linux | `~/.config/amass` |
+| macOS | `~/Library/Application Support/amass` |
+| Windows | `%AppData%\amass` |
 
 ### Programmatic Configuration
 

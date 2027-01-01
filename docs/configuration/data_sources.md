@@ -48,9 +48,9 @@ Manage the database's credentials with `amass secrets`:
 
 ```bash
 # make a key once, and give it to every engine and tool
-amass secrets new-key > ~/.config/amass/secrets.key
-chmod 600 ~/.config/amass/secrets.key
-export AMASS_SECRETS_KEY_FILE=~/.config/amass/secrets.key
+amass secrets new-key > ~/amass-secrets.key
+chmod 600 ~/amass-secrets.key
+export AMASS_SECRETS_KEY_FILE=~/amass-secrets.key
 
 # store a key; the value is read from standard input, never a flag
 read -rs KEY && printf '%s' "$KEY" | amass secrets set Shodan apikey

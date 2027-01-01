@@ -39,9 +39,9 @@ reads them from the [environment](configuration/data_sources.md#where-credential
 Make a key to encrypt them with, once:
 
 ```bash
-amass secrets new-key > ~/.config/amass/secrets.key
-chmod 600 ~/.config/amass/secrets.key
-export AMASS_SECRETS_KEY_FILE=~/.config/amass/secrets.key
+amass secrets new-key > ~/amass-secrets.key
+chmod 600 ~/amass-secrets.key
+export AMASS_SECRETS_KEY_FILE=~/amass-secrets.key
 ```
 
 Then store each one. It is read without being shown:

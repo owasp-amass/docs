@@ -85,6 +85,9 @@ text.
     See [Enumeration](../usage/enum.md) for scoping with netblocks (`-cidr`) and
     autonomous systems (`-asn`).
 
+- **See it in your browser.** The web interface draws the graph and lists what
+  stands out. It takes [two commands](../usage/viz.md#without-docker).
+
 - **A persistent database.** Point Amass at PostgreSQL (or Neo4j) so results
   accumulate across runs — see the [Asset Database](../asset_db/index.md) and
   [Configuration](../configuration/index.md) pages. Use the same `-config` for
