@@ -134,7 +134,7 @@ Data source credentials are never options: they come from the environment and
 the Asset Database's encrypted store. See
 [Data Sources Configuration](data_sources.md).
 
-- `engine` (string): URL for the Amass engine API (e.g., `http://127.0.0.1:4000/graphql`).
+- `engine` (string): URL for the Amass engine API (e.g., `http://127.0.0.1:4000`).
 - `database` (string): Database connection string (e.g.,
   `bolt://neo4j:amass4OWASP@neo4j:7687/neo4j` or
   `postgres://amass:amass4OWASP@assetdb:5432/assetdb`).
@@ -380,7 +380,7 @@ the Asset Database's encrypted store. See
 
 ```yaml
 options:
-  engine: "http://127.0.0.1:4000/graphql"
+  engine: "http://127.0.0.1:4000"
   database: "bolt://neo4j:amass4OWASP@neo4j:7687/neo4j"
   bruteforce:
     enabled: false
@@ -479,7 +479,6 @@ whenever its engine URL carries none.
   [Who the engine answers](../engine/index.md#who-the-engine-answers))
 - `AMASS_ENGINE_HOST`: Host for the Engine API (default: `localhost`)
 - `AMASS_ENGINE_PORT`: Port for the Engine API (default: `4000`)
-- `AMASS_ENGINE_PATH`: Path for the Engine API (default: `graphql`)
 - `AMASS_ENGINE_SCHEME`: Scheme for the Engine API (`http` or `https`, default:
   `http`, or `https` where the engine has a certificate)
 - `AMASS_ENGINE_TLS_CERT` and `AMASS_ENGINE_TLS_KEY`: PEM files of the

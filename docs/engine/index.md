@@ -69,8 +69,9 @@ flowchart LR
 Anyone who can reach the Engine API can start and stop collection from the
 engine's address, so the engine is careful about whom it answers:
 
-- **By default, only programs on its own host.** A client on another machine,
-  or in another container, is refused.
+- **By default, only programs on its own host.** The engine listens on the
+  local address `127.0.0.1` alone, so its port isn't open to another machine
+  or another container.
 - **With credentials, any host that sends them.** Set `AMASS_ENGINE_USER` and
   `AMASS_ENGINE_PASSWORD` for the engine, and it answers only requests that
   carry that user name and password, wherever they come from, including its
@@ -93,9 +94,9 @@ encrypted connection:
   already trust, such as a self-signed one, set `AMASS_ENGINE_TLS_CA` on each
   client to the PEM file of its authority or of the certificate itself.
 - **Without a certificate, the password stays on the engine's host.** The
-  engine refuses a client on another host, and a client that has the
-  password refuses to send it to a plain `http://` URL of another host. Both
-  say which settings to change.
+  engine still listens on `127.0.0.1` alone, and a client that has the
+  password refuses to send it to a plain `http://` URL of another host. The
+  engine's log and the client's error say which settings to change.
 - **On a private network you can allow plain HTTP.** Set
   `AMASS_ENGINE_ALLOW_HTTP=true` on the engine and on its clients where
   nobody else can read the traffic between them: a container network, a
