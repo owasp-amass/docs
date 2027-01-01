@@ -48,17 +48,19 @@ crawler in active mode:
   Amass knows such an answer by its headers and stores nothing of it. The
   site then goes back to the built-in crawler, which asks as a plain client
   and may be answered with the site.
-- The browser may refuse a site's certificate, or fail to reach the site, and
-  show its own error page. Amass stores nothing of that page either, and the
-  site goes back to the built-in crawler, which reads a site whatever its
-  certificate.
+- The browser reads a site whatever its certificate, as the built-in crawler
+  does: a site with an expired or self-signed certificate is still one to
+  find. Amass asks for this of the sites it hands over and of no others
+  (`accept_insecure_certs`).
+- When the browser can't reach a site at all, the CROWler ends the crawl
+  with the reason, and the site goes back to the built-in crawler.
 - A crawl that a time limit stops, the CROWler's own or `wait`, keeps the
   pages it read until then. The engine's log line for the site then says why
   the crawl stopped.
 - Amass then removes the source again. It never touches a source it didn't
   add: a site your CROWler already holds is left to the built-in crawler.
 
-Amass needs version 2.3.3 of the CROWler or later. The log says so when yours is
+Amass needs version 2.3.4 of the CROWler or later. The log says so when yours is
 older, and the built-in crawler reads the sites.
 
 To run one beside Amass with Docker Compose, use
@@ -85,9 +87,8 @@ their HTML.
 
 The built-in crawler is always the fallback. It crawls a site whenever the
 section can't be used, the account isn't stored, the CROWler isn't ready or
-doesn't take the site, the crawl ends in an error or reads no page, the browser
-got no answer from the site, or the site sent it a challenge. The engine's log
-says which.
+doesn't take the site, the crawl ends in an error or reads no page, or the site
+sent the browser a challenge. The engine's log says which.
 
 Two things differ from the built-in crawler. The CROWler paces its own
 browser, so Amass's pacing of probes doesn't apply to it. And its requests
@@ -111,11 +112,10 @@ browser it has, up to its `crawler.max_sources` setting. Set `sites` only to
 cap how many sites a run keeps with the CROWler at once.
 
 The CROWler's `crawler.max_depth` setting decides how deep it reads a site.
-Its `crawler.max_links` setting caps a site's pages, but a cap also stops
-the crawl of a site with a large menu at the first level of links. Set it to
-`0` and let `crawler.processing_timeout` bound a site instead. The CROWler
-waits 3 seconds at least for a page and between pages, whatever its `delay`
-and `interval` settings say.
+Its `crawler.max_links` setting caps how many pages it reads of a site. Set it
+to `0` to let `crawler.processing_timeout` alone bound a site. The CROWler waits
+3 seconds at least for a page and between pages, whatever its `delay` and
+`interval` settings say.
 
 ```yaml
 options:
