@@ -40,11 +40,11 @@ workflows.
 | Attributes       | Type      | Required   | Description  |
 | :--------------: | :-------: | :--------: | :----------- |
 | `id`           | string | :material-check-decagram: | A unique identifier for the vulnerability (e.g., `CVE-2024-12345`) |
-| `desc`         | string | :material-check-decagram: | A brief human-readable summary of the vulnerability |
+| `description`  | string | :material-check-decagram: | A brief human-readable summary of the vulnerability |
 | `data_source`  | string | :material-checkbox-blank-circle-outline: | The name of the tool, feed, or method that reported the vulnerability |
 | `category`     | string | :material-checkbox-blank-circle-outline: | A general classification of the vulnerability (e.g., `software-vuln`) |
-| `enum`         | string | :material-checkbox-blank-circle-outline: | The taxonomy or enumeration system used (e.g., `CVE`, `CWE`) |
-| `ref`          | string | :material-checkbox-blank-circle-outline: | An optional reference URL for more information about the vulnerability |
+| `enumeration`  | string | :material-checkbox-blank-circle-outline: | The taxonomy or enumeration system used (e.g., `CVE`, `CWE`) |
+| `reference`    | string | :material-checkbox-blank-circle-outline: | An optional reference URL for more information about the vulnerability |
 | `source` | string | :material-checkbox-blank-circle-outline: | The name of the collector that stored the property (e.g., `Web-Crawl`); the same property from two collectors is stored twice |
 
 ---
