@@ -261,6 +261,7 @@ too. Without it, you can still read everything and review proposals.
 | To | Do this |
 | :--- | :--- |
 | Use another configuration | `amass-mcp-http -config <file>` |
+| Keep everything in a folder of its own | Give the same `-dir <path>` to `amass-mcp-http`, `amass viz`, `amass engine` and the other commands |
 | Use another port | `amass-mcp-http -listen 127.0.0.1:9000`, then `amass viz -server http://127.0.0.1:9000` |
 | Add data source keys on the web page | Set `AMASS_SECRETS_KEY_FILE` for the server and for the engine: see [data sources](../configuration/data_sources.md#where-credentials-come-from) |
 | Serve it to other computers | Set `AMASS_MCP_PUBLIC_URL` to the address browsers use, `-listen` to one they can reach, and put HTTPS in front of it |
