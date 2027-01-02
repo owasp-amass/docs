@@ -67,7 +67,8 @@ HTTP security headers of owasp.org and open web application security project.
 - **Outside scripts without an integrity hash**
   (`unpinned_third_party_script`) are code another party serves that the page
   runs whatever it becomes: a script tag with an `integrity` attribute
-  (Subresource Integrity) is refused by the browser if the file changes.
+  (Subresource Integrity) is refused by the browser if the file changes. A
+  script counts once, whatever its address carries after the `?`.
 - **Forms that post off-site** (`form_posts_off_site`) send what is typed
   into them outside the organization's domains, often to a payment, survey or
   mailing-list vendor, and sometimes to a site nobody remembers. **Forms that
