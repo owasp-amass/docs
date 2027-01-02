@@ -48,10 +48,10 @@ the same rigor and visibility as traditional network assets.
 - **Design Choice:** The design of the Account asset type is intentionally
   minimal, yet extensible:
 
-- **Type-Driven Classification** – The account_type field enables generalized
+- **Type-Driven Classification** – The `type` field enables generalized
   modeling (e.g., cloud, user, bank) while allowing tooling to define additional
   specificity as needed.
-- **Dual-Use Fields** – By including both username and account_number, the model
+- **Dual-Use Fields** – By including both `username` and `number`, the model
   supports both identity-driven and numerically indexed account types (e.g.,
   login-based vs. customer-ID-based).
 - **Support for Financial Metadata** – The balance field anticipates modeling of
@@ -85,9 +85,9 @@ reason about control, access, and exposure across digital systems.
 | Attributes            | Type        | Required    | Description   |
 | :-------------------: | :---------: | :---------: | :------------ |
 | `unique_id`           | string      | :material-check-decagram: | Unique identifier for the account within the model |
-| `account_type`        | string      | :material-check-decagram: | Classification of the account (e.g., `cloud`, `bank`, `user`, `bug_bounty_program`, `package_namespace`, `ads_seller`, `code_host_organization`, `code_host_user`, `platform_profile`) |
+| `type`                | string      | :material-check-decagram: | Classification of the account (e.g., `cloud`, `bank`, `user`, `bug_bounty_program`, `package_namespace`, `ads_seller`, `code_host_organization`, `code_host_user`, `platform_profile`) |
 | `username`            | string      | :material-checkbox-blank-circle-outline: | Login name, email, or screen name associated with the account |
-| `account_number`      | string      | :material-checkbox-blank-circle-outline: | Optional numeric or alphanumeric account ID (e.g., `acct-1234`) |
+| `number`              | string      | :material-checkbox-blank-circle-outline: | Optional numeric or alphanumeric account ID (e.g., `acct-1234`) |
 | `balance`             | float       | :material-checkbox-blank-circle-outline: | Optional financial or credit balance |
 | `active`              | boolean     | :material-checkbox-blank-circle-outline: | Whether the account is currently active |
 

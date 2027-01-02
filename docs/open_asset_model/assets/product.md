@@ -34,8 +34,8 @@ mapping, software inventory, and strategic technology analysis.
 | Attributes         | Type   | Required | Description |
 |:------------------:|:------:|:--------:|:------------|
 | `unique_id`        | string | :material-check-decagram: | Unique identifier for the product asset |
-| `product_name`     | string | :material-check-decagram: | Name of the product (e.g., `nginx`, `Apache Tomcat`, `Zoom`) |
-| `product_type`     | string | :material-check-decagram: | General type (`software`, `hardware`, `service`, etc.) |
+| `name`             | string | :material-check-decagram: | Name of the product (e.g., `nginx`, `Apache Tomcat`, `Zoom`) |
+| `type`             | string | :material-check-decagram: | General type (`software`, `hardware`, `service`, etc.) |
 | `category`         | string | :material-checkbox-blank-circle-outline: | Optional category (e.g., `web_server`, `load_balancer`, `crm`) |
 | `description`      | string | :material-checkbox-blank-circle-outline: | Optional short description of the product |
 | `country_of_origin`| string | :material-checkbox-blank-circle-outline: | Optional ISO country code or name (e.g., `US`, `Germany`) |
@@ -48,7 +48,7 @@ mapping, software inventory, and strategic technology analysis.
 | [`SourceProperty`](../properties/source_property.md) | Source Plugin Name | Indicates that the specified data source discovered this Product |
 
 A software package found on a package registry is a Product with
-`product_type` `software_package` and its registry (`maven`, `npm`) as its
+`type` `software_package` and its registry (`maven`, `npm`) as its
 `category`, identified by a `purl` Identifier. The `url_role` property on its
 `website` relation says which URL the package named: `homepage`, `project`,
 `repository` or `organization` (its publisher's site).

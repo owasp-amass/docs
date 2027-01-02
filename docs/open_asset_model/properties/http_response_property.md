@@ -22,15 +22,15 @@ header keeps its cookie's name and attributes (`Secure`, `HttpOnly`,
 
 | Attributes | Type | Required | Description |
 | :--------: | :--: | :------: | :---------- |
-| `status` | integer | :material-check-decagram: | The HTTP status code (e.g., `200`, `301`) |
+| `status_code` | integer | :material-check-decagram: | The HTTP status code (e.g., `200`, `301`) |
 | `headers` | object | :material-checkbox-blank-circle-outline: | The response headers kept, each name with its list of values |
-| `source` | string | :material-checkbox-blank-circle-outline: | The name of the collector that stored the property (e.g., `Web-Crawl`); the same property from two collectors is stored twice |
+| `data_source` | string | :material-checkbox-blank-circle-outline: | The name of the collector that stored the property (e.g., `Web-Crawl`); the same property from two collectors is stored twice |
 
 Example:
 
 ```json
 {
-  "status": 301,
+  "status_code": 301,
   "headers": {
     "Location": ["https://www.example.com/"],
     "Strict-Transport-Security": ["max-age=31536000"]

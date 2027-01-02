@@ -36,7 +36,7 @@ organizational connections in the external attack surface.
 | `amount`           | float    | :material-check-decagram: | Monetary value of the transfer |
 | `reference_number` | string   | :material-checkbox-blank-circle-outline: | Transaction reference code (e.g., SWIFT, internal ID) |
 | `currency`         | string   | :material-checkbox-blank-circle-outline: | ISO 4217 currency code (e.g., `USD`, `EUR`, `BTC`) |
-| `transfer_method`  | string   | :material-checkbox-blank-circle-outline: | Method used (e.g., `wire`, `ACH`, `crypto`) |
+| `method`           | string   | :material-checkbox-blank-circle-outline: | Method used (e.g., `wire`, `ACH`, `crypto`) |
 | `exchange_date`    | string   | :material-checkbox-blank-circle-outline: | Date when currency exchange (if any) occurred |
 | `exchange_rate`    | float    | :material-checkbox-blank-circle-outline: | Rate used for currency conversion, if applicable |
 

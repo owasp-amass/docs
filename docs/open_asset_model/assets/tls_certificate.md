@@ -56,7 +56,7 @@ subject key ID. Looking one up by its serial number alone still finds it.
 | `not_before`               | string (datetime) | :material-check-decagram: | Start of the certificate’s validity period |
 | `not_after`                | string (datetime) | :material-check-decagram: | Expiration of the certificate’s validity period |
 | `key_usage`                | array of strings | :material-checkbox-blank-circle-outline: | Allowed cryptographic uses (e.g., `DigitalSignature`, `KeyEncipherment`) |
-| `ext_key_usage`            | array of strings | :material-checkbox-blank-circle-outline: | Extended usage purposes (e.g., `ServerAuth`, `ClientAuth`; a BIMI mark certificate lists `Brand Indicator for Message Identification`) |
+| `extended_key_usage`       | array of strings | :material-checkbox-blank-circle-outline: | Extended usage purposes (e.g., `ServerAuth`, `ClientAuth`; a BIMI mark certificate lists `Brand Indicator for Message Identification`) |
 | `signature_algorithm`      | string   | :material-check-decagram: | Algorithm used to sign the certificate (e.g., `SHA256-RSA`) |
 | `public_key_algorithm`     | string   | :material-check-decagram: | Algorithm used in the certificate’s public key (e.g., `RSA`, `ECDSA`) |
 | `is_ca`                    | boolean  | :material-check-decagram: | Indicates if the certificate is a Certificate Authority |

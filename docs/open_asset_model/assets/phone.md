@@ -33,9 +33,9 @@ workflows in the OAM.
 |      `type`      | string | :material-checkbox-blank-circle-outline: | Type of phone number — `phone`, `fax`, or `mobile` |
 |       `raw`      | string | :material-check-decagram: | Original, unprocessed string version of the number   |
 |      `e164`      | string | :material-check-decagram: | Standardized E.164 format (e.g., `+14155552671`)     |
-| `country_abbrev` | string | :material-checkbox-blank-circle-outline: | ISO 3166-1 alpha-2 country abbreviation (e.g., `US`) |
+| `country`        | string | :material-checkbox-blank-circle-outline: | ISO 3166-1 alpha-2 country code (e.g., `US`) |
 |  `country_code`  |   int  | :material-checkbox-blank-circle-outline: | Country dialing code (e.g., `1` for the US) |
-|       `ext`      | string | :material-checkbox-blank-circle-outline: | Phone extension, if applicable (e.g., `x1234`) |
+|   `extension`    | string | :material-checkbox-blank-circle-outline: | Phone extension, if applicable (e.g., `x1234`) |
 
 ## :material-phone: Phone Properties
 

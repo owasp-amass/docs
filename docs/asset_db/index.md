@@ -69,7 +69,7 @@ stored once and referenced many times — the same IP
 address discovered by multiple data sources is a
 single entity with multiple `SourceProperty`
 annotations. A property records the collector that
-stored it in its `source` field, and that field is part
+stored it in its `data_source` field, and that field is part
 of its identity: the same property from two collectors
 is two tags, and a collector storing it again refreshes
 its own.

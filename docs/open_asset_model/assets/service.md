@@ -34,7 +34,7 @@ analysis, and vulnerability enrichment across the OAM graph.
 | Attributes        | Type        | Required | Description |
 |:-----------------:|:-----------:|:--------:|:------------|
 | `unique_id`       | string      | :material-check-decagram: | Unique identifier for the service |
-| `service_type`    | string      | :material-check-decagram: | Protocol or service label (e.g., `http`, `ssh`, `smtp`) |
+| `type`            | string      | :material-check-decagram: | Protocol or service label (e.g., `http`, `ssh`, `smtp`) |
 | `output`          | string      | :material-checkbox-blank-circle-outline: | Raw response received from the service (e.g., HTTP banner, SSH version) |
 | `output_length`   | integer     | :material-checkbox-blank-circle-outline: | Length of the captured `output` string |
 | `attributes`      | object      | :material-checkbox-blank-circle-outline: | Key-value pairs extracted from the service response (e.g., headers, options) |
@@ -123,7 +123,7 @@ fpRel --> fp
 | [`SimpleRelation`](../relations/simple_relation.md) | `hostname` | [`FQDN`](./fqdn.md) | The DNS name of the host the service runs on, as the service gives it in its own protocol (such as an NTLM challenge) |
 | [`SimpleRelation`](../relations/simple_relation.md) | `domain` | [`FQDN`](./fqdn.md) | The DNS domain the service's host belongs to, or that domain's forest, as the service gives it in its own protocol |
 | [`SimpleRelation`](../relations/simple_relation.md) | `redirects_to` | [`URL`](./url.md) | Where the service sends clients instead of answering: the target of its 3xx redirect (`Location` header) |
-| [`SimpleRelation`](../relations/simple_relation.md) | `fingerprint` | [`Identifier`](./identifier.md) | A fingerprint of what the service served (favicon hash, JARM, page title, content hash, analytics identifier, SSH host key); the `Identifier`'s `id_type` names the fingerprint |
+| [`SimpleRelation`](../relations/simple_relation.md) | `fingerprint` | [`Identifier`](./identifier.md) | A fingerprint of what the service served (favicon hash, JARM, page title, content hash, analytics identifier, SSH host key); the `Identifier`'s `type` names the fingerprint |
 | [`SimpleRelation`](../relations/simple_relation.md) | `discloses` | [`Identifier`](./identifier.md) | A credential or cloud identifier found in what it published: an exposed secret (its kind and a hash, never the value) or an AWS access key ID or account ID |
 
 ---

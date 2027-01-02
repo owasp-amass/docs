@@ -36,7 +36,7 @@ between human actors and the infrastructure they operate or influence.
 |:--------------:|:------:|:--------:|:------------|
 | `unique_id`    | string | :material-check-decagram: | Unique identifier for the person asset |
 | `full_name`    | string | :material-check-decagram: | Complete name string (e.g., `"Jane Elizabeth Smith"`) |
-| `first_name`   | string | :material-check-decagram: | Given name or forename |
+| `given_name`   | string | :material-check-decagram: | Given name or first name |
 | `middle_name`  | string | :material-checkbox-blank-circle-outline: | Optional middle name(s) or initials |
 | `family_name`  | string | :material-check-decagram: | Surname or last name |
 | `birth_date`   | string | :material-checkbox-blank-circle-outline: | Optional date of birth (ISO format) |

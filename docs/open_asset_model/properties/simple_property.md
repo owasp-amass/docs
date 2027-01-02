@@ -42,7 +42,7 @@ any attached properties.
 | :--------------: | :-------: | :--------: | :----------- |
 | `property_name` | string | :material-check-decagram: | A string that identifies the nature or role of the property |
 | `property_value` | string | :material-check-decagram: | A string-encoded representation of the property's actual value |
-| `source` | string | :material-checkbox-blank-circle-outline: | The name of the collector that stored the property (e.g., `Web-Crawl`); the same property from two collectors is stored twice |
+| `data_source` | string | :material-checkbox-blank-circle-outline: | The name of the collector that stored the property (e.g., `Web-Crawl`); the same property from two collectors is stored twice |
 
 ---
 

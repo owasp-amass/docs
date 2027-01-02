@@ -12,7 +12,7 @@ entity, or object within or across systems.
     (e.g., a UUID).
   - `id`: The actual identifier value, such as a hostname, domain name, serial
     number, or object ID.
-  - `id_type`: A label describing the type of identifier (e.g., `arin`, `duns`,
+  - `type`: A label describing the type of identifier (e.g., `arin`, `duns`,
     `email`, `lei`, etc.). A `trademark` Identifier is a trademark registration,
     written as `<country>:<registration number>`, and a `purl` Identifier is a
     software package's Package URL (`pkg:maven/com.example/core`). An
@@ -51,7 +51,7 @@ identity and traceability across systems and time.
 | :---------------: | :-------: | :--------: | :----------- |
 | `unique_id`       | string | :material-check-decagram: | A globally unique string representing the identifier |
 | `id`              | string | :material-check-decagram: | The actual identifier value, such as a serial number |
-| `id_type`         | string | :material-check-decagram: | A label describing the type of identifier |
+| `type`            | string | :material-check-decagram: | A label describing the type of identifier |
 | `created_date`    | string | :material-checkbox-blank-circle-outline: | When the identifier was created |
 | `updated_date`    | string | :material-checkbox-blank-circle-outline: | The most recent update timestamp |
 | `expiration_date` | string | :material-checkbox-blank-circle-outline: | When the identifier is expected to become invalid |

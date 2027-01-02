@@ -29,7 +29,7 @@ without unnecessary detail.
 | Attributes       | Type      | Required   | Description  |
 | :--------------: | :-------: | :--------: | :----------- |
 | `label` | string | :material-check-decagram: | The label for the relation between two assets |
-| `port_number` | number | :material-check-decagram: | The number assigned to the discovered port |
+| `port` | number | :material-check-decagram: | The number assigned to the discovered port |
 | `protocol` | string | :material-check-decagram: | The protocol stack of the specified port |
 
 ## :material-relation-one-to-one: PortRelation Properties

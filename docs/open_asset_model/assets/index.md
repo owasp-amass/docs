@@ -25,7 +25,7 @@ to a cloud storage bucket) as an asset, we gain three strategic advantages:
    exchange data without bespoke translation layers.
 2. **Composable Reasoning** – Graph analytics, enrichment, and risk scoring can
    be applied consistently because every node shares a common set of metadata
-   fields (`id`, `confidence`, `source` …).
+   fields (`id`, `confidence`, `data_source` …).
 3. **Auditability** – Each asset retains a pointer to discovery provenance,
    making it trivial to reproduce findings or trace errors.
 

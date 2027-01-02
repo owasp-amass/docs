@@ -116,6 +116,22 @@ PostgreSQL moved from port `55432` to `55433`, open only to your own computer.
   `Location` is `StreetAddress`, its relation `location` is `street_address`, and
   the `registrant` of a network or an autonomous system is `registrant_contact`.
   An `Identifier` has `created_date` and `updated_date`.
+- Fields have one name for one thing:
+
+    | Was | Is now |
+    | :--- | :--- |
+    | `source` on a property, and `name` on a `SourceProperty` | `data_source` |
+    | `source` on a `VulnProperty` (NVD, a scanner) | `reported_by` |
+    | `desc`, `enum` and `ref` on a `VulnProperty` | `description`, `enumeration` and `reference` |
+    | `account_type`, `id_type`, `product_type`, `service_type` | `type` |
+    | `product_name` | `name` |
+    | `account_number` | `number` |
+    | `transfer_method` | `method` |
+    | `first_name` | `given_name` |
+    | `ext` and `country_abbrev` on a `Phone` | `extension` and `country` |
+    | `ext_key_usage` | `extended_key_usage` |
+    | `port_number` on a `PortRelation` | `port` |
+
 - Only the new names work. Stored data is renamed for you.
 
 ---
