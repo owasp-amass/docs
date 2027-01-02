@@ -73,4 +73,4 @@ Visits worth a look, at airports with a landing counted in 2026-10 or 2026-11 an
 
 ---
 
-*© 2026 Jeff Foley — Licensed under Apache 2.0.*
+*© 2027 Jeff Foley — Licensed under Apache 2.0.*

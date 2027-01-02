@@ -136,4 +136,4 @@ PostgreSQL moved from port `55432` to `55433`, open only to your own computer.
 
 ---
 
-*© 2026 Jeff Foley — Licensed under Apache 2.0.*
+*© 2027 Jeff Foley — Licensed under Apache 2.0.*

@@ -58,4 +58,4 @@ Records are read from stored DNS, interpreted per SPF (RFC 7208) and DMARC
 
 ---
 
-*© 2026 Jeff Foley — Licensed under Apache 2.0.*
+*© 2027 Jeff Foley — Licensed under Apache 2.0.*

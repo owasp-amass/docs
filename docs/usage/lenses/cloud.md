@@ -49,4 +49,4 @@ Cloud and CDN hosting of owasp.org and open web application security project:
 
 ---
 
-*© 2026 Jeff Foley — Licensed under Apache 2.0.*
+*© 2027 Jeff Foley — Licensed under Apache 2.0.*

@@ -71,4 +71,4 @@ Aliases to outside names with no stored address (5):
 
 ---
 
-*© 2026 Jeff Foley — Licensed under Apache 2.0.*
+*© 2027 Jeff Foley — Licensed under Apache 2.0.*

@@ -55,4 +55,4 @@ mail providers: spread; the largest outside provider serves 50% (2 domains).
 
 ---
 
-*© 2026 Jeff Foley — Licensed under Apache 2.0.*
+*© 2027 Jeff Foley — Licensed under Apache 2.0.*

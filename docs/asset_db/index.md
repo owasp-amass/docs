@@ -121,4 +121,4 @@ its log names the first of each kind, without the value.
 
 ---
 
-*© 2026 Jeff Foley — Licensed under Apache 2.0.*
+*© 2027 Jeff Foley — Licensed under Apache 2.0.*

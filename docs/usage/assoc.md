@@ -68,4 +68,4 @@ wildcards (`*`), regular expressions (`#/.../#`), and property filters such as
 
 ---
 
-*© 2026 Jeff Foley — Licensed under Apache 2.0.*
+*© 2027 Jeff Foley — Licensed under Apache 2.0.*

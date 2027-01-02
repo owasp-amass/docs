@@ -32,4 +32,4 @@ flags with Tab in bash, zsh and fish, each shown with its help;
 
 ---
 
-*© 2026 Jeff Foley — Licensed under Apache 2.0.*
+*© 2027 Jeff Foley — Licensed under Apache 2.0.*
