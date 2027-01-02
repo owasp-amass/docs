@@ -35,7 +35,8 @@ than the starting points.
   past knowledge so the enumeration does not overlook them. Each lead's
   registered domain is added to the scope. The `-nf` command-line flag adds
   names the same way.
-- `names_file` (string): path to a file of leads, one name per line.
+- `names_file` (string): path to a file of leads, one name per line. A
+  relative path starts at the config file's folder.
 - `ips` (array of strings): IP addresses to begin from. Supports single IPs,
   dash-ranges, and full ranges.
 - `cidrs` (array of strings): CIDR ranges to begin from (e.g., `192.0.2.0/24`).
@@ -47,8 +48,9 @@ than the starting points.
   Seed only: a number pivots to organizations, it does not bound the scope.
 - `street_addresses` (array of strings): street addresses to begin from; the
   engine resolves each to the organizations at the address and their
-  domains. Seed only: a shared or registered-agent address is held for
-  review rather than enumerated.
+  domains. Name the city and the country, or a US state and ZIP code. Seed
+  only: a shared or registered-agent address is held for review rather than
+  enumerated.
 
 [Guiding an enumeration](guiding.md) shows how to start from an
 organization, a phone number or a street address, and the example files for
@@ -398,7 +400,9 @@ options:
 The model settings for questions (`amass ai ask`), model-assisted review and
 the MCP server, and, under `documents`, the one model allowed to read the
 content of collected documents. Each `AMASS_LLM_*` environment variable
-overrides its setting, and `amass ai` flags override both. A misspelled key
+overrides its setting, and `amass ai` flags override both. An enumeration
+sends these settings to the engine, where the engine's own environment
+variables override them in the same way. A misspelled key
 stops the configuration from loading, and an `ai` section at the top level
 of the file is refused with a message to move it under `options`.
 
@@ -431,7 +435,7 @@ The other settings are rarely needed. Each has a default that suits most uses:
 
 | Setting | Default | What it sets |
 | :--- | :--- | :--- |
-| `api_key_env` | `AMASS_LLM_API_KEY` | The variable that holds a hosted model's key, never the key |
+| `api_key_env` | `AMASS_LLM_API_KEY` | The variable that holds a hosted model's key, never the key. Its name must end in `_API_KEY` |
 | `allow_http` | `false` | Allows a model over plain HTTP on a trusted private network |
 | `investigation_timeout` | `8m` | How long one question may take, at most `30m` |
 | `max_tokens`, `temperature` | the provider's | The length and the randomness of a model's reply |

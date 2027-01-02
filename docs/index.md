@@ -141,35 +141,22 @@ gh attestation verify amass_linux_amd64.tar.gz --repo owasp-amass/amass
 
 ### Split street addresses with libpostal
 
-Amass can split street addresses into their parts with
-[libpostal](https://github.com/openvenues/libpostal). Docker Compose includes it.
-To build it into the Go program instead:
+Amass reads street addresses that are written in an unusual way with
+[libpostal](https://github.com/openvenues/libpostal), which runs as a service
+beside it. Docker Compose includes the service. Without Compose, build it and
+start it with Docker. It needs a few gigabytes of disk and about 2 GB of
+memory, and the build takes a while:
 
-1. Install the build tools:
+```bash
+docker build -t amass-postal https://github.com/owasp-amass/libpostal-rest-api.git
+docker run -d --name amass-postal --restart unless-stopped \
+  -e POSTAL_SERVER_PORT=8000 -p 127.0.0.1:4001:8000 amass-postal
+```
 
-    | System | Command |
-    | --- | --- |
-    | Ubuntu, Debian | `sudo apt-get install curl autoconf make automake libtool pkg-config` |
-    | CentOS, RHEL | `sudo yum install curl autoconf automake libtool pkgconfig` |
-    | macOS | `brew install curl autoconf automake libtool pkg-config` |
-
-2. Build libpostal, giving it a directory with a few gigabytes of space:
-
-    ```bash
-    git clone https://github.com/openvenues/libpostal.git
-    cd libpostal
-    ./bootstrap.sh
-    ./configure --datadir=/path/to/libpostal-data
-    make
-    sudo make install
-    sudo ldconfig   # Linux only
-    ```
-
-3. Build Amass with it:
-
-    ```bash
-    CGO_ENABLED=1 go install github.com/owasp-amass/amass/v6/cmd/amass@latest
-    ```
+Amass finds the service on port `4001` of this computer. To keep it elsewhere,
+set `POSTAL_SERVER_HOST` and `POSTAL_SERVER_PORT` where the engine runs.
+Without the service, Amass reads an address from its commas: write
+`1 Main St, Anytown, CA 94000`.
 
 ## :material-help-circle: Get help
 

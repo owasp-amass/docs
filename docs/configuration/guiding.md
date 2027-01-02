@@ -162,6 +162,8 @@ call center's or a building's.
 amass enum -address "1 Main St, Anytown, CA 94000"
 ```
 
+Name the city and the country, or a US state and ZIP code.
+
 This works like `-phone`. A registered-agent or shared-building address,
 held by more than ten organizations, is reported and not enumerated.
 `seed-street-address.yaml` admits an organization at the address only when

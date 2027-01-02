@@ -156,7 +156,7 @@ data sources and name servers would get twice the questions from it.
 | Let Amass use a language model | Set [`options.ai`](../configuration/index.md#optionsai) in the `config.yaml` of the folder above, for example to an [Ollama](https://ollama.com) on your computer |
 | Keep results in PostgreSQL | [Set up the database](../asset_db/postgres.md) and name it in `config.yaml` |
 | Find known vulnerabilities | Nothing: the web server fetches the data and refreshes it daily. Without it, run [`amass vuln-update`](../usage/vuln-update.md) |
-| Split street addresses | [Build Amass with libpostal](../index.md#split-street-addresses-with-libpostal) |
+| Read street addresses written in unusual ways | [Run libpostal](../index.md#split-street-addresses-with-libpostal) |
 
 Restart the web server after you edit `config.yaml` by hand.
 
