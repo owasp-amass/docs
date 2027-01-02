@@ -125,6 +125,16 @@ affiliate's don't. The names and the evidence suggest an answer, marked
 **fits best**, and nothing is recorded until you choose. Rejecting says that
 the two aren't related, and Amass doesn't ask about them again in any form.
 
+When the organization asked about is the wrong one, answer with the right one.
+On the Review page and in the graph, choose **It belongs with another
+organization**, pick it, and then say how the two relate. The parts of the one
+asked about are listed first, and any other stored organization is found by
+its name. On the command line, add `-under` with its name or ID:
+
+```bash
+amass review approve dup-1a2b -as part -under "Campus Library" -reviewer jeff
+```
+
 An answer other than the one proposed is recorded as a proposal of its own,
 named in what the command prints. Retract that one to take the answer back.
 
@@ -142,10 +152,11 @@ that is what they're proposed as parts of. When no source has recorded Example
 Libraries yet, approving the first unit records it too, as a part of Example
 University.
 
-You can always choose another organization. The Review page and the graph list
-the organization and every part of it, with the proposed one chosen, and also
-take any other stored organization or the name of a part that isn't recorded
-yet. On the command line, use `-under` with a name or an ID:
+You can always choose another organization: **Another organization**, beside
+**Approve** and **Reject**, finds it by its name. Approving also lists the
+organization and every part of it, with the proposed one chosen, and takes any
+other stored organization or the name of a part that isn't recorded yet.
+On the command line, use `-under` with a name or an ID:
 
 ```bash
 amass review approve doc_relation-1a2b -reviewer jeff       # as proposed

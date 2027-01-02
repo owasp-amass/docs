@@ -70,8 +70,9 @@ added.
 
 When two organizations have something in common, such as a website and an
 address, the Review page asks how they relate: the same organization, a
-part, a subsidiary, an affiliate, or not related. [Review][relate] says what
-each answer records.
+part, a subsidiary, an affiliate, or not related. If it's another organization
+that is the right one, you can choose that one instead. [Review][relate] says
+what each answer records.
 
 [relate]: review.md#how-two-organizations-relate
 
