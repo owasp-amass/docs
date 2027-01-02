@@ -103,7 +103,8 @@ With an up-to-date [Go](https://go.dev):
 CGO_ENABLED=0 go install github.com/owasp-amass/amass/v6/cmd/amass@latest
 ```
 
-The program lands in `$GOPATH/bin`, usually `~/go/bin`.
+The program lands in `$GOPATH/bin`, usually `~/go/bin`. For the web interface
+too, see [Run Amass without Docker](guides/without-docker.md).
 
 ### Docker image
 

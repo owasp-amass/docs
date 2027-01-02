@@ -17,7 +17,7 @@ The link is printed on its own line, so a script can read it, and works for
 eight hours.
 
 With Docker Compose, `scripts/up --llm` starts all it needs. Otherwise, see
-[Without Docker](#without-docker).
+[Run Amass without Docker](../guides/without-docker.md).
 
 ![The graph explorer in 3D: owasp.org, its host names and the networks that host them, colored by provider](../assets/explorer.jpg)
 
@@ -231,29 +231,17 @@ The Amass MCP HTTP server (`amass-mcp-http`) serves the web interface, so
 
 ### Without Docker
 
-Install the server beside `amass`, once:
-
-```bash
-CGO_ENABLED=0 go install github.com/owasp-amass/amass/v6/cmd/amass-mcp-http@latest
-```
-
-Start it, and leave it running:
+[Run Amass without Docker](../guides/without-docker.md) installs and starts
+everything. Once it's installed, run the server and leave it running, then ask
+for the link in another terminal:
 
 ```bash
 amass-mcp-http
 ```
 
-Then ask for the link in another terminal:
-
 ```bash
 amass viz -operator
 ```
-
-It needs no settings. The server reads the same `config.yaml` and database as
-the `amass` command, and listens only on your own computer. The first time it
-starts, it makes the two tokens it asks for and keeps them in the
-[Amass directory](../configuration/index.md#configuration-loading-order),
-where `amass viz` finds them. Press ++ctrl+c++ to stop it.
 
 To start enumerations from the web interface, run `amass engine` in a terminal
 too. Without it, you can still read everything and review proposals.
@@ -303,5 +291,6 @@ amass viz -id 12345
 | `-id <ID>` | Asset ID the explorer opens at |
 | `-view <view>` | `footprint` (default), `correlation` or `infrastructure` |
 | `-server <URL>` | The Amass MCP HTTP server's address |
+| `-dir <path>` | The Amass folder that the server on this computer was given with `-dir` |
 | `-operator` | Use the operator token, to start enumerations, decide proposals, send exports, manage credentials and save settings |
 | `-timeout <duration>` | Longest to wait for the link (default 3m) |
